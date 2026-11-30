@@ -4,45 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SahamExpertKB · Asisten Investasi Berbasis Pakar</title>
-<link rel="icon" href="assets/logo_mark.png">
+<link rel="icon" href="assets/logo_mark.svg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header>
-  <div class="brand"><img src="assets/logo_mark.png" alt=""><div><b>SahamExpertKB</b><span>Asisten investasi saham BEI berbasis pengetahuan pakar</span></div></div>
+  <div class="brand"><img src="assets/logo_mark.svg" alt=""><div><b>SahamExpertKB</b><span>Asisten investasi saham BEI berbasis pengetahuan pakar · Kelompok 9 KBR</span></div></div>
   <div class="status" id="status">
     <span class="dot" id="dot"></span><span id="status-teks">Menghubungi server…</span>
     <button class="ghost" id="btn-perbarui" onclick="perbaruiData()">↻ Perbarui data</button>
   </div>
 </header>
+<div class="ticker" id="ticker"><div class="label"><span class="dot"></span>LIVE</div><div class="jalur" id="ticker-jalur"><span class="t-sep">Memuat harga…</span></div></div>
 
 <div class="layout">
   <nav id="tugas">
     <p class="nav-h">Saya ingin mencari saham</p>
-    <a data-t="sekarang">Saham terbaik dibeli <b>hari ini</b></a>
-    <a data-t="bulanan">Saham untuk <b>1 bulan</b> ke depan</a>
-    <a data-t="tahunan">Saham untuk disimpan <b>1 tahun</b></a>
-    <a data-t="profil">Saham yang cocok dengan profil saya</a>
-    <a data-t="dividen">Saham dividen untuk pendapatan rutin</a>
-    <a data-t="pakarpilih">Saham pilihan menurut pakar tertentu</a>
+    <a data-t="sekarang"><span class="ik">⚡</span><span>Saham terbaik dibeli <b>hari ini</b></span></a>
+    <a data-t="bulanan"><span class="ik">◷</span><span>Saham untuk <b>1 bulan</b> ke depan</span></a>
+    <a data-t="tahunan"><span class="ik">▣</span><span>Saham untuk disimpan <b>1 tahun</b></span></a>
+    <a data-t="profil"><span class="ik">◐</span><span>Saham yang cocok dengan profil saya</span></a>
+    <a data-t="dividen"><span class="ik">％</span><span>Saham dividen untuk pendapatan rutin</span></a>
+    <a data-t="pakarpilih"><span class="ik">★</span><span>Saham pilihan menurut pakar tertentu</span></a>
     <p class="nav-h">Saya ingin mengecek</p>
-    <a data-t="cek">Apakah saham ini layak dibeli?</a>
-    <a data-t="rencana">Berapa lot yang dibeli & kapan cut loss?</a>
-    <a data-t="punya">Saham saya turun: jual atau tahan?</a>
-    <a data-t="hindari">Saham yang sebaiknya dihindari</a>
+    <a data-t="cek"><span class="ik">✓</span><span>Apakah saham ini layak dibeli?</span></a>
+    <a data-t="rencana"><span class="ik">⌖</span><span>Berapa lot yang dibeli & kapan cut loss?</span></a>
+    <a data-t="punya"><span class="ik">↘</span><span>Saham saya turun: jual atau tahan?</span></a>
+    <a data-t="hindari"><span class="ik">⚠</span><span>Saham yang sebaiknya dihindari</span></a>
     <p class="nav-h">Saya ingin memahami</p>
-    <a data-t="pasar">Kondisi pasar hari ini</a>
-    <a data-t="geo">Dampak geopolitik & berita terbaru</a>
-    <a data-t="sektor">Sektor mana yang sedang bagus?</a>
-    <a data-t="pakar">Apa kata para pakar?</a>
+    <a data-t="pasar"><span class="ik">◎</span><span>Kondisi pasar hari ini</span></a>
+    <a data-t="geo"><span class="ik">⊕</span><span>Dampak geopolitik & berita terbaru</span></a>
+    <a data-t="sektor"><span class="ik">▤</span><span>Sektor mana yang sedang bagus?</span></a>
+    <a data-t="pakar"><span class="ik">❝</span><span>Apa kata para pakar?</span></a>
     <p class="nav-h">Saya ingin mencoba</p>
-    <a data-t="simulasi">Simulasi: bagaimana jika terjadi…?</a>
-    <a data-t="parameter">Ubah angka acuan pakar</a>
+    <a data-t="simulasi"><span class="ik">⇄</span><span>Simulasi: bagaimana jika terjadi…?</span></a>
+    <a data-t="parameter"><span class="ik">⚙</span><span>Ubah angka acuan pakar</span></a>
+    <p class="nav-h">Referensi & alat</p>
+    <a data-t="biodata"><span class="ik">👤</span><span>Biodata pakar</span></a>
+    <a data-t="aturan"><span class="ik">§</span><span>Aturan SWRL & asal pakarnya</span></a>
+    <a data-t="query"><span class="ik">⌨</span><span>Open query (SPARQL)</span></a>
+    <a data-t="sumber"><span class="ik">⇶</span><span>Sumber data & pipeline</span></a>
+    <a data-t="kamus"><span class="ik">Aa</span><span>Kamus istilah untuk pemula</span></a>
   </nav>
   <main id="isi"><div class="muat">Memuat…</div></main>
 </div>
 
 <footer>Bukan ajakan membeli/menjual. Keputusan investasi tetap di tangan Anda. · Setiap jawaban ditanyakan ke knowledge base (ontologi OWL + aturan SWRL pakar) lewat SPARQL.</footer>
+<script src="assets/logo.js"></script>
+<script src="assets/charts.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -7,6 +7,8 @@ Tugas:
   3. API kecil:
        GET  /api/status    status data live (waktu, sumber yang berhasil/gagal)
        GET  /api/pasar     indeks global, komoditas, kurs terbaru (data/live/pasar_live.csv)
+       GET  /api/seri      riwayat harga penutupan ±1 tahun (emiten + indeks) untuk grafik & running ticker
+       GET  /api/aturan    peta 379 aturan SWRL → pakar → prinsip → parameter (output/PETA_ATURAN_PAKAR.csv)
        POST /api/perbarui  ambil data real-time → bangun ulang KB (Pellet) → muat ulang Fuseki (di latar belakang)
        POST /api/reset     kembalikan dataset /saham ke data asli (setelah simulasi/what-if)
   4. Penjadwal: memperbarui data otomatis tiap --interval menit (0 = mati)
@@ -69,6 +71,22 @@ def pasar_json():
         return {"data": list(csv.DictReader(f))}
 
 
+def seri_json():
+    p = os.path.join(LIVE, "seri_harga.json")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def aturan_json():
+    p = os.path.join(ROOT, "output", "PETA_ATURAN_PAKAR.csv")
+    if not os.path.exists(p):
+        return {"data": []}
+    with open(p, encoding="utf-8") as f:
+        return {"data": list(csv.DictReader(f))}
+
+
 def buat_handler(fuseki):
     class Handler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a, **kw):
@@ -112,6 +130,13 @@ def buat_handler(fuseki):
                 return self._json(status_json())
             if self.path.startswith("/api/pasar"):
                 return self._json(pasar_json())
+            if self.path.startswith("/api/seri"):
+                return self._json(seri_json())
+            if self.path.startswith("/api/aset"):
+                ls = lambda d: sorted(os.listdir(os.path.join(HERE, d))) if os.path.isdir(os.path.join(HERE, d)) else []
+                return self._json({"logo": ls("logo"), "pakar": ls("pakar")})
+            if self.path.startswith("/api/aturan"):
+                return self._json(aturan_json())
             return super().do_GET()
 
         def do_POST(self):

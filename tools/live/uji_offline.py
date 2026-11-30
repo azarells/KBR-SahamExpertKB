@@ -93,6 +93,9 @@ print("2. Pengambil data (respons tiruan)")
 import ambil_pasar, ambil_berita, ambil_acled, ambil_gpr  # noqa: E402
 ambil_pasar.yf = None  # uji jalur chart API tiruan, tanpa jaringan
 cek("ambil_pasar berjalan", ambil_pasar.main())
+_seri = json.load(open(os.path.join(TMP, "seri_harga.json"), encoding="utf-8"))
+cek("riwayat harga tersimpan untuk grafik (emiten + indeks)", "ANTM" in _seri and "^JKSE" in _seri and len(_seri["ANTM"]["c"]) == len(_seri["ANTM"]["t"]) > 20,
+    f"{len(_seri)} seri; ANTM {len(_seri.get('ANTM', {}).get('c', []))} hari, terakhir {(_seri.get('ANTM', {}).get('t') or ['-'])[-1]}")
 em = umum.baca_csv(os.path.join(TMP, "emiten_live.csv"))
 cek("emiten_live.csv berisi 64 emiten", len(em) == 64, f"{len(em)} baris")
 kond = {r["variabel"]: float(r["nilai"]) for r in umum.baca_csv(os.path.join(TMP, "kondisi_live.csv"))}

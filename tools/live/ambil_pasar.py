@@ -12,7 +12,8 @@ Keluaran:
 """
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from umum import DATA, ambil_json, baca_csv, catat_status, perbarui_kondisi, sekarang, tulis_csv
+import json
+from umum import DATA, LIVE, ambil_json, baca_csv, catat_status, perbarui_kondisi, sekarang, tulis_csv
 from indikator import pct, ringkas
 
 CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
@@ -45,11 +46,14 @@ def seri(simbol, rentang="2y"):
     if not r:
         raise RuntimeError(f"{simbol}: tidak ada data ({j.get('chart', {}).get('error')})")
     q = r["indicators"]["quote"][0]
-    rows = [(o, h, l, c, v or 0) for o, h, l, c, v in zip(q["open"], q["high"], q["low"], q["close"], q["volume"]) if c is not None and h is not None and l is not None]
+    ts = r.get("timestamp") or [0] * len(q["close"])
+    rows = [(o, h, l, c, v or 0, t) for o, h, l, c, v, t in zip(q["open"], q["high"], q["low"], q["close"], q["volume"], ts) if c is not None and h is not None and l is not None]
     if not rows:
         raise RuntimeError(f"{simbol}: seri kosong")
-    o, h, l, c, v = map(list, zip(*rows))
-    return o, h, l, c, v, r.get("meta", {})
+    o, h, l, c, v, t = map(list, zip(*rows))
+    meta = dict(r.get("meta", {}))
+    meta["tanggal"] = [time.strftime("%Y-%m-%d", time.gmtime(x + 7 * 3600)) if x else "" for x in t]
+    return o, h, l, c, v, meta
 
 
 MATA_UANG = {"Kurs": "IDR", "Komoditas": "USD", "Yield": "%"}
@@ -79,7 +83,7 @@ def _dari_yfinance(simbol, rentang, paralel=True):
             col = lambda n: [float(x) for x in sub[n].tolist()]
             vol = [float(x) if x == x else 0.0 for x in sub["Volume"].tolist()] if "Volume" in sub else [0.0] * len(sub)
             o = [float(x) if x == x else float(c) for x, c in zip(sub["Open"].tolist(), sub["Close"].tolist())]
-            hasil[s] = (o, col("High"), col("Low"), col("Close"), vol, {})
+            hasil[s] = (o, col("High"), col("Low"), col("Close"), vol, {"tanggal": [str(x)[:10] for x in sub.index]})
         except Exception:
             continue
     return hasil
@@ -109,6 +113,26 @@ def unduh_semua(simbol, rentang):
     return data, gagal
 
 
+SERI_HARI = 260  # ±1 tahun bursa untuk grafik dashboard
+
+
+def simpan_seri(data, kunci):
+    """Riwayat harga penutupan (±1 tahun) untuk grafik & running ticker → data/live/seri_harga.json (digabung)."""
+    p = os.path.join(LIVE, "seri_harga.json")
+    try:
+        semua = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        semua = {}
+    for sim, nama in kunci.items():
+        if sim in data:
+            o, h, l, c, v, meta = data[sim]
+            tg = meta.get("tanggal") or [""] * len(c)
+            semua[nama] = {"t": tg[-SERI_HARI:], "c": [round(x, 4) for x in c[-SERI_HARI:]]}
+    tmp = p + ".tmp"
+    json.dump(semua, open(tmp, "w", encoding="utf-8"), separators=(",", ":"))
+    os.replace(tmp, p)
+
+
 def main():
     t0, waktu = time.time(), sekarang().strftime("%Y-%m-%d %H:%M")
     emiten = [r for r in baca_csv(os.path.join(DATA, "emiten.csv")) if r.get("kode") and not r["kode"].startswith("UJI_")]
@@ -127,6 +151,7 @@ def main():
         except Exception as e:
             gagal.append(f"{r['kode']}: {e}")
     print(f"  → {len(hasil)}/{len(emiten)} emiten berhasil", flush=True)
+    simpan_seri(data, {r["kode"] + ".JK": r["kode"] for r in emiten})
     kol = ["kode", "harga", "ma50", "ma200", "ma50v200", "rsi", "macd", "volr", "atr", "chg20", "likuid",
            "jarakHigh52wPersen", "jarakLow52wPersen", "hargaSwingTinggi", "hargaSwingRendah", "waktu_data"]
     if hasil:
@@ -167,6 +192,7 @@ def main():
         except Exception as e:
             err.append(f"{sim}: {e}")
     print(f"  → {len(pasar)}/{len(PASAR)} berhasil", flush=True)
+    simpan_seri(data, {p[1]: p[1] for p in PASAR})
     if pasar:
         tulis_csv("pasar_live.csv", ["kelompok", "simbol", "nama", "harga", "perubahan1HariPersen", "perubahan1BulanPersen", "mata_uang", "waktu"], pasar)
     if makro:

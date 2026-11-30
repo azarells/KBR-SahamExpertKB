@@ -1,9 +1,9 @@
 /* SahamExpertKB — dashboard berbasis TUGAS. Semua jawaban = SPARQL ke Fuseki (dataset /saham-pellet = hasil Pellet;
-   /saham = penalaran Jena live untuk simulasi). Tanpa grafik: yang ditampilkan hanya jawaban atas tugas pengguna. */
+   /saham = penalaran Jena live untuk simulasi). Grafik hanya dipakai untuk menjawab tugas (skor, harga & level keputusan, gauge risiko). */
 const NS = "http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#";
 const PFX = `PREFIX ex: <${NS}>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n`;
 const PELLET = "saham-pellet", LIVE = "saham";
-let LOG = [], EMITEN = [], TUGAS = "sekarang";
+let LOG = [], EMITEN = [], TUGAS = "sekarang", SERI = {}, CEK_KODE = "ANTM";
 
 // ------------------------------------------------------------------ utilitas
 async function q(query, ds = PELLET) {
@@ -35,6 +35,33 @@ function dasar(teks = "") {
 function galat(e) { $("#isi").innerHTML += `<p class="galat">Gagal menanyai knowledge base: ${esc(e.message)}<br>Pastikan Fuseki sudah menyala (./dashboard/start_demo.sh).</p>`; }
 function pilihEmiten(id, nilai = "ANTM") {
   return `<label>Kode saham<select id="${id}">${EMITEN.map(e => `<option value="${e.kode}" ${e.kode === nilai ? "selected" : ""}>${e.kode} — ${esc(nama(e.label))}</option>`).join("")}</select></label>`;
+}
+
+// ------------------------------------------------------------------ riwayat harga, logo, running ticker
+async function muatSeri() { try { SERI = await (await fetch("/api/seri")).json(); } catch (e) { SERI = {}; } }
+const riwayat = k => SERI[k] && SERI[k].c && SERI[k].c.length ? SERI[k] : null;
+function ubah(k, n) { const r = riwayat(k); if (!r || r.c.length <= n) return NaN; const c = r.c; return (c[c.length - 1] / c[c.length - 1 - n] - 1) * 100; }
+const spark = (k, n = 63) => { const r = riwayat(k); return r ? sparkline(r.c.slice(-n)) : '<span class="catatan">–</span>'; };
+const sel = (kode, label, ket = "") => `<div class="saham">${logoEmiten(kode)}<div><span class="kode">${kode}</span><div class="nama">${esc(nama(label))}${ket ? " · " + esc(ket) : ""}</div></div></div>`;
+function bukaCek(k) { CEK_KODE = k; buka("cek"); }
+function grafikMomentum(kodes, n = 63) {
+  const ada = kodes.filter(k => riwayat(k)).slice(0, 5);
+  if (!ada.length) return '<p class="catatan">Riwayat harga belum ada. Klik ↻ Perbarui data.</p>';
+  const t = riwayat(ada[0]).t.slice(-n), pal = [WARNA.utama, WARNA.aksen, WARNA.naik, WARNA.kuning, "#7c3aed"];
+  return grafikGaris(t, ada.map((k, i) => { const c = riwayat(k).c.slice(-n); return { nama: k, warna: pal[i], v: c.map(x => (x / c[0] - 1) * 100) }; }),
+    { tinggi: 240, fmt: v => (v >= 0 ? "+" : "") + _fmtAngka(v, 1) + "%", refs: [{ v: 0, label: "", warna: "#94a3b8" }] });
+}
+function pasangTicker(pasar) {
+  const nm = Object.fromEntries((pasar || []).map(p => [p.simbol, p]));
+  const item = (k, judul, logo, klik) => { const r = riwayat(k); if (!r) return ""; const c = r.c, h = c[c.length - 1], d = c.length > 1 ? (h / c[c.length - 2] - 1) * 100 : 0;
+    return `<span class="t-item" ${klik ? `onclick="${klik}"` : ""}>${logo}<b>${esc(judul)}</b><span class="h">${f(h, h < 100 ? 2 : 0)}</span><span class="c ${d >= 0 ? "naik" : "turun"}">${d >= 0 ? "▲" : "▼"} ${f(Math.abs(d), 2)}%</span></span>`; };
+  const grup = [["INDEKS", Object.keys(PASAR_INFO).filter(s => !PASAR_INFO[s][3] && !/=X$|\^TNX/.test(s))], ["KOMODITAS", Object.keys(PASAR_INFO).filter(s => PASAR_INFO[s][3])], ["KURS & YIELD", Object.keys(PASAR_INFO).filter(s => /=X$|\^TNX/.test(s))]];
+  let html = grup.map(([g, sims]) => `<span class="t-sep">${g}</span>` + sims.map(s => item(s, PASAR_INFO[s][0], logoPasar(s, 20), "buka('pasar')")).join("")).join("");
+  html += `<span class="t-sep">SAHAM BEI</span>` + Object.keys(EMITEN_WEB).sort().map(k => item(k, k, logoEmiten(k, 20), `bukaCek('${k}')`)).join("");
+  if (!html.includes("t-item")) html = '<span class="t-sep">Harga live belum diambil — klik ↻ Perbarui data</span>';
+  const n = (html.match(/t-item/g) || []).length;
+  $("#ticker-jalur").innerHTML = html + html;
+  $("#ticker-jalur").style.setProperty("--durasi", Math.max(60, n * 3.2) + "s");
 }
 
 // ------------------------------------------------------------------ kesimpulan pakar per emiten
@@ -72,7 +99,7 @@ async function status() {
 async function perbaruiData() {
   $("#btn-perbarui").disabled = true;
   await fetch("/api/perbarui", { method: "POST" });
-  const tunggu = setInterval(async () => { const s = await status(); if (s && !s.sedang_berjalan) { clearInterval(tunggu); buka(TUGAS); } }, 4000);
+  const tunggu = setInterval(async () => { const s = await status(); if (s && !s.sedang_berjalan) { clearInterval(tunggu); await muatSeri(); pasangTicker((await (await fetch("/api/pasar")).json()).data); buka(TUGAS); } }, 4000);
   status();
 }
 
@@ -100,18 +127,24 @@ async function tugasHorizon(h) {
   const amb = await q(`SELECT ?v WHERE { ex:Param_AMBANG_${h.toUpperCase()} ex:nilaiParameter ?v }`);
   const ks = await kesimpulan(rows.map(r => r.kode));
   const lolos = rows.filter(r => r.lolos === "true").length;
+  const ambang = num(amb[0]?.v);
   tampil(`<h1>${H.judul}</h1><p class="sub">${H.sub}</p>
-  <div class="vonis ${lolos ? "pos" : "info"}"><b>${lolos} dari 10 saham ini lolos ambang rekomendasi (skor ≥ ${f(amb[0]?.v)})</b>
+  <div class="vonis ${lolos ? "pos" : "info"}"><b>${lolos} dari ${rows.length} saham ini lolos ambang rekomendasi (skor ≥ ${f(ambang)})</b>
   Sisanya masuk daftar pantau: skornya tertinggi berikutnya tetapi belum cukup kuat. Saham yang diberi sinyal hindari oleh pakar sudah dikeluarkan.</div>
-  <div class="kartu"><table><tr><th>#</th><th>Saham</th><th class="n">Harga</th><th class="n">Skor</th><th>Status</th><th>Alasan utama (pakar)</th></tr>
+  <div class="grid2">
+    <div class="kartu"><h3>Skor 10 saham teratas <small>garis putus = ambang rekomendasi</small></h3>
+    ${grafikBatang(rows.map(r => ({ label: r.kode, note: nama(r.label), value: num(r.skor), cls: r.lolos === "true" ? "pos" : "info", logo: logoEmiten(r.kode, 24) })), { ref: ambang, refLabel: "Ambang rekomendasi (parameter pakar)", fmt: v => f(v) })}</div>
+    <div class="kartu"><h3>Pergerakan harga 3 bulan <small>5 teratas, % sejak 3 bulan lalu</small></h3>${grafikMomentum(rows.map(r => r.kode))}</div>
+  </div>
+  <div class="kartu"><table><tr><th>#</th><th>Saham</th><th class="n">Harga</th><th class="n">1 bulan</th><th>3 bulan</th><th class="n">Skor</th><th>Status</th><th>Alasan utama (pakar)</th></tr>
   ${rows.map((r, i) => {
     const warn = (ks[r.kode] || []).filter(x => x.sifat === "Peringatan");
-    return `<tr><td>${i + 1}</td><td><span class="kode">${r.kode}</span><div class="nama">${esc(nama(r.label))} · ${esc(r.sektor.replace("Sektor ", ""))}</div></td>
-    <td class="n">${rp(r.harga)}</td><td class="n"><b>${f(r.skor)}</b></td>
+    return `<tr style="cursor:pointer" onclick="bukaCek('${r.kode}')"><td>${i + 1}</td><td>${sel(r.kode, r.label, r.sektor.replace("Sektor ", ""))}</td>
+    <td class="n">${rp(r.harga)}</td><td class="n">${pct(ubah(r.kode, 21))}</td><td>${spark(r.kode)}</td><td class="n"><b>${f(r.skor)}</b></td>
     <td>${r.lolos === "true" ? '<span class="tag pos">Rekomendasi</span>' : '<span class="tag info">Pantau</span>'}</td>
     <td>${alasanTerpilih(ks[r.kode], H.prioritas).map(x => tag(x)).join("")}${warn.length ? `<span class="tag neg" title="${esc(warn.map(w => w.label).join(", "))}">${warn.length} catatan risiko</span>` : ""}</td></tr>`;
   }).join("")}</table>
-  <p class="catatan">Klik "Apakah saham ini layak dibeli?" untuk alasan lengkap satu saham. Pakar yang dipakai horizon ini: ${H.pakar}.</p></div>`);
+  <p class="catatan">Klik baris untuk alasan lengkap satu saham. Pakar yang dipakai horizon ini: ${H.pakar}.</p></div>`);
 }
 
 // ------------------------------------------------------------------ tugas: profil, dividen, pakar pilihan
@@ -126,9 +159,10 @@ async function tugasProfil() {
   tampil(`<h1>Saham yang cocok dengan profil saya</h1><p class="sub">Pilih profil risiko Anda. Rekomendasi disesuaikan dengan kewajiban kesesuaian profil risiko nasabah (OJK).</p>
   <div class="input"><label>Profil risiko<select id="profil" onchange="buka('profil')">${["Konservatif", "Moderat", "Agresif"].map(x => `<option ${x === p ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
   <div class="vonis info"><b>Profil ${p}</b>${ket[p]}</div>
-  <div class="kartu"><table><tr><th>Saham</th><th class="n">Skor (adaptif regime)</th><th>Alasan</th></tr>
-  ${rows.map(r => `<tr><td><span class="kode">${r.kode}</span><div class="nama">${esc(nama(r.label))}</div></td><td class="n">${f(r.skor)}</td>
-  <td>${alasanTerpilih(ks[r.kode], ["DividenAndalan", "DividenMengalahkanSBN", "FundamentalKuat", "ZonaAman", "TrenNaik", "AkumulasiBandar"]).map(x => tag(x)).join("")}</td></tr>`).join("") || '<tr><td colspan="3">Tidak ada saham yang memenuhi profil ini saat ini.</td></tr>'}</table></div>`);
+  ${rows.length ? `<div class="kartu"><h3>Skor saham yang cocok untuk profil ${p} <small>skor adaptif terhadap regime pasar</small></h3>${grafikBatang(rows.map(r => ({ label: r.kode, note: nama(r.label), value: num(r.skor), logo: logoEmiten(r.kode, 24) })))}</div>` : ""}
+  <div class="kartu"><table><tr><th>Saham</th><th class="n">1 bulan</th><th>3 bulan</th><th class="n">Skor (adaptif regime)</th><th>Alasan</th></tr>
+  ${rows.map(r => `<tr><td>${sel(r.kode, r.label)}</td><td class="n">${pct(ubah(r.kode, 21))}</td><td>${spark(r.kode)}</td><td class="n">${f(r.skor)}</td>
+  <td>${alasanTerpilih(ks[r.kode], ["DividenAndalan", "DividenMengalahkanSBN", "FundamentalKuat", "ZonaAman", "TrenNaik", "AkumulasiBandar"]).map(x => tag(x)).join("")}</td></tr>`).join("") || '<tr><td colspan="5">Tidak ada saham yang memenuhi profil ini saat ini.</td></tr>'}</table></div>`);
 }
 async function tugasDividen() {
   const rows = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) ?dy ?dpr ?sbn ?lolos WHERE { ?e ex:kodeSaham ?kode ; rdfs:label ?l ; ex:dividendYield ?dy ; ex:dpr ?dpr .
@@ -138,8 +172,10 @@ async function tugasDividen() {
   tampil(`<h1>Saham dividen untuk pendapatan rutin</h1>
   <p class="sub">Prinsip Prof. Lukas Setia Atmaja: dividen harus <b>mengalahkan imbal hasil SBN</b> (instrumen bebas risiko) dan <b>berkelanjutan</b> (payout ratio ≤ ${f(pr[0]?.v, 0)}%).</p>
   <div class="vonis info"><b>Yield SBN 10 tahun saat ini: ${f(rows[0]?.sbn, 2)}%</b>Saham dengan yield dividen di atas angka ini memberi pendapatan lebih besar daripada obligasi negara.</div>
+  <div class="kartu"><h3>Yield dividen vs yield SBN 10 tahun <small>hijau = mengalahkan SBN & berkelanjutan</small></h3>
+  ${grafikBatang(rows.map(r => ({ label: r.kode, note: `payout ${f(r.dpr, 0)}%`, value: num(r.dy), cls: r.lolos === "true" ? "pos" : num(r.dpr) > num(pr[0]?.v) ? "neg" : "info", logo: logoEmiten(r.kode, 24) })), { ref: num(rows[0]?.sbn), refLabel: "Yield SBN 10 tahun", fmt: v => f(v, 2) + "%" })}</div>
   <div class="kartu"><table><tr><th>Saham</th><th class="n">Yield dividen</th><th class="n">Payout ratio</th><th>Kesimpulan</th></tr>
-  ${rows.map(r => `<tr><td><span class="kode">${r.kode}</span><div class="nama">${esc(nama(r.label))}</div></td><td class="n">${f(r.dy, 2)}%</td><td class="n">${f(r.dpr, 0)}%</td>
+  ${rows.map(r => `<tr><td>${sel(r.kode, r.label)}</td><td class="n">${f(r.dy, 2)}%</td><td class="n">${f(r.dpr, 0)}%</td>
   <td>${r.lolos === "true" ? '<span class="tag pos">Mengalahkan SBN & berkelanjutan</span>' : num(r.dpr) > num(pr[0]?.v) ? '<span class="tag neg">Payout terlalu tinggi</span>' : '<span class="tag info">Di bawah yield SBN</span>'}</td></tr>`).join("")}</table></div>`);
 }
 const PAKAR_PILIH = {
@@ -168,8 +204,17 @@ async function tugasPakarPilih() {
   <div class="input"><label>Pakar & kriteria<select id="pp" onchange="buka('pakarpilih')">${Object.keys(PAKAR_PILIH).map(k => `<option ${k === pilih ? "selected" : ""}>${k}</option>`).join("")}</select></label></div>
   <div class="vonis info"><b>${rows.length} saham lolos</b>${esc(ket)}</div>
   ${pr.map(p => `<div class="kartu"><b>${esc(p.pakar)}</b>: ${esc(p.prinsip)}<div class="pakar">Beda dari pengetahuan umum: ${esc(p.beda)} · Sumber: ${esc(p.sumber || "-")}</div></div>`).join("")}
+  ${rows.length ? `<div class="kartu"><h3>Valuasi saham yang lolos <small>PER (×), makin pendek makin murah terhadap laba</small></h3>${grafikBatang(rows.filter(r => !isNaN(num(r.per))).slice(0, 15).map(r => ({ label: r.kode, note: `ROE ${f(r.roe)}%`, value: num(r.per), cls: num(r.per) < 0 ? "neg" : "", logo: logoEmiten(r.kode, 24) })), { fmt: v => f(v) + "×" })}</div>` : ""}
   <div class="kartu"><table><tr><th>Saham</th><th class="n">Harga</th><th class="n">PER</th><th class="n">PBV</th><th class="n">ROE</th><th class="n">PEG</th></tr>
-  ${rows.map(r => `<tr><td><span class="kode">${r.kode}</span><div class="nama">${esc(nama(r.label))}</div></td><td class="n">${rp(r.harga)}</td><td class="n">${f(r.per)}×</td><td class="n">${f(r.pbv, 2)}×</td><td class="n">${f(r.roe)}%</td><td class="n">${f(r.peg, 2)}</td></tr>`).join("") || '<tr><td colspan="6">Belum ada saham yang memenuhi kriteria ini dengan data saat ini.</td></tr>'}</table></div>`);
+  ${rows.map(r => `<tr style="cursor:pointer" onclick="bukaCek('${r.kode}')"><td>${sel(r.kode, r.label)}</td><td class="n">${rp(r.harga)}</td><td class="n">${f(r.per)}×</td><td class="n">${f(r.pbv, 2)}×</td><td class="n">${f(r.roe)}%</td><td class="n">${f(r.peg, 2)}</td></tr>`).join("") || '<tr><td colspan="6">Belum ada saham yang memenuhi kriteria ini dengan data saat ini.</td></tr>'}</table></div>`);
+}
+
+// ------------------------------------------------------------------ grafik harga + MA50/MA200 + level keputusan
+function grafikHarga(kode, refs = [], n = 252) {
+  const r = riwayat(kode); if (!r) return '<p class="catatan">Riwayat harga belum ada. Klik ↻ Perbarui data (butuh internet).</p>';
+  const c = r.c, m50 = sma(c, 50), m200 = sma(c, 200), a = Math.max(0, c.length - n);
+  return grafikGaris(r.t.slice(a), [{ nama: "Harga", v: c.slice(a), warna: WARNA.utama, tebal: 2.2 }, { nama: "MA50", v: m50.slice(a), warna: WARNA.kuning, tebal: 1.3 }, { nama: "MA200", v: m200.slice(a), warna: "#7c3aed", tebal: 1.3, putus: true }],
+    { refs: refs.filter(x => !isNaN(x.v)), fmt: v => f(v, 0) });
 }
 
 // ------------------------------------------------------------------ tugas: cek satu saham
@@ -185,8 +230,9 @@ async function infoEmiten(kode, ds = PELLET) {
   return r[0] || {};
 }
 async function tugasCek() {
-  const kode = $("#cek-kode")?.value || "ANTM";
+  const kode = $("#cek-kode")?.value || CEK_KODE; CEK_KODE = kode;
   const [d, ks] = [await infoEmiten(kode), (await kesimpulan([kode]))[kode] || []];
+  const amb = Object.fromEntries((await q(`SELECT ?h ?v WHERE { VALUES ?h { "SEKARANG" "BULANAN" "TAHUNAN" } BIND(IRI(CONCAT(STR(ex:), "Param_AMBANG_", ?h)) AS ?p) ?p ex:nilaiParameter ?v }`)).map(r => [r.h, r.v]));
   const ada = n => ks.some(r => r.n === n);
   const pos = ks.filter(r => r.sifat === "Positif"), neg = ks.filter(r => r.sifat === "Peringatan");
   let v;
@@ -197,13 +243,20 @@ async function tugasCek() {
   const pakarSet = [...new Set(ks.flatMap(r => (r.pakar || "").split(", ").filter(Boolean)))];
   tampil(`<h1>Apakah saham ini layak dibeli?</h1><p class="sub">Pilih saham; sistem mengumpulkan semua kesimpulan pakar tentang saham itu.</p>
   <div class="input">${pilihEmiten("cek-kode", kode)}<button onclick="buka('cek')">Cek</button></div>
-  <div class="vonis ${v[0]}"><b>${kode} · ${v[1]}</b>${v[2]}</div>
+  <div class="vonis ${v[0]}"><div class="saham">${logoEmiten(kode, 40)}<div><b>${kode} · ${v[1]}</b>${esc(nama(d.label))} · ${esc((d.sektor || "").replace("Sektor ", ""))}. ${v[2]}</div></div></div>
   <div class="angka">
     <div><small>Harga</small><b>${rp(d.harga)}</b></div><div><small>Nilai wajar (upside)</small><b>${rp(d.wajar)}</b> ${pct(d.upside, 0)}</div>
     <div><small>PER · PBV</small><b>${f(d.per)}× · ${f(d.pbv, 2)}×</b></div><div><small>ROE · Dividen</small><b>${f(d.roe)}% · ${f(d.dy, 1)}%</b></div>
     <div><small>Skor hari ini</small><b>${f(d.s)}</b></div><div><small>Skor 1 bulan</small><b>${f(d.b2)}</b></div><div><small>Skor 1 tahun</small><b>${f(d.t)}</b></div>
     <div><small>Batas cut loss (O'Neil 8%)</small><b>${rp(d.cl)}</b></div></div>
-  <div class="dua" style="margin-top:14px">
+  <div class="grid-52">
+    <div class="kartu"><h3>Harga 1 tahun & level keputusan pakar <small>arahkan kursor untuk melihat angka</small></h3>${grafikHarga(kode, [
+      { v: num(d.wajar), label: "Nilai wajar", warna: WARNA.naik }, { v: num(d.tp), label: "Target", warna: WARNA.aksen }, { v: num(d.cl), label: "Cut loss", warna: WARNA.turun }])}</div>
+    <div class="kartu"><h3>Skor per jangka waktu <small>garis putus = ambang tiap horizon</small></h3>
+    ${grafikBatang([["Hari ini", d.s, amb.SEKARANG], ["1 bulan", d.b2, amb.BULANAN], ["1 tahun", d.t, amb.TAHUNAN]].map(([l, v, a]) => ({ label: l, value: num(v), ref: num(a), cls: num(v) >= num(a) ? "pos" : "info" })), { fmt: v => f(v) })}
+    <h3 style="margin-top:18px">Suara pakar</h3>${grafikBatang([{ label: "Alasan positif", value: pos.length, cls: "pos" }, { label: "Peringatan", value: neg.length, cls: "neg" }], { fmt: v => f(v, 0) })}</div>
+  </div>
+  <div class="grid2">
     <div class="kartu"><h3 style="margin-top:0">Alasan positif (${pos.length})</h3>${(() => {
       const urut = [...alasanTerpilih(pos, [...HORIZON.sekarang.prioritas, ...HORIZON.tahunan.prioritas], 8)];
       const sisa = pos.filter(r => !urut.includes(r)), li = r => `<li><b>${esc(r.label)}</b><div class="pakar">${esc(r.pakar || "aturan sistem")}</div></li>`;
@@ -224,6 +277,9 @@ async function tugasRencana() {
   <div class="input">${pilihEmiten("rc-kode", kode)}<label>Modal (Rp)<input id="rc-modal" type="number" step="1000000" value="${modal}"></label>
   <label>Pengalaman<select id="rc-pengalaman"><option value="pemula" ${pemula ? "selected" : ""}>Pemula</option><option value="ahli" ${!pemula ? "selected" : ""}>Berpengalaman</option></select></label><button onclick="buka('rencana')">Hitung</button></div>
   ${hindari ? '<div class="vonis neg"><b>Peringatan: saham ini sedang diberi sinyal hindari</b>Rencana di bawah hanya untuk latihan; pertimbangkan saham lain.</div>' : ""}
+  <div class="grid-52"><div class="kartu"><h3>Rencana di grafik harga 6 bulan</h3>${grafikHarga(kode, [{ v: harga, label: "Beli", warna: WARNA.utama }, { v: num(d.tp), label: "Target", warna: WARNA.naik }, { v: sl, label: "Cut loss", warna: WARNA.turun }], 126)}</div>
+  <div class="kartu"><h3>Untung vs rugi per lot</h3>${grafikBatang([{ label: "Potensi untung", value: (num(d.tp) - harga) * 100, cls: "pos" }, { label: "Risiko rugi", value: -(harga - sl) * 100, cls: "neg" }], { fmt: v => rp(v) })}
+  <p class="catatan">Rasio untung : rugi ≈ <b>${f((num(d.tp) - harga) / Math.max(harga - sl, 1), 1)} : 1</b>. Pakar menyarankan minimal 2 : 1.</p></div></div>
   <div class="kartu"><ol style="margin:0;padding-left:20px;line-height:1.9">
     <li>Alokasikan maksimal <b>${f(porsi, 1)}% modal</b> (${rp(alokasi)}) → beli <b>${lot} lot</b> di sekitar ${rp(harga)} (${rp(lot * 100 * harga)}).</li>
     <li>Pasang <b>cut loss di ${rp(sl)}</b> (${f((sl / harga - 1) * 100, 1)}% dari harga beli). Jika tersentuh, jual tanpa menunda (O'Neil). Risiko maksimal ≈ <b>${rp(risiko)}</b> (${f(risiko / modal * 100, 2)}% modal).</li>
@@ -249,6 +305,7 @@ async function tugasPunya() {
   tampil(`<h1>Saham saya turun: jual atau tahan?</h1><p class="sub">Masukkan harga beli Anda. Sistem menampilkan pandangan beberapa pakar, karena di sinilah pendapat pakar sering berbeda.</p>
   <div class="input">${pilihEmiten("pn-kode", kode)}<label>Harga beli Anda (Rp)<input id="pn-beli" type="number" value="${Math.round(hb)}"></label><button onclick="buka('punya')">Nilai</button></div>
   <div class="vonis ${v[0]}"><b>${v[1]}</b>Harga sekarang ${rp(d.harga)} · posisi Anda ${pct(rugi)}</div>
+  <div class="kartu"><h3>Posisi Anda di grafik harga <small>batas cut loss O'Neil = harga beli − ${f(cut, 0)}%</small></h3>${grafikHarga(kode, [{ v: hb, label: "Harga beli", warna: WARNA.utama }, { v: hb * (1 - cut / 100), label: "Cut loss", warna: WARNA.turun }])}</div>
   <div class="kartu"><table><tr><th>Pakar</th><th>Pandangan</th></tr>${pandangan.map(([p, [s, t]]) => `<tr><td><b>${p}</b></td><td><span class="tag ${s}">${s === "pos" ? "Tahan" : s === "neg" ? "Waspada" : "Netral"}</span> ${t}</td></tr>`).join("")}</table></div>`);
 }
 
@@ -259,7 +316,8 @@ async function tugasHindari() {
   ?e ex:kodeSaham ?kode ; rdfs:label ?l ; a ?c . FILTER(?c IN (${kls.map(k => "ex:" + k).join(", ")})) ?c rdfs:label ?cl .
   OPTIONAL { ?c ex:prinsipPenentu ?p . ?p ex:dikemukakanOleh ?pk . ?pk rdfs:label ?pkn } FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?kode ORDER BY ?kode`);
   tampil(`<h1>Saham yang sebaiknya dihindari</h1><p class="sub">Termasuk <b>pola chart yang tampak bagus tetapi berbahaya</b> menurut pakar: bull trap (William Hartanto) dan false breakout (Andy Senjaya), serta risiko kebangkrutan (Altman), manipulasi laba (Beneish), dan saham gorengan.</p>
-  <div class="kartu"><table><tr><th>Saham</th><th>Alasan</th><th>Pakar</th></tr>${rows.map(r => `<tr><td><span class="kode">${r.kode}</span><div class="nama">${esc(nama(r.label))}</div></td>
+  ${rows.length ? `<div class="kartu"><h3>Jumlah peringatan pakar per saham <small>makin panjang makin banyak alasan untuk menghindar</small></h3>${grafikBatang(rows.map(r => ({ label: r.kode, note: nama(r.label), value: r.alasan.split(" | ").length, cls: "neg", logo: logoEmiten(r.kode, 24) })).sort((a, b) => b.value - a.value), { fmt: v => f(v, 0) })}</div>` : ""}
+  <div class="kartu"><table><tr><th>Saham</th><th>Alasan</th><th>Pakar</th></tr>${rows.map(r => `<tr><td>${sel(r.kode, r.label)}</td>
   <td>${r.alasan.split(" | ").map(a => `<span class="tag neg">${esc(a)}</span>`).join("")}</td><td class="pakar">${esc(r.pakar)}</td></tr>`).join("") || '<tr><td colspan="3">Tidak ada.</td></tr>'}</table></div>`);
 }
 
@@ -276,17 +334,26 @@ async function tugasPasar() {
   const reg = await q(`SELECT ?label ?stres WHERE { ?k a ex:KondisiPasarAktif ; ex:regimeTerdeteksi ?r ; ex:skorStresPasar ?stres . ?r rdfs:label ?label } LIMIT 1`);
   let pasar = []; try { pasar = (await (await fetch("/api/pasar")).json()).data || []; } catch (e) {}
   const kel = ["Indeks", "Komoditas", "Kurs", "Yield"];
+  const stres = num(reg[0]?.stres);
+  const kartuPasar = p => `<div class="p-kartu"><div class="atas">${logoPasar(p.simbol, 24)}<span title="${esc(p.nama)}">${esc(p.nama)}</span></div>
+    <div class="bawah"><div><div class="h">${f(p.harga, num(p.harga) < 100 ? 2 : 0)}</div><small>${pct(p.perubahan1HariPersen, 2)} hari ini · ${pct(p.perubahan1BulanPersen, 1)} 1 bln</small></div>${spark(p.simbol)}</div></div>`;
+  const idx = pasar.filter(p => p.kelompok === "Indeks" && !/VIX|DX-Y/.test(p.simbol));
   tampil(`<h1>Kondisi pasar hari ini</h1><p class="sub">Regime pasar menentukan cara sistem menimbang analisis (Ray Dalio: strategi berubah mengikuti regime).</p>
-  <div class="vonis ${num(reg[0]?.stres) >= 8 ? "neg" : num(reg[0]?.stres) >= 5 ? "info" : "pos"}"><b>${esc(reg[0]?.label || "-")}</b>Skor stres pasar ${f(reg[0]?.stres, 0)} dari 12.
-  ${kp.length ? "Kesimpulan pakar tentang pasar: " + kp.map(x => `<span class="tag neg">${esc(x.label)}</span>`).join("") : ""}</div>
+  <div class="grid-52">
+    <div class="kartu"><h3>Regime pasar: ${esc(reg[0]?.label || "-")}</h3><div class="grid2" style="align-items:center">
+      ${gauge(stres, 0, 12, [{ sampai: 4, warna: WARNA.naik, label: "Tenang" }, { sampai: 7, warna: WARNA.kuning, label: "Waspada" }, { sampai: 12, warna: WARNA.turun, label: "Tertekan" }], "Skor stres pasar (0–12)")}
+      <div>${kp.length ? "<p class='catatan' style='margin:0 0 6px'>Kesimpulan pakar tentang pasar:</p>" + kp.map(x => `<span class="tag neg">${esc(x.label)}</span>`).join("") : '<span class="tag pos">Tidak ada peringatan pakar tentang pasar</span>'}</div></div></div>
+    <div class="kartu"><h3>IHSG 1 tahun <small>dengan MA50 & MA200</small></h3>${riwayat("^JKSE") ? (() => { const r = riwayat("^JKSE"); return grafikGaris(r.t, [{ nama: "IHSG", v: r.c, warna: WARNA.utama }, { nama: "MA50", v: sma(r.c, 50), warna: WARNA.kuning, tebal: 1.2 }, { nama: "MA200", v: sma(r.c, 200), warna: "#7c3aed", tebal: 1.2, putus: true }], { tinggi: 220, fmt: v => f(v, 0) }); })() : '<p class="catatan">Riwayat IHSG belum ada.</p>'}</div>
+  </div>
   <div class="angka">
     <div><small>IHSG vs akhir 2025</small><b>${pct(k.drawdownIHSGPersen)}</b></div><div><small>IHSG 1 bulan</small><b>${pct(k.perubahanIHSG1BulanPersen)}</b></div>
     <div><small>USD/IDR</small><b>${f(k.kursUSDIDR, 0)}</b></div><div><small>BI-Rate</small><b>${f(k.biRatePersen, 2)}%</b></div>
     <div><small>CDS 5 tahun</small><b>${f(k.cds5YBps, 0)} bps</b></div><div><small>Emas</small><b>US$${f(k.emasUSD, 0)}</b></div>
     <div><small>Brent</small><b>US$${f(k.brentUSD, 1)}</b></div><div><small>VIX</small><b>${f(k.vixLevel, 1)}</b></div>
     <div><small>Risiko geopolitik (GPR)</small><b>${f(k.gprGlobal, 0)}</b></div><div><small>Berita negatif 30 hari</small><b>${f(k.pesimismeMediaPersen, 0)}%</b></div></div>
-  ${pasar.length ? kel.map(g => { const a = pasar.filter(p => p.kelompok === g); return a.length ? `<h3>${g}</h3><div class="kartu"><table><tr><th>Nama</th><th class="n">Terakhir</th><th class="n">1 hari</th><th class="n">1 bulan</th></tr>
-    ${a.map(p => `<tr><td>${esc(p.nama)}</td><td class="n">${f(p.harga, 2)}</td><td class="n">${pct(p.perubahan1HariPersen, 2)}</td><td class="n">${pct(p.perubahan1BulanPersen, 1)}</td></tr>`).join("")}</table></div>` : ""; }).join("")
+  ${idx.length ? `<div class="kartu"><h3>Indeks saham dunia: perubahan 1 bulan <small>pasar global takut → asing keluar dari negara berkembang (Murphy)</small></h3>
+    ${grafikBatang(idx.map(p => ({ label: (PASAR_INFO[p.simbol] || [p.nama])[0], value: num(p.perubahan1BulanPersen), cls: num(p.perubahan1BulanPersen) >= 0 ? "pos" : "neg", logo: logoPasar(p.simbol, 22) })).sort((a, b) => b.value - a.value), { fmt: v => (v >= 0 ? "+" : "") + f(v, 1) + "%" })}</div>` : ""}
+  ${pasar.length ? ["Indeks", "Komoditas", "Kurs", "Yield"].map(g => { const a = pasar.filter(p => p.kelompok === g); return a.length ? `<h3>${g}</h3><div class="pasar-grid">${a.map(kartuPasar).join("")}</div>` : ""; }).join("")
     : '<div class="kartu catatan">Data indeks global, komoditas, dan kurs real-time belum diambil. Klik <b>↻ Perbarui data</b> di kanan atas (butuh internet).</div>'}
   <p class="catatan">Waktu data indeks global: ${esc(pasar[0]?.waktu || "-")} WIB (Yahoo Finance, tertunda ±15 menit).</p>`);
 }
@@ -300,15 +367,23 @@ async function tugasGeo() {
   const acl = await q(`SELECT (SAMPLE(?l) AS ?label) ?n ?b ?esk WHERE { ?e ex:jumlahKejadianACLED30Hari ?n ; ex:rataKejadianACLED30Hari ?b ; rdfs:label ?l . BIND(EXISTS { ?e a ex:EskalasiKonflikTerukur } AS ?esk) } GROUP BY ?e ?n ?b ?esk`);
   const ber = await q(`SELECT ?judul ?media ?tgl ?nada ?url WHERE { ?b a ex:Berita ; ex:judulBerita ?judul ; ex:namaMedia ?media ; ex:tanggalTerbit ?tgl ; ex:skorSentimenBerita ?nada . OPTIONAL { ?b ex:urlSumber ?url } } ORDER BY DESC(?tgl) LIMIT 15`);
   const s = v => v.replace(/Sektor /g, "");
+  const ambG = Object.fromEntries((await q(`SELECT ?n ?v WHERE { VALUES ?n { "CI_GPR_TINGGI" "CI_GPR_EKSTREM" "CI_GPR_ANCAMAN" "TETLOCK_PESIMIS" "ACLED_LONJAKAN" } BIND(IRI(CONCAT(STR(ex:), "Param_", ?n)) AS ?p) ?p ex:nilaiParameter ?v }`)).map(r => [r.n, r.v]));
   tampil(`<h1>Dampak geopolitik & berita terbaru</h1>
   <p class="sub">Risiko geopolitik diukur dengan <b>indeks GPR</b> (Caldara & Iacoviello, Federal Reserve) dan <b>jumlah kejadian konflik ACLED</b>, bukan dari judul berita saja. Dampaknya dirambatkan lewat rantai makro (Ray Dalio) ke sektor.</p>
   <div class="vonis ${kp.some(x => x.n.startsWith("RisikoGeo") || x.n === "AncamanGeopolitikTinggi") ? "neg" : "pos"}"><b>GPR global ${f(k.gprGlobal, 0)} · ancaman ${f(k.gprAncaman, 0)}</b>Rata-rata historis 1985–2019 = 100. ${kp.map(x => `<span class="tag neg">${esc(x.label)}</span>`).join("") || "Risiko geopolitik normal."}</div>
-  ${acl.filter(a => a.label).length ? `<h3>Konflik terukur (ACLED, 30 hari)</h3><div class="kartu"><table><tr><th>Peristiwa</th><th class="n">Kejadian 30 hari</th><th class="n">Rata-rata normal</th><th>Status</th></tr>
+  <div class="grid3">
+    <div class="kartu">${gauge(num(k.gprGlobal), 0, 300, [{ sampai: num(ambG.CI_GPR_TINGGI) || 130, warna: WARNA.naik, label: "Normal" }, { sampai: num(ambG.CI_GPR_EKSTREM) || 200, warna: WARNA.kuning, label: "Tinggi" }, { sampai: 300, warna: WARNA.turun, label: "Ekstrem" }], "Indeks GPR global (Caldara & Iacoviello)")}</div>
+    <div class="kartu">${gauge(num(k.gprAncaman), 0, 300, [{ sampai: num(ambG.CI_GPR_ANCAMAN) || 150, warna: WARNA.naik, label: "Normal" }, { sampai: 300, warna: WARNA.turun, label: "Ancaman tinggi" }], "GPR subindeks ancaman")}</div>
+    <div class="kartu">${gauge(num(k.pesimismeMediaPersen), 0, 100, [{ sampai: num(ambG.TETLOCK_PESIMIS) || 60, warna: WARNA.naik, label: "Wajar" }, { sampai: 100, warna: WARNA.turun, label: "Media pesimis" }], "Berita negatif 30 hari (%) · Tetlock")}</div>
+  </div>
+  ${acl.filter(a => a.label).length ? `<h3>Konflik terukur (ACLED, 30 hari)</h3><div class="kartu">${grafikBatang(acl.filter(a => a.label).map(a => ({ label: a.label.replace(/^.*?—\s*/, ""), value: num(a.n), ref: num(a.b), cls: a.esk === "true" ? "neg" : "info" })), { fmt: v => f(v, 0) })}<p class="catatan">Batang = kejadian 30 hari terakhir; garis putus = rata-rata normal. Eskalasi bila ≥ ${f(ambG.ACLED_LONJAKAN, 1)}× normal (parameter ACLED_LONJAKAN).</p></div><div class="kartu"><table><tr><th>Peristiwa</th><th class="n">Kejadian 30 hari</th><th class="n">Rata-rata normal</th><th>Status</th></tr>
   ${acl.filter(a => a.label).map(a => `<tr><td>${esc(a.label)}</td><td class="n">${f(a.n, 0)}</td><td class="n">${f(a.b, 0)}</td><td>${a.esk === "true" ? '<span class="tag neg">Eskalasi</span>' : '<span class="tag info">Normal</span>'}</td></tr>`).join("")}</table></div>`
     : '<div class="kartu catatan">Data ACLED belum ada. Isi ACLED_EMAIL & ACLED_PASSWORD di data/live/kunci_api.env lalu klik ↻ Perbarui data.</div>'}
   <h3>Rantai dampak yang sedang aktif</h3><div class="kartu"><table><tr><th>Pergerakan makro</th><th>Dipicu oleh</th><th>Sektor diuntungkan</th><th>Sektor dirugikan</th></tr>
   ${mv.map(m => `<tr><td><b>${esc(m.label)}</b></td><td class="pakar">${esc(m.pemicu || "indikator pasar")}</td><td>${esc(s(m.untung || "-"))}</td><td>${esc(s(m.rugi || "-"))}</td></tr>`).join("")}</table></div>
-  <h3>Berita terbaru yang dibaca sistem</h3><div class="kartu"><table><tr><th>Tanggal</th><th>Judul</th><th>Media</th><th class="n">Nada</th></tr>
+  <h3>Berita terbaru yang dibaca sistem</h3>
+  <div class="kartu rapat">${grafikBatang([["Positif", ber.filter(b => num(b.nada) > 0.1).length, "pos"], ["Netral", ber.filter(b => Math.abs(num(b.nada)) <= 0.1).length, "info"], ["Negatif", ber.filter(b => num(b.nada) < -0.1).length, "neg"]].map(([l, v, c]) => ({ label: l, value: v, cls: c })), { fmt: v => f(v, 0) + " berita" })}</div>
+  <div class="kartu"><table><tr><th>Tanggal</th><th>Judul</th><th>Media</th><th class="n">Nada</th></tr>
   ${ber.map(b => `<tr><td class="n">${esc(b.tgl.slice(0, 10))}</td><td>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.judul)}</a>` : esc(b.judul)}</td><td class="nama">${esc(b.media)}</td><td class="n">${pct(num(b.nada) * 100, 0).replace("%", "")}</td></tr>`).join("")}</table>
   <p class="catatan">Nada −100 (sangat negatif) s.d. +100. Bobot berita = kredibilitas media × peluruhan waktu; berita negatif meluruh lebih lambat (Heston & Sinha 2016).</p></div>`);
 }
@@ -320,6 +395,7 @@ async function tugasSektor() {
   OPTIONAL { ?s a ?c . ?c rdfs:label ?kl . FILTER(?c IN (ex:SektorBullishKuat, ex:SektorBullishModerat, ex:SektorNetral, ex:SektorBearish, ex:SektorInti, ex:SektorSatelit)) }
   OPTIONAL { ?s ex:memilikiTailwind ?t . ?t rdfs:label ?tw } OPTIONAL { ?s ex:memilikiHeadwind ?h . ?h rdfs:label ?hw } } GROUP BY ?s ORDER BY DESC(?skor)`);
   tampil(`<h1>Sektor mana yang sedang bagus?</h1><p class="sub">Langkah pertama memilih saham adalah memilih industri yang tepat (Timothy Ronald). Sektor dinilai di tiga skenario (Howard Marks: pikirkan rentang kemungkinan) dan fase siklus (Sam Stovall).</p>
+  <div class="kartu"><h3>Skor harapan sektor <small>rata-rata tertimbang skenario bull/base/bear</small></h3>${grafikBatang(rows.filter(r => !isNaN(num(r.skor))).map(r => ({ label: r.label.replace("Sektor ", ""), value: num(r.skor), cls: /Bearish/.test(r.status || "") ? "neg" : /Bullish/.test(r.status || "") ? "pos" : "info" })), { fmt: v => f(v) })}</div>
   <div class="kartu"><table><tr><th>Sektor</th><th class="n">Skor harapan</th><th>Status</th><th>Angin pendorong</th><th>Angin penghambat</th></tr>
   ${rows.map(r => `<tr><td><b>${esc(r.label.replace("Sektor ", ""))}</b></td><td class="n">${f(r.skor)}</td>
   <td>${(r.status || "").split(" | ").filter(Boolean).map(x => `<span class="tag ${/Bearish/.test(x) ? "neg" : /Bullish|Inti|Satelit/.test(x) ? "pos" : "info"}">${esc(x)}</span>`).join("")}</td>
@@ -329,7 +405,7 @@ async function tugasSektor() {
 // ------------------------------------------------------------------ tugas: apa kata pakar
 async function tugasPakar() {
   const daftarP = await q(`SELECT ?pk (SAMPLE(?l) AS ?nama) (SAMPLE(?a) AS ?area) (COUNT(DISTINCT ?p) AS ?n) WHERE { ?pk a ex:Pakar ; rdfs:label ?l ; ex:areaKeahlian ?a . ?p ex:dikemukakanOleh ?pk } GROUP BY ?pk ORDER BY ?nama`);
-  const pilih = $("#pk")?.value || (daftarP.find(p => p.pk.endsWith("LoKhengHong")) || daftarP[0]).pk;
+  const pilih = $("#pk")?.value || (PK_PILIH && NS + PK_PILIH) || (daftarP.find(p => p.pk.endsWith("LoKhengHong")) || daftarP[0]).pk; PK_PILIH = null;
   const id = pilih.replace(NS, "");
   const pr = await q(`SELECT ?p ?jenis ?prinsip ?beda ?sumber ?url WHERE { ?p ex:dikemukakanOleh ex:${id} ; ex:ringkasanPrinsip ?prinsip ; ex:bedaDariPengetahuanUmum ?beda ; a ?j . ?j rdfs:subClassOf ex:PrinsipPakar .
   BIND(STRAFTER(STR(?j), "#") AS ?jenis) OPTIONAL { ?p ex:sumberReferensi ?sumber } OPTIONAL { ?p ex:urlSumber ?url } }`);
@@ -342,8 +418,8 @@ async function tugasPakar() {
   <h3>Prinsip</h3>${pr.map(p => `<div class="kartu">${esc(p.prinsip)}<div class="pakar">Beda dari pengetahuan umum: ${esc(p.beda)}<br>Sumber: ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.sumber || p.url)}</a>` : esc(p.sumber || "-")} · ${esc(p.p.replace(NS, ""))}</div></div>`).join("")}
   ${par.length ? `<h3>Angka acuan pakar (bisa diubah di "Ubah angka acuan pakar")</h3><div class="kartu"><table><tr><th>Parameter</th><th>Arti</th><th class="n">Nilai</th><th>Status</th></tr>
   ${par.map(p => `<tr><td class="kode">${esc(p.param)}</td><td>${esc(p.label.split(" = ")[0])}</td><td class="n">${f(p.v, 3)}</td><td class="pakar">${esc(p.status || "")}</td></tr>`).join("")}</table></div>` : ""}
-  <h3>Saham yang saat ini memenuhi kesimpulan pakar ini</h3><div class="kartu"><table><tr><th>Kesimpulan</th><th>Saham</th></tr>
-  ${em.map(e => `<tr><td><b>${esc(e.kesimpulan)}</b></td><td>${esc(e.emiten)}</td></tr>`).join("") || '<tr><td colspan="2">Belum ada saham yang memenuhi.</td></tr>'}</table></div>`);
+  <h3>Saham yang saat ini memenuhi kesimpulan pakar ini</h3>${em.length ? `<div class="kartu">${grafikBatang(em.map(e => ({ label: e.kesimpulan, value: e.emiten.split(", ").length })).sort((a, b) => b.value - a.value), { fmt: v => f(v, 0) + " saham" })}</div>` : ""}<div class="kartu"><table><tr><th>Kesimpulan</th><th>Saham</th></tr>
+  ${em.map(e => `<tr><td><b>${esc(e.kesimpulan)}</b></td><td>${e.emiten.split(", ").map(k => `<span class="tag" style="cursor:pointer" onclick="bukaCek('${k}')">${k}</span>`).join("")}</td></tr>`).join("") || '<tr><td colspan="2">Belum ada saham yang memenuhi.</td></tr>'}</table></div>`);
 }
 
 // ------------------------------------------------------------------ tugas: simulasi (Jena live)
@@ -426,10 +502,185 @@ async function terapkanParameter() {
   } catch (e) { $("#hasil-sim").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
 }
 
+
+// ================================================================== REFERENSI & ALAT
+// ------------------------------------------------------------------ biodata pakar
+let BIO_PILIH = null, BIO_KEL = "Semua", PK_PILIH = null;
+const inisial = n => n.replace(/^(Dr\.|Prof\.|Prof\. Dr\.)\s*/g, "").split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+const avatar = (id, nm, besar = false) => `<span class="avatar ${besar ? "besar" : ""}">${inisial(nm)}${ASET.pakar.has(id + ".jpg") ? `<img alt="" src="pakar/${id}.jpg" onerror="this.remove()">` : ""}</span>`;
+async function tugasBiodata() {
+  const P = await q(`SELECT ?pk (SAMPLE(?l) AS ?nama) (SAMPLE(?a) AS ?area) (SAMPLE(?k) AS ?kel) (SAMPLE(?c) AS ?cat) (SAMPLE(?u) AS ?url) (COUNT(DISTINCT ?pr) AS ?nPr) (COUNT(DISTINCT ?x) AS ?nPar) WHERE {
+  ?pk a ex:Pakar ; rdfs:label ?l ; ex:areaKeahlian ?a ; ex:kelompokPakar ?k . OPTIONAL { ?pk rdfs:comment ?c } OPTIONAL { ?pk ex:urlSumber ?u }
+  OPTIONAL { ?pr ex:dikemukakanOleh ?pk . OPTIONAL { ?x ex:parameterDariPrinsip ?pr } } } GROUP BY ?pk ORDER BY ?kel ?nama`);
+  let AT = []; try { AT = (await (await fetch("/api/aturan")).json()).data || []; } catch (e) {}
+  const nAt = {}; AT.forEach(r => { (nAt[r.pakar] = nAt[r.pakar] || new Set()).add(r.kode_aturan); });
+  const kel = ["Semua", ...new Set(P.map(p => p.kel))];
+  const tampilP = P.filter(p => BIO_KEL === "Semua" || p.kel === BIO_KEL);
+  const id = p => p.pk.replace(NS, "");
+  let detail = "";
+  if (BIO_PILIH) {
+    const p = P.find(x => id(x) === BIO_PILIH);
+    const pr = await q(`SELECT ?prinsip ?beda ?sumber ?url ?area WHERE { ?p ex:dikemukakanOleh ex:${BIO_PILIH} ; ex:ringkasanPrinsip ?prinsip ; ex:bedaDariPengetahuanUmum ?beda . OPTIONAL { ?p ex:areaPrinsip ?area } OPTIONAL { ?p ex:sumberReferensi ?sumber } OPTIONAL { ?p ex:urlSumber ?url } }`);
+    const at = AT.filter(r => r.pakar === p.nama);
+    detail = `<div class="kartu"><div class="p-atas">${avatar(BIO_PILIH, p.nama, true)}<div><b style="font-size:19px">${esc(p.nama)}</b><small>${esc(p.kel)} · ${esc(p.area)}</small>
+      <div class="p-stat" style="margin-top:6px"><span class="tag">${p.nPr} prinsip</span><span class="tag">${nAt[p.nama]?.size || 0} aturan SWRL</span><span class="tag">${p.nPar} angka acuan</span></div></div></div>
+      <p class="p-isi">${esc(p.cat || "")}</p>${p.url ? `<p class="catatan">Profil/sumber: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></p>` : ""}
+      <h3>Prinsip yang dimodelkan</h3>${pr.map(x => `<div class="kartu rapat"><b>${esc(x.area || "")}</b> — ${esc(x.prinsip)}<div class="pakar">Beda dari pengetahuan umum: ${esc(x.beda)} · Sumber: ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.sumber || x.url)}</a>` : esc(x.sumber || "-")}</div></div>`).join("")}
+      ${at.length ? `<details><summary class="catatan" style="cursor:pointer">Lihat ${new Set(at.map(r => r.kode_aturan)).size} aturan SWRL dari pakar ini</summary><table><tr><th>Kode</th><th>Keputusan</th></tr>${[...new Map(at.map(r => [r.kode_aturan, r])).values()].map(r => `<tr><td class="kode">${esc(r.kode_aturan)}</td><td>${esc(r.keputusan)}</td></tr>`).join("")}</table></details>` : ""}
+      <p style="margin-top:10px"><button class="ghost" onclick="BIO_PILIH=null;buka('biodata')">← Kembali ke semua pakar</button> <button class="ghost" onclick="PK_PILIH='${BIO_PILIH}';buka('pakar')">Lihat saham pilihan pakar ini</button></p></div>`;
+  }
+  tampil(`<h1>Biodata pakar</h1><p class="sub">${P.length} sumber pengetahuan yang aturannya dipakai sistem: praktisi pasar modal Indonesia, investor & akademisi dunia, serta regulator. Klik kartu untuk prinsip, sumber, dan aturan SWRL-nya.</p>
+  ${detail}
+  <div class="chip-filter">${kel.map(k => `<button class="${k === BIO_KEL ? "" : "ghost"}" onclick="BIO_KEL='${esc(k)}';BIO_PILIH=null;buka('biodata')">${esc(k)}</button>`).join("")}</div>
+  <div class="pakar-grid">${tampilP.map(p => `<div class="p-card" onclick="BIO_PILIH='${id(p)}';buka('biodata');scrollTo(0,0)">
+    <div class="p-atas">${avatar(id(p), p.nama)}<div><b>${esc(p.nama)}</b><small>${esc(p.kel)}</small></div></div>
+    <div class="p-isi">${esc(p.area)}</div>
+    <div class="p-stat"><span class="tag">${p.nPr} prinsip</span><span class="tag">${nAt[p.nama]?.size || 0} aturan</span><span class="tag">${p.nPar} angka acuan</span></div></div>`).join("")}</div>
+  <p class="catatan">Foto tidak disertakan. Bila ingin menampilkan foto, simpan sendiri berkas <code>dashboard/pakar/&lt;ID&gt;.jpg</code> (mis. <code>Pakar_LoKhengHong.jpg</code>); tanpa foto, inisial yang ditampilkan.</p>`);
+}
+
+// ------------------------------------------------------------------ aturan SWRL
+let ATURAN = null;
+async function tugasAturan() {
+  if (!ATURAN) ATURAN = (await (await fetch("/api/aturan")).json()).data || [];
+  const cari = ($("#at-cari")?.value || "").toLowerCase(), pk = $("#at-pakar")?.value || "", jn = $("#at-jenis")?.value || "";
+  const unik = [...new Map(ATURAN.map(r => [r.kode_aturan, r])).values()];
+  const hit = (arr, key) => { const m = {}; arr.forEach(r => m[r[key]] = (m[r[key]] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const jenis = hit(unik, "jenis"), pakarN = hit(ATURAN.filter((r, i, a) => a.findIndex(x => x.kode_aturan === r.kode_aturan && x.pakar === r.pakar) === i), "pakar");
+  const total = unik.length, pakarPersen = (jenis.find(j => j[0] === "Pakar")?.[1] || 0) / total * 100;
+  const sar = ATURAN.filter(r => (!pk || r.pakar === pk) && (!jn || r.jenis === jn) && (!cari || (r.kode_aturan + r.keputusan + r.aturan_swrl + r.prinsip).toLowerCase().includes(cari)));
+  const tampilA = [...new Map(sar.map(r => [r.kode_aturan, r])).values()];
+  const pakarDari = k => [...new Set(ATURAN.filter(r => r.kode_aturan === k).map(r => r.pakar))].join(", ");
+  LOG = [];
+  tampil(`<h1>Aturan SWRL & asal pakarnya</h1><p class="sub">Setiap aturan tercatat pakar, prinsip, dan angka acuannya. Tidak ada angka yang ditulis langsung di aturan: semuanya dibaca lewat <code>nilaiParameter(Param_…, ?prm)</code>.</p>
+  <div class="vonis pos"><b>${total} aturan · ${f(pakarPersen, 1)}% berasal dari keahlian pakar</b>Sisanya regulasi (OJK/BEI), teknikal baku (rumus indikator), dan sistem (penjumlahan skor).</div>
+  <div class="grid2"><div class="kartu"><h3>Jenis pengetahuan</h3>${grafikBatang(jenis.map(([k, v]) => ({ label: k, value: v, cls: k === "Pakar" ? "pos" : "info" })), { fmt: v => f(v, 0) + " aturan" })}</div>
+  <div class="kartu"><h3>Pakar dengan aturan terbanyak</h3>${grafikBatang(pakarN.slice(0, 12).map(([k, v]) => ({ label: k, value: v })), { fmt: v => f(v, 0) })}</div></div>
+  <div class="kartu"><div class="input"><label>Cari (kode, keputusan, isi aturan)<input id="at-cari" value="${esc(cari)}" placeholder="mis. LKH, bull trap, GPR" onkeydown="if(event.key==='Enter')buka('aturan')"></label>
+    <label>Pakar<select id="at-pakar" onchange="buka('aturan')"><option value="">Semua pakar</option>${pakarN.map(([k]) => `<option ${k === pk ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></label>
+    <label>Jenis<select id="at-jenis" onchange="buka('aturan')"><option value="">Semua</option>${jenis.map(([k]) => `<option ${k === jn ? "selected" : ""}>${k}</option>`).join("")}</select></label><button onclick="buka('aturan')">Cari</button></div>
+  <p class="catatan">${tampilA.length} aturan ditampilkan.</p>
+  <div class="tabel-gulir"><table><tr><th>Kode</th><th>Pakar</th><th>Jenis</th><th>Keputusan</th><th>Aturan SWRL</th></tr>
+  ${tampilA.slice(0, 200).map(r => `<tr><td class="kode">${esc(r.kode_aturan)}</td><td class="pakar">${esc(pakarDari(r.kode_aturan))}</td><td><span class="tag ${r.jenis === "Pakar" ? "pos" : "info"}">${esc(r.jenis)}</span></td><td>${esc(r.keputusan)}</td>
+  <td><details><summary class="catatan" style="cursor:pointer">lihat</summary><code style="font-size:11.5px;white-space:pre-wrap">${esc(r.aturan_swrl)}</code></details></td></tr>`).join("")}</table></div></div>`);
+}
+
+// ------------------------------------------------------------------ open query (SPARQL)
+const CONTOH_QUERY = {
+  "Rekomendasi hari ini + skor": `SELECT ?kode ?skor WHERE {\n  ?e a ex:RekomendasiSekarang ; ex:kodeSaham ?kode ; ex:skorHorizonSekarang ?skor .\n} ORDER BY DESC(?skor) LIMIT 10`,
+  "Semua kesimpulan pakar untuk ANTM": `SELECT ?kesimpulan ?sifat ?pakar WHERE {\n  ?e ex:kodeSaham "ANTM" ; a ?c .\n  ?c rdfs:label ?kesimpulan ; ex:sifatKesimpulan ?sifat .\n  OPTIONAL { ?c ex:prinsipPenentu ?p . ?p ex:dikemukakanOleh ?pk . ?pk rdfs:label ?pakar }\n}`,
+  "Saham lolos kriteria Lo Kheng Hong": `SELECT ?kode ?per ?pbv WHERE {\n  ?e a ex:KandidatValueLKH ; ex:kodeSaham ?kode ; ex:per ?per ; ex:pbv ?pbv .\n} ORDER BY ?per`,
+  "Angka acuan pakar (parameter)": `SELECT ?param ?nilai ?status WHERE {\n  ?x a ex:ParameterPakar ; ex:nilaiParameter ?nilai ; ex:statusValidasi ?status .\n  BIND(STRAFTER(STR(?x), "Param_") AS ?param)\n  FILTER(!STRSTARTS(?param, "R_"))\n} ORDER BY ?param`,
+  "Pola bahaya (bull trap, false breakout)": `SELECT ?kode ?pola WHERE {\n  ?e ex:kodeSaham ?kode ; a ?c . ?c rdfs:label ?pola .\n  FILTER(?c IN (ex:BullTrapBahaya, ex:FalseBreakoutBahaya, ex:SinyalHindari))\n} ORDER BY ?kode`,
+  "Kondisi pasar aktif (input awal)": `SELECT ?input ?nilai WHERE {\n  ?k a ex:KondisiPasarAktif ; ?p ?nilai . FILTER(isLiteral(?nilai))\n  BIND(STRAFTER(STR(?p), "#") AS ?input)\n} ORDER BY ?input`,
+  "Rantai dampak geopolitik aktif": `SELECT ?pergerakan ?sektorUntung ?sektorRugi WHERE {\n  ?m a ex:PergerakanAktif ; rdfs:label ?pergerakan .\n  OPTIONAL { ?m ex:menguntungkanSektor ?s1 . ?s1 rdfs:label ?sektorUntung }\n  OPTIONAL { ?m ex:merugikanSektor ?s2 . ?s2 rdfs:label ?sektorRugi }\n}`,
+  "Berita paling negatif 30 hari": `SELECT ?tgl ?judul ?media ?nada WHERE {\n  ?b a ex:Berita ; ex:judulBerita ?judul ; ex:namaMedia ?media ; ex:tanggalTerbit ?tgl ; ex:skorSentimenBerita ?nada .\n} ORDER BY ?nada LIMIT 15`,
+  "Jumlah individu per kelas hasil inferensi": `SELECT ?kelas (COUNT(DISTINCT ?e) AS ?jumlah) WHERE {\n  ?e a ?c ; ex:kodeSaham ?k . ?c ex:sifatKesimpulan ?s ; rdfs:label ?kelas .\n} GROUP BY ?kelas ORDER BY DESC(?jumlah)`,
+};
+let HASIL_QUERY = null;
+async function tugasQuery() {
+  LOG = [];
+  const awal = $("#oq-teks")?.value || CONTOH_QUERY["Rekomendasi hari ini + skor"];
+  tampil(`<h1>Open query (SPARQL)</h1><p class="sub">Tanyakan apa saja langsung ke knowledge base. Prefix <code>ex:</code>, <code>rdfs:</code>, <code>xsd:</code> sudah otomatis. Dataset <b>/saham-pellet</b> = hasil penalaran Pellet; <b>/saham</b> = penalaran aturan Jena (ikut berubah saat simulasi).</p>
+  <div class="kartu"><div class="input"><label>Contoh query<select id="oq-contoh" onchange="$('#oq-teks').value=CONTOH_QUERY[this.value]"><option value="">— pilih contoh —</option>${Object.keys(CONTOH_QUERY).map(k => `<option>${esc(k)}</option>`).join("")}</select></label>
+    <label>Dataset<select id="oq-ds"><option value="saham-pellet">/saham-pellet (Pellet)</option><option value="saham">/saham (Jena, live)</option></select></label></div>
+  <textarea class="sparql" id="oq-teks" spellcheck="false" onkeydown="if((event.metaKey||event.ctrlKey)&&event.key==='Enter')jalankanQuery()">${esc(awal)}</textarea>
+  <p style="margin:10px 0 0"><button onclick="jalankanQuery()">▶ Jalankan (Ctrl/⌘+Enter)</button> <button class="ghost" onclick="unduhCSV()">⬇ Unduh CSV</button> <span class="catatan" id="oq-info"></span></p></div>
+  <div id="oq-hasil"></div>`);
+}
+async function jalankanQuery() {
+  const teks = $("#oq-teks").value, ds = $("#oq-ds").value, t0 = performance.now();
+  $("#oq-hasil").innerHTML = '<div class="muat">Menjalankan…</div>';
+  try {
+    const full = /PREFIX\s+ex:/i.test(teks) ? teks : PFX + teks;
+    const r = await fetch(`/fuseki/${ds}/query`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/sparql-results+json" }, body: "query=" + encodeURIComponent(full) });
+    if (!r.ok) throw new Error((await r.text()).slice(0, 600));
+    const j = await r.json(), ms = performance.now() - t0;
+    if ("boolean" in j) { $("#oq-hasil").innerHTML = `<div class="vonis info"><b>ASK → ${j.boolean}</b></div>`; return; }
+    const v = j.head.vars, b = j.results.bindings, pendek = x => x.type === "uri" ? x.value.replace(NS, "ex:") : x.value;
+    HASIL_QUERY = { v, b: b.map(o => v.map(k => o[k] ? pendek(o[k]) : "")) };
+    $("#oq-info").textContent = `${b.length} baris · ${f(ms, 0)} ms`;
+    $("#oq-hasil").innerHTML = `<div class="kartu"><div class="tabel-gulir"><table><tr><th>#</th>${v.map(k => `<th>${esc(k)}</th>`).join("")}</tr>
+      ${HASIL_QUERY.b.slice(0, 1000).map((r, i) => `<tr><td class="catatan">${i + 1}</td>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${v.length + 1}">Tidak ada hasil.</td></tr>`}</table></div></div>`;
+  } catch (e) { $("#oq-hasil").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
+}
+function unduhCSV() {
+  if (!HASIL_QUERY) return alertHalus("Jalankan query dulu.");
+  const c = x => `"${String(x).replace(/"/g, '""')}"`, isi = [HASIL_QUERY.v.map(c).join(","), ...HASIL_QUERY.b.map(r => r.map(c).join(","))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([isi], { type: "text/csv" })); a.download = "hasil_query.csv"; a.click();
+}
+const alertHalus = t => { $("#oq-info") && ($("#oq-info").textContent = t); };
+
+// ------------------------------------------------------------------ sumber data & pipeline
+async function tugasSumber() {
+  LOG = [];
+  const st = await status() || {}, sm = st.sumber || {};
+  const SUMBER = [
+    ["harga_emiten", "Harga & teknikal 64 saham BEI", "Stream", "Yahoo Finance (yfinance)", "tiap " + (st.interval_menit || 30) + " menit", "MA50/200, RSI, MACD, ATR, volume, posisi 52 minggu"],
+    ["pasar_global", "16 indeks, 8 komoditas, 5 kurs, UST 10Y", "Stream", "Yahoo Finance (yfinance)", "tiap " + (st.interval_menit || 30) + " menit", "VIX, DXY, MSCI EM, NASDAQ, emas, Brent, tembaga, USD/IDR"],
+    ["berita", "Berita pasar & per emiten", "Stream", "Google News RSS, GDELT, NewsAPI", "tiap " + (st.interval_menit || 30) + " menit", "Sentimen × kredibilitas media × peluruhan waktu (Heston & Sinha)"],
+    ["gpr", "Geopolitical Risk Index harian", "Stream", "Caldara & Iacoviello (matteoiacoviello.com)", "harian", "GPR global & subindeks ancaman, rata-rata 30 hari"],
+    ["acled", "Kejadian konflik bersenjata", "Stream", "ACLED API (OAuth)", "harian–mingguan", "Jumlah kejadian 30 hari vs rata-rata normal per wilayah"],
+    ["fundamental", "Laporan keuangan (rasio)", "Batch", "Yahoo Finance (yfinance)", "per kuartal", "PER, PBV, ROE, DER, NPM, EPS growth, dividen"],
+  ];
+  tampil(`<h1>Sumber data & pipeline</h1><p class="sub">Data mengalir dari sumber → disimpan sebagai input awal → ontologi dibangun ulang → aturan SWRL pakar dinalar (Pellet) → Fuseki dimuat ulang → dashboard menjawab tugas. Laporan keuangan diproses per kuartal (batch); harga, berita, dan geopolitik mengalir terus (stream).</p>
+  <div class="kartu"><h3>Alur data</h3><div class="pipa">
+    <div><b>1. Ambil</b>Yahoo Finance, Google News, GDELT, GPR, ACLED</div><div><b>2. Bersihkan & bobot</b>indikator teknikal, sentimen × kredibilitas × waktu</div>
+    <div><b>3. Input awal</b>teknikal · fundamental · sentimen · geopolitik · makro</div><div><b>4. Bangun ontologi</b>OWL + 379 aturan SWRL pakar + 445 angka acuan</div>
+    <div><b>5. Penalaran</b>Pellet (OWL 2 DL) & aturan Jena untuk simulasi</div><div><b>6. Jawab tugas</b>SPARQL dari dashboard ke Fuseki</div></div></div>
+  <div class="kartu"><h3>Status setiap sumber <small>${esc(st.waktu_data || "")}</small></h3><table><tr><th>Data</th><th>Jenis</th><th>Sumber</th><th>Frekuensi</th><th>Status terakhir</th></tr>
+  ${SUMBER.map(([k, nm, jenis, src, frek, isi]) => { const x = sm[k]; return `<tr><td><b>${nm}</b><div class="nama">${isi}</div></td><td><span class="tag ${jenis === "Batch" ? "info" : ""}">${jenis}</span></td><td>${src}</td><td>${frek}</td>
+    <td>${x ? `<span class="tag ${x.ok ? "pos" : "neg"}">${x.ok ? "Berhasil" : "Gagal"}</span><div class="nama">${esc((x.waktu || "").slice(0, 16).replace("T", " "))} · ${esc(x.pesan || "")}</div>` : '<span class="tag info">Belum diambil</span>'}</td></tr>`; }).join("")}</table>
+  <p style="margin:12px 0 0"><button onclick="perbaruiData()">↻ Perbarui semua data sekarang</button></p></div>`);
+}
+
+// ------------------------------------------------------------------ kamus istilah
+const KAMUS = [
+  ["PER (Price to Earnings Ratio)", "Harga saham dibagi laba per saham. PER 9× artinya modal kembali dari laba dalam ±9 tahun. Lo Kheng Hong mencari PER ≤ 9."],
+  ["PBV (Price to Book Value)", "Harga saham dibagi nilai buku (ekuitas) per saham. PBV < 1 berarti dijual di bawah nilai bukunya."],
+  ["ROE (Return on Equity)", "Laba bersih dibagi ekuitas. Mengukur seberapa efisien modal pemegang saham menghasilkan laba. Buffett menyukai ROE tinggi dan stabil."],
+  ["DER (Debt to Equity Ratio)", "Utang dibagi ekuitas. Makin kecil makin aman."],
+  ["PEG ratio", "PER dibagi pertumbuhan laba. Peter Lynch: PEG ≤ 1 berarti harga wajar terhadap pertumbuhannya."],
+  ["Dividend yield", "Dividen per tahun dibagi harga saham (%). Prof. Lukas Setia Atmaja membandingkannya dengan yield SBN."],
+  ["Payout ratio (DPR)", "Porsi laba yang dibagikan sebagai dividen. Terlalu tinggi = dividen sulit berlanjut."],
+  ["Margin of safety", "Selisih antara nilai wajar dan harga pasar. Makin besar, makin aman jika perkiraan meleset (Graham, Timothy Ronald)."],
+  ["MA50 / MA200", "Rata-rata harga 50 / 200 hari bursa. Harga di atas MA200 = tren jangka panjang naik."],
+  ["RSI", "Relative Strength Index (0–100). Di atas 70 dianggap jenuh beli, di bawah 30 jenuh jual."],
+  ["MACD", "Selisih dua rata-rata eksponensial; dipakai melihat perubahan momentum."],
+  ["ATR", "Average True Range: rata-rata rentang gerak harian. Dipakai menentukan jarak cut loss."],
+  ["Cut loss", "Menjual saat rugi mencapai batas tertentu agar kerugian tidak membesar. William O'Neil: maksimal 7–8%."],
+  ["Bandarmology", "Membaca jejak pemain besar (bandar) dari data broker & volume: akumulasi (mengumpulkan) atau distribusi (melepas)."],
+  ["Bull trap", "Harga tampak menembus naik (pola bagus) tetapi bandar justru distribusi, lalu harga jatuh. William Hartanto memperingatkannya."],
+  ["False breakout", "Harga menembus resisten tanpa dukungan volume, lalu kembali turun (Andy Senjaya)."],
+  ["Fibonacci retracement", "Level koreksi 38,2%, 50%, 61,8% dari gerak naik terakhir. Astronacci (Gema Goeyardi) memadukannya dengan siklus waktu."],
+  ["Altman Z-Score", "Skor risiko kebangkrutan dari rasio keuangan. Zona distress = risiko tinggi."],
+  ["Beneish M-Score", "Skor indikasi manipulasi laba. Di atas −1,78 patut dicurigai."],
+  ["CAN SLIM", "Metode William O'Neil: laba kuartal & tahunan tumbuh, produk baru, permintaan kuat, pemimpin sektor, dukungan institusi, arah pasar."],
+  ["IHSG / LQ45", "Indeks harga saham gabungan BEI / indeks 45 saham paling likuid."],
+  ["VIX", "Indeks ketakutan pasar saham AS. Di atas 30 = pasar global sedang takut (Robert Whaley)."],
+  ["DXY", "Indeks kekuatan dolar AS. Dolar kuat biasanya menekan rupiah dan arus dana ke negara berkembang (John Murphy)."],
+  ["GPR (Geopolitical Risk Index)", "Indeks risiko geopolitik dari frekuensi berita perang/ancaman di surat kabar besar. Rata-rata historis = 100 (Caldara & Iacoviello)."],
+  ["ACLED", "Basis data kejadian konflik bersenjata dan demonstrasi di seluruh dunia; dipakai mengukur eskalasi secara angka, bukan dari judul berita."],
+  ["Sentimen berita", "Nada berita (−1 negatif s.d. +1 positif). Bobot = kredibilitas media × peluruhan waktu; berita negatif meluruh lebih lambat."],
+  ["Regime pasar", "Keadaan pasar (normal, tertekan, krisis). Cara menimbang analisis berubah mengikuti regime (Ray Dalio)."],
+  ["SWRL", "Semantic Web Rule Language: bahasa aturan JIKA–MAKA di atas ontologi. Di sini setiap aturan berasal dari prinsip seorang pakar."],
+  ["Ontologi (OWL)", "Model pengetahuan: kelas (mis. Emiten, Sektor), relasi, dan individu. Reasoner menyimpulkan fakta baru darinya."],
+  ["Pellet / Fuseki / SPARQL", "Pellet = mesin penalar OWL; Fuseki = server basis pengetahuan; SPARQL = bahasa untuk bertanya ke basis pengetahuan."],
+];
+function tugasKamus() {
+  LOG = [];
+  const c = ($("#km-cari")?.value || "").toLowerCase();
+  const isi = KAMUS.filter(([a, b]) => !c || (a + b).toLowerCase().includes(c));
+  tampil(`<h1>Kamus istilah untuk pemula</h1><p class="sub">Istilah yang muncul di dashboard, dijelaskan singkat beserta pakar yang memakainya.</p>
+  <div class="input"><label>Cari istilah<input id="km-cari" value="${esc(c)}" oninput="clearTimeout(window._km);window._km=setTimeout(()=>{buka('kamus');setTimeout(()=>{const i=$('#km-cari');i.focus();i.setSelectionRange(i.value.length,i.value.length)},0)},250)"></label></div>
+  <div class="kartu"><dl class="kamus">${isi.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("") || "<dd>Tidak ditemukan.</dd>"}</dl></div>`);
+}
+
 // ------------------------------------------------------------------ navigasi
 const PETA = { sekarang: () => tugasHorizon("sekarang"), bulanan: () => tugasHorizon("bulanan"), tahunan: () => tugasHorizon("tahunan"), profil: tugasProfil, dividen: tugasDividen,
   pakarpilih: tugasPakarPilih, cek: tugasCek, rencana: tugasRencana, punya: tugasPunya, hindari: tugasHindari, pasar: tugasPasar, geo: tugasGeo, sektor: tugasSektor,
-  pakar: tugasPakar, simulasi: tugasSimulasi, parameter: tugasParameter };
+  pakar: tugasPakar, simulasi: tugasSimulasi, parameter: tugasParameter,
+  biodata: tugasBiodata, aturan: tugasAturan, query: tugasQuery, sumber: tugasSumber, kamus: tugasKamus };
 async function buka(t) {
   if (!(t in PETA)) t = "sekarang";
   TUGAS = t; LOG = [];
@@ -439,10 +690,13 @@ async function buka(t) {
   try { await PETA[t](); } catch (e) { galat(e); }
 }
 document.querySelectorAll("#tugas a").forEach(a => a.onclick = () => buka(a.dataset.t));
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t !== TUGAS) buka(t); });
 (async () => {
   // Bila server sedang memperbarui data saat halaman dibuka, tampilkan ulang hasilnya begitu selesai
   let tadiJalan = !!(await status() || {}).sedang_berjalan;
-  setInterval(async () => { const s = await status(); if (s && tadiJalan && !s.sedang_berjalan) buka(TUGAS); tadiJalan = !!(s && s.sedang_berjalan); }, 10000);
+  setInterval(async () => { const s = await status(); if (s && tadiJalan && !s.sedang_berjalan) { await muatSeri(); pasangTicker((await (await fetch("/api/pasar")).json()).data); buka(TUGAS); } tadiJalan = !!(s && s.sedang_berjalan); }, 10000);
+  try { const a = await (await fetch("/api/aset")).json(); ASET = { logo: new Set(a.logo), pakar: new Set(a.pakar) }; } catch (e) {}
+  await muatSeri(); let PSR = []; try { PSR = (await (await fetch("/api/pasar")).json()).data || []; } catch (e) {} pasangTicker(PSR);
   try { EMITEN = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) WHERE { ?e a ex:Emiten ; ex:kodeSaham ?kode ; rdfs:label ?l FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?kode ORDER BY ?kode`); }
   catch (e) { return galat(e); }
   buka(location.hash.slice(1));

@@ -152,6 +152,8 @@ python3 run_all.py                                              # bangun KB + fi
 
 Buka `http://localhost:8765`. Dashboard menanyai dataset `/saham-pellet` (hasil Pellet) dan `/saham` (aturan Jena, bisa what-if lewat SPARQL Update). Ctrl+C mematikan keduanya. Cara manual: `bash output/fuseki/start_fuseki.sh <folder-fuseki>` di satu terminal, `python3 dashboard/server.py` di terminal lain.
 
+**Logo emiten & indeks (opsional, sekali saja):** `python3 tools/unduh_logo.py` mengunduh ikon resmi situs 64 emiten dan penyedia indeks ke `dashboard/logo/` (tidak ikut di-commit). Tanpa ini, dashboard memakai ikon online atau lencana inisial.
+
 ## 9. Ontologi eksternal (modul alignment)
 
 `output/SahamExpertKB_alignment.ttl` mengimpor ontologi utama (lewat `output/catalog-v001.xml`, tanpa internet) dan memetakannya ke FIBO, schema.org, SKOS, dan Dublin Core. Buka di Protégé, jalankan Pellet: BankIndonesia dkk. tersimpulkan sebagai `fibo:CentralBank`.
