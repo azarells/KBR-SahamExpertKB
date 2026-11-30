@@ -91,6 +91,7 @@ open(os.path.join(TMP, "kunci_api.env"), "w").write("ACLED_EMAIL=uji@contoh.id\n
 
 print("2. Pengambil data (respons tiruan)")
 import ambil_pasar, ambil_berita, ambil_acled, ambil_gpr  # noqa: E402
+ambil_pasar.yf = None  # uji jalur chart API tiruan, tanpa jaringan
 cek("ambil_pasar berjalan", ambil_pasar.main())
 em = umum.baca_csv(os.path.join(TMP, "emiten_live.csv"))
 cek("emiten_live.csv berisi 64 emiten", len(em) == 64, f"{len(em)} baris")

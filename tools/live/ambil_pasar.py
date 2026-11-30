@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""STREAM harga: saham BEI, 16 indeks global, komoditas, kurs, yield (Yahoo Finance chart API, tanpa API key).
+"""STREAM harga: saham BEI, 16 indeks global, komoditas, kurs, yield (Yahoo Finance, tanpa API key).
+
+Jalur utama: yfinance (satu unduhan massal untuk semua simbol; meniru browser sehingga jarang kena HTTP 429).
+Cadangan  : Yahoo chart API langsung (urllib) untuk simbol yang belum terisi; berhenti begitu kena 429.
 
 Keluaran:
   data/live/emiten_live.csv   kolom teknikal emiten.csv + input pakar (52 minggu, swing) → menimpa nilai indikatif
@@ -13,6 +16,10 @@ from umum import DATA, ambil_json, baca_csv, catat_status, perbarui_kondisi, sek
 from indikator import pct, ringkas
 
 CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
+try:
+    import yfinance as yf
+except Exception:  # yfinance opsional
+    yf = None
 
 # (kelompok, simbol Yahoo, nama, id Makro_* yang diperbarui atau None)
 PASAR = [
@@ -45,19 +52,77 @@ def seri(simbol, rentang="2y"):
     return o, h, l, c, v, r.get("meta", {})
 
 
+MATA_UANG = {"Kurs": "IDR", "Komoditas": "USD", "Yield": "%"}
+
+
+def _dari_yfinance(simbol, rentang):
+    """Unduh massal lewat yfinance → {simbol: (o, h, l, c, v, meta)}. Simbol yang gagal tidak dimasukkan."""
+    if yf is None or not simbol:
+        return {}
+    print(f"  yfinance: mengunduh {len(simbol)} simbol sekaligus ({rentang}) ...", flush=True)
+    try:
+        df = yf.download(simbol, period=rentang, interval="1d", group_by="ticker", auto_adjust=False,
+                         progress=False, threads=True)
+    except Exception as e:
+        print(f"  yfinance gagal: {e}", flush=True)
+        return {}
+    hasil = {}
+    if df is None or getattr(df, "empty", True):
+        return hasil
+    multi = hasattr(df.columns, "nlevels") and df.columns.nlevels > 1
+    for s in simbol:
+        try:
+            sub = df[s] if multi else df
+            sub = sub.dropna(subset=["Close", "High", "Low"])
+            if sub.empty:
+                continue
+            col = lambda n: [float(x) for x in sub[n].tolist()]
+            vol = [float(x) if x == x else 0.0 for x in sub["Volume"].tolist()] if "Volume" in sub else [0.0] * len(sub)
+            o = [float(x) if x == x else float(c) for x, c in zip(sub["Open"].tolist(), sub["Close"].tolist())]
+            hasil[s] = (o, col("High"), col("Low"), col("Close"), vol, {})
+        except Exception:
+            continue
+    return hasil
+
+
+def unduh_semua(simbol, rentang):
+    """yfinance dulu; sisanya lewat chart API. Begitu chart API kena 429, sisa simbol dilewati (tidak menunggu lama)."""
+    data = _dari_yfinance(simbol, rentang)
+    sisa = [s for s in simbol if s not in data]
+    gagal = {}
+    if sisa:
+        print(f"  chart API: {len(sisa)} simbol tersisa ...", flush=True)
+    for i, s in enumerate(sisa):
+        try:
+            data[s] = seri(s, rentang)
+        except Exception as e:
+            gagal[s] = str(e)
+            if "429" in str(e):
+                for t in sisa[i + 1:]:
+                    gagal[t] = "dilewati (Yahoo membatasi permintaan / HTTP 429)"
+                break
+        time.sleep(0.15)
+    return data, gagal
+
+
 def main():
     t0, waktu = time.time(), sekarang().strftime("%Y-%m-%d %H:%M")
     emiten = [r for r in baca_csv(os.path.join(DATA, "emiten.csv")) if r.get("kode") and not r["kode"].startswith("UJI_")]
     hasil, gagal = [], []
+    print(f"[pasar] harga {len(emiten)} emiten BEI", flush=True)
+    data, salah = unduh_semua([r["kode"] + ".JK" for r in emiten], "2y")
     for r in emiten:
+        sim = r["kode"] + ".JK"
         try:
-            d = ringkas(*seri(r["kode"] + ".JK")[:5])
+            if sim not in data:
+                raise RuntimeError(salah.get(sim, "tidak ada data"))
+            d = ringkas(*data[sim][:5])
             d.pop("turunHarianTerbesar", None)
             d.update(kode=r["kode"], waktu_data=waktu)
             hasil.append(d)
         except Exception as e:
             gagal.append(f"{r['kode']}: {e}")
-        time.sleep(0.15)
+    print(f"  → {len(hasil)}/{len(emiten)} emiten berhasil", flush=True)
     kol = ["kode", "harga", "ma50", "ma200", "ma50v200", "rsi", "macd", "volr", "atr", "chg20", "likuid",
            "jarakHigh52wPersen", "jarakLow52wPersen", "hargaSwingTinggi", "hargaSwingRendah", "waktu_data"]
     if hasil:
@@ -66,14 +131,18 @@ def main():
 
     pasar, makro, kondisi, err = [], [], {}, []
     akhir2025 = next((float(m["nilai"]) for m in baca_csv(os.path.join(DATA, "makro.csv")) if m["id"] == "Makro_IHSG_Akhir2025"), None)
+    print(f"[pasar] {len(PASAR)} indeks/komoditas/kurs global", flush=True)
+    data, salah = unduh_semua([p[1] for p in PASAR], "1y")
     for kel, sim, nama, mid in PASAR:
         try:
-            o, h, l, c, v, meta = seri(sim, "1y")
+            if sim not in data:
+                raise RuntimeError(salah.get(sim, "tidak ada data"))
+            o, h, l, c, v, meta = data[sim]
             last = c[-1]
             p1 = pct(last, c[-2]) if len(c) > 1 else None
             p20 = pct(last, c[-21]) if len(c) > 20 else None
             pasar.append(dict(kelompok=kel, simbol=sim, nama=nama, harga=round(last, 4), perubahan1HariPersen=None if p1 is None else round(p1, 2),
-                              perubahan1BulanPersen=None if p20 is None else round(p20, 2), mata_uang=meta.get("currency", ""), waktu=waktu))
+                              perubahan1BulanPersen=None if p20 is None else round(p20, 2), mata_uang=meta.get("currency") or MATA_UANG.get(kel, "IDR" if sim in ("^JKSE", "^JKLQ45") else ""), waktu=waktu))
             if mid:
                 makro.append(dict(id=mid, nilai=round(last, 4), tanggal=sekarang().strftime("%Y-%m-%d"), url=f"https://finance.yahoo.com/quote/{sim}"))
             if sim == "^JKSE":
@@ -93,7 +162,7 @@ def main():
             elif sim == "HG=F": kondisi["perubahanTembaga1BulanPersen"] = p20
         except Exception as e:
             err.append(f"{sim}: {e}")
-        time.sleep(0.15)
+    print(f"  → {len(pasar)}/{len(PASAR)} berhasil", flush=True)
     if pasar:
         tulis_csv("pasar_live.csv", ["kelompok", "simbol", "nama", "harga", "perubahan1HariPersen", "perubahan1BulanPersen", "mata_uang", "waktu"], pasar)
     if makro:

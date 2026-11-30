@@ -51,7 +51,7 @@ def ambil(url, params=None, headers=None, data=None, timeout=25, ulang=2, jeda=1
             except Exception:
                 isi = ""
             err = f"HTTP {e.code} {e.reason}" + (f" — {isi}" if isi else "")
-            if e.code in (400, 401, 403, 404):
+            if e.code in (400, 401, 403, 404, 429):  # 429 = dibatasi; mencoba ulang hanya memperlambat
                 break
         except Exception as e:  # jaringan putus, timeout
             err = e
