@@ -147,10 +147,10 @@ python3 tools/uji_kb.py --whatif   # + 5 what-if (ubah data -> Pellet ulang), ±
 cd ~/Downloads/apache-jena-fuseki-6.3.0 && chmod +x fuseki-server && /usr/bin/xattr -dr com.apple.quarantine . && cd -
 
 python3 run_all.py                                              # bangun KB + file Fuseki
-./dashboard/start_demo.sh ~/Downloads/apache-jena-fuseki-6.3.0  # Fuseki :3030 + dashboard :8080
+./dashboard/start_demo.sh ~/Downloads/apache-jena-fuseki-6.3.0  # Fuseki :3030 + dashboard :8765
 ```
 
-Buka `http://localhost:8080`. Dashboard menanyai dataset `/saham-pellet` (hasil Pellet) dan `/saham` (aturan Jena, bisa what-if lewat SPARQL Update). Ctrl+C mematikan keduanya. Cara manual: `bash output/fuseki/start_fuseki.sh <folder-fuseki>` di satu terminal, `python3 dashboard/server.py` di terminal lain.
+Buka `http://localhost:8765`. Dashboard menanyai dataset `/saham-pellet` (hasil Pellet) dan `/saham` (aturan Jena, bisa what-if lewat SPARQL Update). Ctrl+C mematikan keduanya. Cara manual: `bash output/fuseki/start_fuseki.sh <folder-fuseki>` di satu terminal, `python3 dashboard/server.py` di terminal lain.
 
 ## 9. Ontologi eksternal (modul alignment)
 

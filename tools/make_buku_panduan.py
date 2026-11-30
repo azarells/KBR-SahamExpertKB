@@ -128,7 +128,7 @@ table(["Bagian", "Isi", "Baca bila…"], [
 ], ["22%", "48%", "30%"])
 note("Untuk demo cepat cukup tiga perintah: <code>python3 run_all.py</code> (membangun KB), "
      "<code>./dashboard/start_demo.sh ~/Downloads/apache-jena-fuseki-6.3.0</code> (menyalakan Fuseki + dashboard), lalu buka "
-     "<code>http://localhost:8080</code>.", "tip")
+     "<code>http://localhost:8765</code>.", "tip")
 
 # =================================================================== RINGKASAN PRESENTASI
 w('<div class="pb"></div><h1 style="font-size:17pt">Ringkasan satu halaman untuk presentasi</h1>')
@@ -668,7 +668,7 @@ h3("Cara cepat: satu perintah")
 code("""cd ~/Downloads/KBR_Kelompok9_SahamExpertKB_v2
 ./dashboard/start_demo.sh ~/Downloads/apache-jena-fuseki-6.3.0""")
 p("Skrip menyalakan Fuseki di latar belakang (log di <code>output/fuseki/fuseki.log</code>), menunggu sampai server siap, lalu "
-  "menyalakan dashboard dan membuka browser ke <code>http://localhost:8080</code>. Tekan <b>Ctrl+C</b> untuk mematikan keduanya.")
+  "menyalakan dashboard dan membuka browser ke <code>http://localhost:8765</code>. Tekan <b>Ctrl+C</b> untuk mematikan keduanya.")
 h3("Cara manual: dua jendela Terminal")
 code("""# Terminal 1 — server knowledge base
 bash output/fuseki/start_fuseki.sh ~/Downloads/apache-jena-fuseki-6.3.0
@@ -843,7 +843,7 @@ table(["Gejala", "Penyebab", "Solusi"], [
     ["<code>UnsupportedClassVersionError</code>", "Java terlalu lama", "pakai JDK 21+; <code>start_fuseki.sh</code> otomatis memilih JDK 25 bila ada"],
     ["<code>Address already in use</code> / port 3030 terpakai", "Fuseki lama masih jalan", "<code>lsof -i :3030</code> lalu <code>kill &lt;PID&gt;</code>"],
     ["Dashboard: indikator merah / error 502", "Fuseki belum menyala atau masih memuat", "nyalakan Fuseki dulu; tunggu \"Started\"; muat ulang halaman"],
-    ["Port 8080 terpakai", "program lain memakai 8080", "<code>python3 dashboard/server.py --port 8090</code>"],
+    ["Port 8765 terpakai", "program lain memakai 8765", "otomatis pindah ke port kosong berikutnya; atau <code>python3 dashboard/server.py --port 8790</code>"],
     ["Query error <code>Unresolved prefixed name</code>", "PREFIX lupa ditulis", "tambahkan baris <code>PREFIX ex: &lt;…&gt;</code> di atas query"],
     ["What-if tidak mengubah apa pun", "tipe data salah, atau mengirim ke /saham-pellet", "pakai <code>xsd:double</code> untuk desimal, kirim ke <code>/saham/update</code>"],
     ["Protégé: tidak ada baris kuning", "reasoner belum jalan atau memakai HermiT", "<i>Reasoner › Pellet › Start reasoner</i>"],

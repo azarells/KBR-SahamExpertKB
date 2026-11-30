@@ -2,7 +2,7 @@
 """Server dashboard SahamExpertKB (hanya Python standar).
 
 Tugas:
-  1. Menyajikan dashboard (dashboard/index.html) di http://localhost:8080
+  1. Menyajikan dashboard (dashboard/index.html) di http://localhost:8765
   2. Meneruskan /fuseki/... ke Fuseki (default http://localhost:3030) → browser bebas masalah CORS
   3. API kecil:
        GET  /api/status    status data live (waktu, sumber yang berhasil/gagal)
@@ -134,18 +134,43 @@ def penjadwal(fuseki, menit):
         jalankan_pembaruan(fuseki)
 
 
+def port_terpakai(port):
+    """True bila ada aplikasi lain yang sudah mendengarkan port ini (IPv4 atau IPv6, mis. proyek web lain)."""
+    import socket
+    for host, fam in (("127.0.0.1", socket.AF_INET), ("::1", socket.AF_INET6)):
+        try:
+            with socket.socket(fam, socket.SOCK_STREAM) as s:
+                s.settimeout(0.3)
+                if s.connect_ex((host, port)) == 0:
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def cari_port(awal):
+    for p in range(awal, awal + 50):
+        if not port_terpakai(p):
+            return p
+    raise SystemExit(f"Tidak ada port kosong di {awal}..{awal + 49}")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Server dashboard SahamExpertKB")
-    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--port", type=int, default=8765, help="port dashboard (bila terpakai, otomatis pakai port kosong berikutnya)")
     ap.add_argument("--fuseki", default="http://localhost:3030", help="alamat server Fuseki")
     ap.add_argument("--interval", type=int, default=30, help="pembaruan data real-time otomatis tiap N menit (0 = mati)")
     ap.add_argument("--perbarui-awal", action="store_true", help="langsung ambil data real-time saat server menyala")
     ap.add_argument("--no-browser", action="store_true", help="jangan buka browser otomatis")
     a = ap.parse_args()
     STATE["interval_menit"] = a.interval
+    port = cari_port(a.port)
+    if port != a.port:
+        print(f"Port {a.port} sudah dipakai aplikasi lain → dashboard memakai port {port}")
+    a.port = port
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     with socketserver.ThreadingTCPServer(("127.0.0.1", a.port), buat_handler(a.fuseki)) as srv:
-        url = "http://localhost:%d" % a.port
+        url = "http://127.0.0.1:%d" % a.port
         print("Dashboard SahamExpertKB berjalan di  %s" % url)
         print("SPARQL diteruskan ke                 %s  (dataset /saham dan /saham-pellet)" % a.fuseki)
         print("Pembaruan data real-time otomatis    %s" % (f"tiap {a.interval} menit" if a.interval else "mati (klik ↻ Perbarui data)"))
