@@ -50,18 +50,21 @@ def simpan_token(r):
 
 
 def tanggal_kejadian(tok, negara, mulai, akhir, maks_halaman=40):
-    tgl, hal = [], 1
+    """Paging ACLED memakai cursor: permintaan pertama tanpa cursor; berikutnya kirim next_cursor dari respons sebelumnya."""
+    tgl, cursor = [], None
     q = ":OR:".join("country=" + urllib.parse.quote(n) for n in negara)
-    while hal <= maks_halaman:
-        url = f"{READ_URL}?_format=json&{q}&event_date={mulai}|{akhir}&event_date_where=BETWEEN&fields=event_date&limit=5000&page={hal}"
+    for _ in range(maks_halaman):
+        url = f"{READ_URL}?_format=json&{q}&event_date={mulai}|{akhir}&event_date_where=BETWEEN&fields=event_date&limit=5000"
+        if cursor:
+            url += "&cursor=" + urllib.parse.quote(str(cursor))
         j = json.loads(ambil(url, headers={"Authorization": f"Bearer {tok}"}, timeout=90))
         if isinstance(j, dict) and j.get("status") not in (None, 200, "200", True) and not j.get("data"):
             raise RuntimeError(f"ACLED menolak permintaan: {str(j)[:200]}")
         data = j.get("data", []) if isinstance(j, dict) else []
         tgl += [d["event_date"] for d in data if d.get("event_date")]
-        if len(data) < 5000:
+        cursor = j.get("next_cursor") if isinstance(j, dict) else None
+        if not cursor or not data:
             break
-        hal += 1
     return tgl
 
 
