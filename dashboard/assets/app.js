@@ -431,6 +431,7 @@ const PETA = { sekarang: () => tugasHorizon("sekarang"), bulanan: () => tugasHor
   pakarpilih: tugasPakarPilih, cek: tugasCek, rencana: tugasRencana, punya: tugasPunya, hindari: tugasHindari, pasar: tugasPasar, geo: tugasGeo, sektor: tugasSektor,
   pakar: tugasPakar, simulasi: tugasSimulasi, parameter: tugasParameter };
 async function buka(t) {
+  if (!(t in PETA)) t = "sekarang";
   TUGAS = t; LOG = [];
   document.querySelectorAll("#tugas a").forEach(a => a.classList.toggle("aktif", a.dataset.t === t));
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
@@ -439,8 +440,10 @@ async function buka(t) {
 }
 document.querySelectorAll("#tugas a").forEach(a => a.onclick = () => buka(a.dataset.t));
 (async () => {
-  status(); setInterval(status, 60000);
+  // Bila server sedang memperbarui data saat halaman dibuka, tampilkan ulang hasilnya begitu selesai
+  let tadiJalan = !!(await status() || {}).sedang_berjalan;
+  setInterval(async () => { const s = await status(); if (s && tadiJalan && !s.sedang_berjalan) buka(TUGAS); tadiJalan = !!(s && s.sedang_berjalan); }, 10000);
   try { EMITEN = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) WHERE { ?e a ex:Emiten ; ex:kodeSaham ?kode ; rdfs:label ?l FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?kode ORDER BY ?kode`); }
   catch (e) { return galat(e); }
-  buka((location.hash || "#sekarang").slice(1) in PETA ? location.hash.slice(1) : "sekarang");
+  buka(location.hash.slice(1));
 })();
