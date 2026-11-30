@@ -3,7 +3,7 @@
 const NS = "http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#";
 const PFX = `PREFIX ex: <${NS}>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n`;
 const PELLET = "saham-pellet", LIVE = "saham";
-let LOG = [], EMITEN = [], TUGAS = "sekarang", SERI = {}, CEK_KODE = "ANTM";
+let LOG = [], EMITEN = [], TUGAS = "dashboard", PASAR_DATA = [], SERI = {}, CEK_KODE = "ANTM";
 
 // ------------------------------------------------------------------ utilitas
 async function q(query, ds = PELLET) {
@@ -91,7 +91,8 @@ async function status() {
     const tanda = Object.entries(nm).filter(([k]) => sumber[k]).map(([k, v]) => `${v} ${sumber[k].ok ? "✓" : "✗"}`).join(" · ");
     $("#dot").className = "dot " + (s.sedang_berjalan ? "jalan" : "ok");
     $("#status-teks").innerHTML = s.sedang_berjalan ? "Sedang mengambil data & menalar ulang…" :
-      `Data per <b>${esc(s.waktu_data || s.tanggal_acuan)}</b>${tanda ? " · " + tanda : " · belum ada data live"}${s.interval_menit ? ` · otomatis tiap ${s.interval_menit} menit` : ""}`;
+      `Data per <b>${esc(s.waktu_data || s.tanggal_acuan)}</b>${s.interval_menit ? ` · otomatis tiap ${s.interval_menit} menit` : ""}`;
+    $("#sisi-teks") && ($("#sisi-teks").innerHTML = s.sedang_berjalan ? "Sedang diperbarui…" : (tanda || "Belum ada data live"));
     $("#btn-perbarui").disabled = !!s.sedang_berjalan;
     return s;
   } catch (e) { $("#dot").className = "dot err"; $("#status-teks").textContent = "Server dashboard tidak merespons"; }
@@ -99,8 +100,89 @@ async function status() {
 async function perbaruiData() {
   $("#btn-perbarui").disabled = true;
   await fetch("/api/perbarui", { method: "POST" });
-  const tunggu = setInterval(async () => { const s = await status(); if (s && !s.sedang_berjalan) { clearInterval(tunggu); await muatSeri(); pasangTicker((await (await fetch("/api/pasar")).json()).data); buka(TUGAS); } }, 4000);
+  const tunggu = setInterval(async () => { const s = await status(); if (s && !s.sedang_berjalan) { clearInterval(tunggu); await muatSeri(); PASAR_DATA = (await (await fetch("/api/pasar")).json()).data || []; pasangTicker(PASAR_DATA); buka(TUGAS); } }, 4000);
   status();
+}
+
+
+// ================================================================== DASHBOARD (ringkasan semua tugas)
+let DASH = { rentang: 126, tab: "rek" };
+function ihsgArea() {
+  const r = riwayat("^JKSE"); if (!r) return '<p class="catatan">Riwayat IHSG belum ada. Klik ↻ Perbarui data.</p>';
+  const n = DASH.rentang, a = Math.max(0, r.c.length - n), c = r.c.slice(a);
+  return grafikGaris(r.t.slice(a), [{ nama: "IHSG", v: c, warna: WARNA.aksen, tebal: 2.4, area: true }], { tinggi: 400, fmt: v => f(v, 0) });
+}
+function gantiRentang(n, el) {
+  DASH.rentang = n; document.querySelectorAll("#seg-ihsg button").forEach(b => b.classList.toggle("on", b === el));
+  const r = riwayat("^JKSE"); $("#ihsg-grafik").innerHTML = ihsgArea();
+  if (r) { const c = r.c, a = Math.max(0, c.length - n), ch = (c[c.length - 1] / c[a] - 1) * 100; $("#ihsg-ubah").innerHTML = `${pct(ch, 2)} <span class="catatan">dalam ${$("#seg-ihsg .on").textContent}</span>`; }
+}
+function tabPergerakan(t, el) {
+  DASH.tab = t; document.querySelectorAll("#seg-gerak button").forEach(b => b.classList.toggle("on", b === el)); $("#gerak-isi").innerHTML = daftarGerak();
+}
+let _DASH_ROWS = [];
+function daftarGerak() {
+  const rows = _DASH_ROWS.map(r => ({ ...r, d1: ubah(r.kode, 1) }));
+  const pilih = DASH.tab === "rek" ? rows.filter(r => r.lolosS === "true").sort((a, b) => num(b.s) - num(a.s))
+    : DASH.tab === "naik" ? rows.filter(r => !isNaN(r.d1)).sort((a, b) => b.d1 - a.d1) : rows.filter(r => !isNaN(r.d1)).sort((a, b) => a.d1 - b.d1);
+  return pilih.slice(0, 4).map(r => `<div class="watch"><div onclick="bukaCek('${r.kode}')">${logoEmiten(r.kode, 40)}<div><b>${r.kode}</b><div class="nama">${esc(nama(r.label))}</div></div>
+    <div class="kanan-w"><b>${rp(r.harga)}</b><small class="${(r.d1 || 0) >= 0 ? "naik" : "turun"}">${isNaN(r.d1) ? "–" : ((r.d1 >= 0 ? "↑ " : "↓ ") + f(Math.abs(r.d1), 2) + "%")}</small></div></div></div>
+    <div class="dua-tombol"><button class="ghost" onclick="CEK_KODE='${r.kode}';buka('rencana')">Rencana beli</button><button onclick="bukaCek('${r.kode}')">Alasan pakar</button></div>`).join("") || '<p class="catatan">Tidak ada data.</p>';
+}
+async function tugasDashboard() {
+  const rows = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) (SAMPLE(?h) AS ?harga) (SAMPLE(?a) AS ?s) (SAMPLE(?b) AS ?b2) (SAMPLE(?c) AS ?t) (SAMPLE(?sl) AS ?sektor)
+    (SAMPLE(?x1) AS ?lolosS) (SAMPLE(?x2) AS ?lolosB) (SAMPLE(?x3) AS ?lolosT) (SAMPLE(?x4) AS ?hindari) WHERE {
+    ?e ex:kodeSaham ?kode ; rdfs:label ?l ; ex:hargaPenutupan ?h ; ex:termasukSektor ?sx . ?sx rdfs:label ?sl . FILTER NOT EXISTS { ?e a ex:EmitenUji }
+    OPTIONAL { ?e ex:skorHorizonSekarang ?a } OPTIONAL { ?e ex:skorHorizonBulanan ?b } OPTIONAL { ?e ex:skorHorizonTahunan ?c }
+    BIND(EXISTS { ?e a ex:RekomendasiSekarang } AS ?x1) BIND(EXISTS { ?e a ex:RekomendasiBulanan } AS ?x2) BIND(EXISTS { ?e a ex:RekomendasiTahunan } AS ?x3) BIND(EXISTS { ?e a ex:SinyalHindari } AS ?x4)
+  } GROUP BY ?kode ORDER BY DESC(?s)`);
+  _DASH_ROWS = rows;
+  const k = await kondisi();
+  const reg = await q(`SELECT ?label ?stres WHERE { ?k a ex:KondisiPasarAktif ; ex:regimeTerdeteksi ?r ; ex:skorStresPasar ?stres . ?r rdfs:label ?label } LIMIT 1`);
+  const sek = await q(`SELECT (SAMPLE(?l) AS ?label) (SAMPLE(?ev) AS ?skor) WHERE { ?s a ex:Sektor ; rdfs:label ?l ; ex:skorEkspektasiProbabilistik ?ev } GROUP BY ?s ORDER BY DESC(?skor)`);
+  const r = riwayat("^JKSE"), ih = r ? r.c[r.c.length - 1] : NaN, ih1 = ubah("^JKSE", 1);
+  const n = { s: rows.filter(x => x.lolosS === "true" && x.hindari !== "true").length, b: rows.filter(x => x.lolosB === "true" && x.hindari !== "true").length, t: rows.filter(x => x.lolosT === "true" && x.hindari !== "true").length, h: rows.filter(x => x.hindari === "true").length };
+  const watch = rows.filter(x => x.lolosS === "true" && x.hindari !== "true").slice(0, 6);
+  const stres = num(reg[0]?.stres), warnaStres = stres >= 8 ? "turun" : stres >= 5 ? "" : "naik";
+  const rentang = [[21, "1 B"], [63, "3 B"], [126, "6 B"], [252, "1 T"]];
+  const ch = r ? (r.c[r.c.length - 1] / r.c[Math.max(0, r.c.length - DASH.rentang)] - 1) * 100 : NaN;
+  tampil(`<div class="kepala"><div><h1>Dashboard</h1><p class="sub">Ringkasan pasar & rekomendasi pakar hari ini. Klik kartu atau saham untuk jawaban lengkap.</p></div></div>
+  <div class="kpi">
+    <div onclick="buka('pasar')"><small>${logoPasar("^JKSE", 20)} IHSG</small><b>${f(ih, 0)}</b><span class="kecil">${pct(ih1, 2)} hari ini · ${pct(ubah("^JKSE", 21), 1)} 1 bln</span></div>
+    <div onclick="buka('pasar')"><small>◎ Regime pasar</small><b class="${warnaStres}" style="font-size:18px;line-height:1.35">${esc(reg[0]?.label || "-")}</b><span class="kecil">Skor stres ${f(stres, 0)} / 12</span></div>
+    <div onclick="buka('geo')"><small>⊕ Risiko geopolitik (GPR)</small><b>${f(k.gprGlobal, 0)}</b><span class="kecil">ancaman ${f(k.gprAncaman, 0)} · normal = 100</span></div>
+    <div onclick="buka('pasar')"><small>${logoPasar("IDR=X", 20)} USD/IDR</small><b>${f(k.kursUSDIDR, 0)}</b><span class="kecil">${pct(ubah("IDR=X", 1), 2)} hari ini</span></div>
+    <div onclick="buka('pasar')"><small>${logoPasar("GC=F", 20)} Emas (US$/oz)</small><b>${f(k.emasUSD, 0)}</b><span class="kecil">${pct(ubah("GC=F", 21), 1)} 1 bln</span></div>
+  </div>
+  <div class="dash-grid">
+    <div class="kartu"><div class="kepala"><div><h3>Kinerja IHSG</h3><div class="nilai-besar">${f(ih, 2)}</div><div id="ihsg-ubah">${pct(ch, 2)} <span class="catatan">dalam ${rentang.find(x => x[0] === DASH.rentang)[1]}</span></div></div>
+      <div class="seg" id="seg-ihsg">${rentang.map(([v, l]) => `<button class="${v === DASH.rentang ? "on" : ""}" onclick="gantiRentang(${v}, this)">${l}</button>`).join("")}</div></div>
+      <div id="ihsg-grafik">${ihsgArea()}</div></div>
+    <div class="kartu"><div class="kepala"><h3>Rekomendasi hari ini</h3><a class="catatan" style="cursor:pointer" onclick="buka('sekarang')">Lihat semua →</a></div>
+      <div class="watch">${watch.map(x => `<div onclick="bukaCek('${x.kode}')">${logoEmiten(x.kode, 40)}<div><b>${x.kode}</b><div class="nama">${esc(nama(x.label))}</div></div>
+        <div class="kanan-w"><b>${rp(x.harga)}</b><small class="${(ubah(x.kode, 1) || 0) >= 0 ? "naik" : "turun"}">${isNaN(ubah(x.kode, 1)) ? "skor " + f(x.s) : (ubah(x.kode, 1) >= 0 ? "↑ " : "↓ ") + f(Math.abs(ubah(x.kode, 1)), 2) + "%"}</small></div></div>`).join("") || '<p class="catatan">Belum ada saham yang lolos ambang hari ini.</p>'}</div>
+      <button class="ghost" style="width:100%;margin-top:10px" onclick="buka('profil')">＋ Sesuaikan dengan profil risiko saya</button></div>
+  </div>
+  <div class="kpi">
+    <div onclick="buka('sekarang')"><small>⚡ Layak dibeli hari ini</small><b class="naik">${n.s}</b><span class="kecil">saham lolos ambang jangka pendek</span></div>
+    <div onclick="buka('bulanan')"><small>◷ Layak 1 bulan</small><b class="naik">${n.b}</b><span class="kecil">CAN SLIM, tren, bandar</span></div>
+    <div onclick="buka('tahunan')"><small>▣ Layak disimpan 1 tahun</small><b class="naik">${n.t}</b><span class="kecil">value investing & dividen</span></div>
+    <div onclick="buka('hindari')"><small>⚠ Sebaiknya dihindari</small><b class="turun">${n.h}</b><span class="kecil">pola bahaya & risiko fundamental</span></div>
+  </div>
+  <div class="dash-grid2">
+    <div class="kartu"><div class="kepala"><h3>Pergerakan saham</h3></div>
+      <div class="seg" id="seg-gerak" style="width:100%;margin:6px 0 10px">${[["rek", "Rekomendasi"], ["naik", "Naik"], ["turun", "Turun"]].map(([v, l]) => `<button style="flex:1" class="${v === DASH.tab ? "on" : ""}" onclick="tabPergerakan('${v}', this)">${l}</button>`).join("")}</div>
+      <div id="gerak-isi">${daftarGerak()}</div></div>
+    <div class="kartu ring"><div class="kepala"><h3>Ringkasan saham & skor pakar</h3><a class="catatan" style="cursor:pointer" onclick="buka('sekarang')">Lihat semua →</a></div>
+      <table><tr><th>Saham</th><th>3 bulan</th><th class="n">Harga</th><th class="n">1 hari</th><th class="n">Skor hari ini</th><th class="n">1 bulan</th><th class="n">1 tahun</th><th>Status</th></tr>
+      ${rows.filter(x => x.hindari !== "true").slice(0, 8).map(x => `<tr style="cursor:pointer" onclick="bukaCek('${x.kode}')"><td>${sel(x.kode, x.label)}</td><td>${spark(x.kode)}</td><td class="n">${rp(x.harga)}</td><td class="n">${pct(ubah(x.kode, 1), 2)}</td>
+        <td class="n"><b>${f(x.s)}</b></td><td class="n">${f(x.b2)}</td><td class="n">${f(x.t)}</td><td>${x.lolosS === "true" ? '<span class="tag pos">Beli</span>' : x.lolosB === "true" || x.lolosT === "true" ? '<span class="tag">Tunggu</span>' : '<span class="tag info">Pantau</span>'}</td></tr>`).join("")}</table></div>
+  </div>
+  <div class="grid2">
+    <div class="kartu"><div class="kepala"><h3>Sektor paling prospektif</h3><a class="catatan" style="cursor:pointer" onclick="buka('sektor')">Detail →</a></div>${grafikBatang(sek.slice(0, 6).map(x => ({ label: x.label.replace("Sektor ", ""), value: num(x.skor), cls: num(x.skor) >= 0 ? "pos" : "neg" })), { fmt: v => f(v) })}</div>
+    <div class="kartu"><div class="kepala"><h3>Indeks dunia hari ini</h3><a class="catatan" style="cursor:pointer" onclick="buka('pasar')">Detail →</a></div>
+      ${PASAR_DATA.filter(p => p.kelompok === "Indeks" && !/VIX|DX-Y|EEM/.test(p.simbol)).length ? grafikBatang(PASAR_DATA.filter(p => p.kelompok === "Indeks" && !/VIX|DX-Y|EEM/.test(p.simbol)).map(p => ({ label: (PASAR_INFO[p.simbol] || [p.nama])[0], value: num(p.perubahan1HariPersen), cls: num(p.perubahan1HariPersen) >= 0 ? "pos" : "neg", logo: logoPasar(p.simbol, 20) })).sort((a, b) => b.value - a.value), { fmt: v => (v >= 0 ? "+" : "") + f(v, 2) + "%" }) : '<p class="catatan">Data indeks dunia belum diambil.</p>'}</div>
+  </div>`);
 }
 
 // ------------------------------------------------------------------ tugas: rekomendasi per horizon
@@ -267,7 +349,7 @@ async function tugasCek() {
 
 // ------------------------------------------------------------------ tugas: rencana transaksi
 async function tugasRencana() {
-  const kode = $("#rc-kode")?.value || "ANTM", modal = num($("#rc-modal")?.value || 10000000), pemula = ($("#rc-pengalaman")?.value || "pemula") === "pemula";
+  const kode = $("#rc-kode")?.value || CEK_KODE, modal = num($("#rc-modal")?.value || 10000000), pemula = ($("#rc-pengalaman")?.value || "pemula") === "pemula";
   const d = await infoEmiten(kode), ks = (await kesimpulan([kode]))[kode] || [];
   const harga = num(d.harga), porsi = num(pemula ? d.posPemula : d.posMaks), sl = Math.max(num(d.sl) || 0, num(d.cl) || 0);
   const alokasi = modal * (isNaN(porsi) ? 10 : porsi) / 100, lot = Math.floor(alokasi / (harga * 100));
@@ -677,14 +759,15 @@ function tugasKamus() {
 }
 
 // ------------------------------------------------------------------ navigasi
-const PETA = { sekarang: () => tugasHorizon("sekarang"), bulanan: () => tugasHorizon("bulanan"), tahunan: () => tugasHorizon("tahunan"), profil: tugasProfil, dividen: tugasDividen,
+const PETA = { dashboard: tugasDashboard, sekarang: () => tugasHorizon("sekarang"), bulanan: () => tugasHorizon("bulanan"), tahunan: () => tugasHorizon("tahunan"), profil: tugasProfil, dividen: tugasDividen,
   pakarpilih: tugasPakarPilih, cek: tugasCek, rencana: tugasRencana, punya: tugasPunya, hindari: tugasHindari, pasar: tugasPasar, geo: tugasGeo, sektor: tugasSektor,
   pakar: tugasPakar, simulasi: tugasSimulasi, parameter: tugasParameter,
   biodata: tugasBiodata, aturan: tugasAturan, query: tugasQuery, sumber: tugasSumber, kamus: tugasKamus };
 async function buka(t) {
-  if (!(t in PETA)) t = "sekarang";
+  if (!(t in PETA)) t = "dashboard";
   TUGAS = t; LOG = [];
   document.querySelectorAll("#tugas a").forEach(a => a.classList.toggle("aktif", a.dataset.t === t));
+  document.querySelectorAll("#tugas .grup").forEach(g => { const ada = !!g.querySelector(`a[data-t="${t}"]`); g.classList.toggle("aktif", ada); if (ada) g.classList.add("buka"); });
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
   $("#isi").innerHTML = '<div class="muat">Menanyai knowledge base…</div>';
   try { await PETA[t](); } catch (e) { galat(e); }
@@ -694,10 +777,12 @@ window.addEventListener("hashchange", () => { const t = location.hash.slice(1); 
 (async () => {
   // Bila server sedang memperbarui data saat halaman dibuka, tampilkan ulang hasilnya begitu selesai
   let tadiJalan = !!(await status() || {}).sedang_berjalan;
-  setInterval(async () => { const s = await status(); if (s && tadiJalan && !s.sedang_berjalan) { await muatSeri(); pasangTicker((await (await fetch("/api/pasar")).json()).data); buka(TUGAS); } tadiJalan = !!(s && s.sedang_berjalan); }, 10000);
+  setInterval(async () => { const s = await status(); if (s && tadiJalan && !s.sedang_berjalan) { await muatSeri(); PASAR_DATA = (await (await fetch("/api/pasar")).json()).data || []; pasangTicker(PASAR_DATA); buka(TUGAS); } tadiJalan = !!(s && s.sedang_berjalan); }, 10000);
   try { const a = await (await fetch("/api/aset")).json(); ASET = { logo: new Set(a.logo), pakar: new Set(a.pakar) }; } catch (e) {}
-  await muatSeri(); let PSR = []; try { PSR = (await (await fetch("/api/pasar")).json()).data || []; } catch (e) {} pasangTicker(PSR);
+  await muatSeri(); try { PASAR_DATA = (await (await fetch("/api/pasar")).json()).data || []; } catch (e) {} pasangTicker(PASAR_DATA);
   try { EMITEN = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) WHERE { ?e a ex:Emiten ; ex:kodeSaham ?kode ; rdfs:label ?l FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?kode ORDER BY ?kode`); }
   catch (e) { return galat(e); }
+  $("#daftar-emiten").innerHTML = EMITEN.map(e => `<option value="${e.kode} — ${esc(nama(e.label))}">`).join("");
+  document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cari-emiten").focus(); } });
   buka(location.hash.slice(1));
 })();

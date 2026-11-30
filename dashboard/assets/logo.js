@@ -7,7 +7,7 @@
 //   3. lencana inisial (selalu tersedia, tanpa internet)
 // =====================================================================================
 const EMITEN_WEB = {
-  AADI: 'adaro.com',
+  AADI: 'adaroindonesia.com',
   PTBA: 'ptba.co.id',
   ITMG: 'itmg.co.id',
   MEDC: 'medcoenergi.com',
@@ -55,7 +55,7 @@ const EMITEN_WEB = {
   BSDE: 'sinarmasland.com',
   PWON: 'pakuwon.com',
   SMRA: 'summarecon.com',
-  DMAS: 'kotadeltamas.com',
+  DMAS: 'deltamas.id',
   GOTO: 'gotocompany.com',
   BUKA: 'bukalapak.com',
   DCII: 'dci-indonesia.com',

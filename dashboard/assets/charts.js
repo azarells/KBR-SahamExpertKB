@@ -25,7 +25,7 @@ function grafikBatang(items, opt = {}) {
 /* Garis (harga). t: tanggal[], seri: [{v:[], nama, warna, putus, tebal}], opt: {refs:[{v,label,warna}], tinggi, fmt, satuan} */
 const _GRAFIK = {};
 function grafikGaris(t, seri, opt = {}) {
-  const id = "g" + Math.random().toString(36).slice(2, 8), W = 860, H = opt.tinggi || 280, L = 64, R = 132, T = 16, B = 30;
+  const id = "g" + Math.random().toString(36).slice(2, 8), W = 860, H = opt.tinggi || 280, L = 64, R = (opt.refs || []).some(r => r.label) ? 132 : 18, T = 16, B = 30;
   const semua = seri.flatMap(s => s.v).concat((opt.refs || []).map(r => r.v)).filter(v => v !== null && !isNaN(v));
   if (!semua.length || !t.length) return '<p class="catatan">Riwayat harga belum tersedia. Klik ↻ Perbarui data.</p>';
   let lo = Math.min(...semua), hi = Math.max(...semua); const pad = (hi - lo) * 0.06 || hi * 0.05 || 1; lo -= pad; hi += pad;
@@ -42,6 +42,11 @@ function grafikGaris(t, seri, opt = {}) {
   seri.forEach(sr => {
     let d = "", mulai = true;
     sr.v.forEach((v, i) => { if (v === null || isNaN(v)) { mulai = true; return; } d += (mulai ? "M" : "L") + x(i).toFixed(1) + "," + y(v).toFixed(1); mulai = false; });
+    if (sr.area && d) {
+      const idx = sr.v.map((v, i) => v === null || isNaN(v) ? -1 : i).filter(i => i >= 0), gid = id + "a";
+      s += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sr.warna || WARNA.utama}" stop-opacity=".22"/><stop offset="1" stop-color="${sr.warna || WARNA.utama}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d}L${x(idx[idx.length - 1]).toFixed(1)},${H - B}L${x(idx[0]).toFixed(1)},${H - B}Z" fill="url(#${gid})" stroke="none"/>`;
+    }
     s += `<path d="${d}" fill="none" stroke="${sr.warna || WARNA.utama}" stroke-width="${sr.tebal || 2}" ${sr.putus ? 'stroke-dasharray="4 3"' : ""} stroke-linejoin="round"/>`;
   });
   s += `<line class="g-kursor" x1="0" x2="0" y1="${T}" y2="${H - B}" style="display:none"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" class="g-area"/></svg>`;
