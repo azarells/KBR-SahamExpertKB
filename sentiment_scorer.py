@@ -9,7 +9,9 @@ Bukan sekadar menghitung kata positif/negatif:
     menerjemahkannya ke dampak per sektor = arah × sensitivitas sektor terhadap faktor itu
     (sensitivitas berasal dari knowledge base pakar, kb_market.SEKTOR).
     Contoh: "Brent naik ke US$106" → +Energi, -Transportasi, -Konsumen Non-Primer.
- 3. Bobot = kredibilitas sumber × peluruhan waktu exp(-umur/90); berita > 180 hari diabaikan.
+ 3. Bobot = kredibilitas sumber × peluruhan waktu ASIMETRIS exp(-umur/τ): τ positif lebih pendek daripada τ negatif
+    (Heston & Sinha 2016: berita negatif direspons pasar lebih lambat). Parameter di data/bobot_sentimen.csv,
+    kredibilitas per media di data/kredibilitas_media.csv.
 Output dipakai sebagai data property di ontologi (skorSentimenBerita, skorSentimenSektor, skorSentimenEmiten),
 lalu ditafsirkan oleh aturan SWRL (R-SEN-*).
 """
@@ -30,6 +32,17 @@ NEGATOR = ["kecilkan", "tahan", "holds", "tetap", "pause", "batal", "tak ", "tid
 
 FAKTOR_VAR = {"MINYAK": "Energi", "EMAS": "Emas", "BUNGA": "SukuBunga", "USD": "USD", "CPO": "CPO",
               "INFLASI": "Inflasi", "MSCI": "RiskOff", "PASAR": "RiskOff"}
+
+import os as _os, csv as _csv
+_BS = {"KRED_MIN": 0.7, "UMUR_MAKS_HARI": 180, "TAU_POSITIF_HARI": 90, "TAU_NEGATIF_HARI": 90, "PORSI_EMITEN": 0.6, "PORSI_SEKTOR": 0.4}
+_p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "bobot_sentimen.csv")
+if _os.path.exists(_p):
+    for _r in _csv.DictReader(open(_p, encoding="utf-8-sig")):
+        _BS[_r["parameter"]] = float(_r["nilai"])
+BOBOT = _BS
+
+def bobot_waktu(umur, nada):
+    return math.exp(-umur / (BOBOT["TAU_NEGATIF_HARI"] if nada < 0 else BOBOT["TAU_POSITIF_HARI"]))
 
 def tone(text):
     t = text.lower()
@@ -73,7 +86,7 @@ def score_all():
             for s in sens:
                 dampak[s] = round(max(-1, min(1, ar * sens[s][f] / 2.0)), 3)
         news.append(dict(id=nid, umur=d, tone=tn, arah=ar, metode=metode, dampak=dampak, kred=kred,
-                         sek=sek, emi=emi, valid=(kred >= 0.7 and d <= 180)))
+                         sek=sek, emi=emi, valid=(kred >= BOBOT["KRED_MIN"] and 0 <= d <= BOBOT["UMUR_MAKS_HARI"])))
     # agregasi sektor
     sektor_score = {}
     for s in sens:
@@ -81,7 +94,7 @@ def score_all():
         for n in news:
             if not n["valid"]:
                 continue
-            w = n["kred"] * math.exp(-n["umur"] / 90.0)
+            w = n["kred"] * bobot_waktu(n["umur"], n["tone"])
             vals = []
             if s in n["dampak"] and n["dampak"][s] != 0:
                 vals.append(n["dampak"][s])
@@ -96,11 +109,11 @@ def score_all():
         num = den = 0.0; cnt = 0
         for n in news:
             if n["valid"] and e["kode"] in n["emi"]:
-                w = n["kred"] * math.exp(-n["umur"] / 90.0)
+                w = n["kred"] * bobot_waktu(n["umur"], n["tone"])
                 num += w * n["tone"]; den += w; cnt += 1
         own = num / den if den else None
         sec = sektor_score[e["sektor"]]
-        emiten_score[e["kode"]] = round((0.6 * own + 0.4 * sec) if own is not None else 0.4 * sec, 3)
+        emiten_score[e["kode"]] = round((BOBOT["PORSI_EMITEN"] * own + BOBOT["PORSI_SEKTOR"] * sec) if own is not None else BOBOT["PORSI_SEKTOR"] * sec, 3)
         emiten_count[e["kode"]] = cnt
     return news, sektor_score, emiten_score, emiten_count
 

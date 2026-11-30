@@ -351,6 +351,67 @@ def baca_csv_emiten(path=CSV_EMITEN):
             for k in _INT: d[k] = int(float(d[k])) if d.get(k) not in (None, "") else 0
             for k in _LIST: d[k] = [x.strip() for x in d.get(k, "").split(";") if x.strip()]
             rows.append(d)
+    return overlay_live(rows)
+
+
+LIVE_DIR = _os.environ.get("KBR_LIVE_DIR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "live")
+LIVE_EXTRA = ["jarakHigh52wPersen", "jarakLow52wPersen", "hargaSwingTinggi", "hargaSwingRendah"]
+
+
+def _baca_live(nama):
+    p = _os.path.join(LIVE_DIR, nama)
+    if not _os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return {r["kode"]: r for r in baca_dict_csv(f) if (r.get("kode") or "").strip()}
+
+
+def _baca_live_rows(nama):
+    p = _os.path.join(LIVE_DIR, nama)
+    if not _os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in baca_dict_csv(f)]
+
+
+def _num(x):
+    try:
+        return float(str(x).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def overlay_live(rows):
+    """Data live menimpa data/emiten.csv: (1) batch laporan keuangan kuartalan, (2) stream harga & teknikal.
+    Bila harga berubah, PER, PBV, kapitalisasi pasar, dan dividend yield diskalakan ulang terhadap harga acuannya
+    (laba, ekuitas, dan dividen per saham tetap), sehingga valuasi ikut bergerak real-time."""
+    fund, live = _baca_live("fundamental_batch.csv"), _baca_live("emiten_live.csv")
+    for d in rows:
+        d["live"] = {}
+        acuan = d["harga"]
+        fb = fund.get(d["kode"])
+        if fb:
+            for k in ("per", "pbv", "roe", "f2", "f3", "epsg", "dy", "dpr", "mcap"):
+                if _num(fb.get(k)) is not None:
+                    d[k] = _num(fb[k])
+            if _num(fb.get("harga_acuan")):
+                acuan = _num(fb["harga_acuan"])
+            d["live"]["sumber_fundamental"] = fb.get("waktu", "")
+        lv = live.get(d["kode"])
+        if lv:
+            for k in ("harga", "ma50", "ma200", "ma50v200", "rsi", "volr", "atr", "chg20", "likuid"):
+                if _num(lv.get(k)) is not None:
+                    d[k] = _num(lv[k])
+            if _num(lv.get("macd")) is not None:
+                d["macd"] = int(_num(lv["macd"]))
+            for k in LIVE_EXTRA:
+                if _num(lv.get(k)) is not None:
+                    d["live"][k] = _num(lv[k])
+            if acuan and d["harga"] and acuan != d["harga"]:
+                r = d["harga"] / acuan
+                d["per"] = round(d["per"] * r, 4); d["pbv"] = round(d["pbv"] * r, 4); d["mcap"] = round(d["mcap"] * r, 4)
+                d["dy"] = round(d["dy"] / r, 4) if r else d["dy"]
+            d["live"]["waktu_harga"] = lv.get("waktu_data", "")
     return rows
 
 def parse_emiten(table=None):
@@ -378,6 +439,12 @@ if _os.path.exists(CSV_MAKRO):
     with open(CSV_MAKRO, encoding="utf-8-sig", newline="") as _f:
         MAKRO = [(r["id"], r["kelas"], r["label"], float(r["nilai"].replace(",", ".")), r["satuan"], r["tanggal"], r["url"], r["keterangan"])
                  for r in baca_dict_csv(_f) if (r.get("id") or "").strip()]
+    _ML = _os.path.join(_os.environ.get("KBR_LIVE_DIR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "live"), "makro_live.csv")
+    if _os.path.exists(_ML):
+        with open(_ML, encoding="utf-8-sig", newline="") as _f:
+            _live = {r["id"]: r for r in baca_dict_csv(_f) if (r.get("id") or "").strip()}
+        MAKRO = [(i, k, l, float(_live[i]["nilai"]), s, _live[i]["tanggal"], _live[i]["url"], ket + " [nilai live]") if i in _live else (i, k, l, n, s, t, u, ket)
+                 for (i, k, l, n, s, t, u, ket) in MAKRO]
 
 EMITEN = parse_emiten()
 GRUP = sorted({r["grup"] for r in EMITEN})

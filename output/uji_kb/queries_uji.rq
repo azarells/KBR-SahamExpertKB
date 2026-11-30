@@ -694,3 +694,115 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT ?jenis (COUNT(?s) AS ?n) WHERE { ?s a ?k . FILTER(?k IN (ex:SumberDataResmi, ex:SumberDataPasar, ex:SumberDataBerita, ex:SumberDataAlternatif, ex:IndikatorLeading, ex:IndikatorCoincident, ex:IndikatorLagging)) BIND(STRAFTER(STR(?k),"#") AS ?jenis) } GROUP BY ?jenis
 
+### P01
+# Apakah masih ada angka yang ditulis langsung (hardcode) di dalam aturan SWRL?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX swrl: <http://www.w3.org/2003/11/swrl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT (COUNT(?x) AS ?literalAngka) WHERE { { ?a swrl:argument1 ?x } UNION { ?a swrl:argument2 ?x } UNION { ?a swrl:arguments ?l . ?l rdf:rest*/rdf:first ?x }
+ FILTER(isLiteral(?x) && isNumeric(?x)) }
+
+### P02
+# Berapa porsi aturan yang berasal dari expert knowledge dibanding teknikal baku, regulasi, dan sistem?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?jenis (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r ex:kodeAturan ?k ; ex:jenisPengetahuan ?jenis } GROUP BY ?jenis ORDER BY DESC(?n)
+
+### P03
+# Apakah setiap aturan punya pakar dan prinsip yang jelas?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT (COUNT(DISTINCT ?r) AS ?total) (COUNT(DISTINCT ?tanpa) AS ?tanpaPakar) WHERE { ?r ex:kodeAturan ?k ; ex:pilarAnalisis ?pl . OPTIONAL { FILTER NOT EXISTS { ?r ex:dirumuskanOlehPakar ?p } BIND(?r AS ?tanpa) } }
+
+### P04
+# Pakar siapa saja yang dipakai dan berapa aturan dari masing-masing?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?pakar (COUNT(DISTINCT ?r) AS ?aturan) WHERE { ?r ex:kodeAturan ?k ; ex:dirumuskanOlehPakar ?pakar } GROUP BY ?pakar ORDER BY DESC(?aturan)
+
+### P05
+# Pakar siapa dan prinsip apa yang mendasari kesimpulan sistem tentang ANTM? (expert judgement & decision)
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?pakar ?area ?prinsip WHERE { ex:ANTM ex:menerapkanPrinsip ?p . ?p ex:dikemukakanOleh ?pk ; ex:areaPrinsip ?area ; ex:ringkasanPrinsip ?prinsip . ?pk rdfs:label ?pakar .
+ ?p a ex:PrinsipKeahlianPakar } ORDER BY ?area ?pakar
+
+### P06
+# Angka apa saja yang dipakai dari Lo Kheng Hong, dan bisa diubah di mana?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?param ?nilai ?arti WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?nilai ; ex:parameterDariPrinsip ?pr ; rdfs:label ?arti . ?pr ex:dikemukakanOleh ex:Pakar_LoKhengHong .
+ FILTER(!STRSTARTS(STR(?p), STR(ex:Param_R_))) BIND(STRAFTER(STR(?p),"Param_") AS ?param) } ORDER BY ?param
+
+### P07
+# Apakah setiap parameter punya nilai, prinsip pakar, dan status validasi?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?status (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?v ; ex:parameterDariPrinsip ?pr ; ex:statusValidasi ?status } GROUP BY ?status ORDER BY DESC(?n)
+
+### P08
+# Kesimpulan apa yang BERBEDA dari pengetahuan umum karena keputusan pakar?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kelas (GROUP_CONCAT(?kode; separator=", ") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:PertumbuhanWajarLynch, ex:PeluangKontrarianBuffett, ex:JanganPanicSellEllenMay, ex:BearTrapPeluang, ex:PeluangKrisisLKH, ex:KonflikAntarPakar, ex:PeluangReversiTetlock))
+ FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),"#") AS ?kelas) } GROUP BY ?kelas
+
+### P09
+# Apakah ada pola chart yang menurut pakar BERBAHAYA saat ini (false breakout, bull trap)?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kelas ?kode WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:FalseBreakoutBahaya, ex:BullTrapBahaya, ex:FallenAngelMinervini)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),"#") AS ?kelas) } ORDER BY ?kelas
+
+### P10
+# Apa 10 rekomendasi SEKARANG (real-time) beserta skornya?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiSekarang ; ex:kodeSaham ?kode ; ex:skorHorizonSekarang ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10
+
+### P11
+# Apa 10 rekomendasi BULANAN beserta skornya?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiBulanan ; ex:kodeSaham ?kode ; ex:skorHorizonBulanan ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10
+
+### P12
+# Apa 10 rekomendasi TAHUNAN beserta skornya?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiTahunan ; ex:kodeSaham ?kode ; ex:skorHorizonTahunan ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10
+
+### P13
+# Input awal apa saja yang menggerakkan penalaran (sentimen, teknikal, geopolitik, fundamental, makro)?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?kelompok (COUNT(?p) AS ?jumlah) (GROUP_CONCAT(?nama; separator=", ") AS ?properti) WHERE { ?p ex:kelompokInput ?kelompok . BIND(STRAFTER(STR(?p),"#") AS ?nama) } GROUP BY ?kelompok ORDER BY ?kelompok
+
+### P14
+# Berapa risiko geopolitik terukur saat ini (GPR) dan apa kesimpulannya?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?gpr ?ancaman (GROUP_CONCAT(DISTINCT ?kelas; separator=", ") AS ?kesimpulan) WHERE { ?k a ex:KondisiPasarAktif ; ex:gprGlobal ?gpr ; ex:gprAncaman ?ancaman .
+ OPTIONAL { ?k a ?c . FILTER(?c IN (ex:RisikoGeopolitikTinggi, ex:RisikoGeopolitikEkstrem, ex:AncamanGeopolitikTinggi)) BIND(STRAFTER(STR(?c),"#") AS ?kelas) } } GROUP BY ?gpr ?ancaman
+
+### P15
+# Seberapa pesimis media saat ini dan apa keputusannya menurut Tetlock?
+PREFIX ex: <http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?pesimis ?batas (EXISTS { ?k a ex:TekananPesimismeMedia } AS ?tekanan) WHERE { ?k a ex:KondisiPasarAktif ; ex:pesimismeMediaPersen ?pesimis . ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?batas }
+

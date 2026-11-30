@@ -1,5 +1,19 @@
 # SahamExpertKB v2 — Sistem Pakar Prediksi Sektor Saham BEI (Protégé OWL + SWRL)
 
+> ## Versi 3 (30 Nov 2026): expert knowledge + data real-time + dashboard berbasis tugas
+> Perbaikan atas teguran dosen. Penjelasan lengkap: **[PANDUAN_V3_PAKAR_REALTIME.md](PANDUAN_V3_PAKAR_REALTIME.md)**
+> - **379 aturan SWRL tanpa satu pun angka.** Angka dibaca dari 445 individu `Param_*`, diisi dari `data/parameter_pakar.csv`.
+> - **91,6% aturan expert knowledge**, dengan atribusi ke 37 pakar dan 56 prinsip beserta sumbernya. Peta lengkap: `output/PETA_ATURAN_PAKAR.md`.
+> - **Pipeline real-time** (`tools/live/`):
+>   - 64 saham, 16 indeks global, komoditas, dan kurs dari Yahoo.
+>   - Berita dari Google News, GDELT, dan NewsAPI.
+>   - GPR (Caldara-Iacoviello) dan ACLED.
+>   - Laporan keuangan secara batch per kuartal.
+> - **Dashboard baru:** 16 tugas untuk pemula, tanpa grafik. Rekomendasi Sekarang / Bulanan / Tahunan, masing-masing 10 emiten, dengan alasan per pakar. Ada simulasi input dan pengubah angka pakar.
+> - **Uji:** 123/123 soal KB lulus, ditambah uji pipeline real-time offline (`tools/live/uji_offline.py`).
+>
+> Menjalankan: `python3 -m pip install xlrd` → `python3 run_all.py` → `./dashboard/start_demo.sh <folder-fuseki> [menit]`
+
 **Kelompok 9 KBR** · Jonnathan Azarel Gunawan (L0224005) · Gloria Dana Praysilia (L0224043)
 Horizon prediksi: **1–3 tahun** · Tanggal acuan data: **19 November 2026** · Versi 2.0
 

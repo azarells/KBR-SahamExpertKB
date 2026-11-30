@@ -1,0 +1,7 @@
+parameter,nilai,keterangan,sumber
+KRED_MIN,0.7,Kredibilitas sumber minimum agar berita dihitung (selaras aturan R-GEO-01),Desain tim; kredibilitas per media di data/kredibilitas_media.csv
+UMUR_MAKS_HARI,180,Berita lebih tua dari ini diabaikan (selaras R-GEO-01 dan R-SEN-04),Heston & Sinha (2016): daya prediksi berita memudar setelah satu kuartal
+TAU_POSITIF_HARI,30,Konstanta peluruhan berita positif: bobot = exp(-umur/tau),Heston & Sinha (2016): berita positif diserap harga lebih cepat
+TAU_NEGATIF_HARI,90,Konstanta peluruhan berita negatif (lebih lambat),Heston & Sinha (2016): reaksi harga terhadap berita negatif tertunda lebih lama
+PORSI_EMITEN,0.6,Porsi sentimen berita emiten sendiri dalam skor sentimen emiten,Desain tim (perlu validasi pakar)
+PORSI_SEKTOR,0.4,Porsi sentimen sektor dalam skor sentimen emiten,Desain tim (perlu validasi pakar)

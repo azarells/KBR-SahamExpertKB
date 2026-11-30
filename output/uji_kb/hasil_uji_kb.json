@@ -16,7 +16,7 @@
   "protege": "Active Ontology › tab *Ontology metrics*.",
   "sparql": "#FILE validasi_owlapi_pellet.txt METRIK",
   "lulus": true,
-  "jawaban": "CLASSES=298, OBJECT_PROPERTIES=65, DATA_PROPERTIES=220, INDIVIDUALS=1392, SWRL_RULES=303, TOTAL_AXIOMS=15519",
+  "jawaban": "CLASSES=352, OBJECT_PROPERTIES=68, DATA_PROPERTIES=261, INDIVIDUALS=2006, SWRL_RULES=379, TOTAL_AXIOMS=21983",
   "cq": null
  },
  {
@@ -26,7 +26,7 @@
   "protege": "Ontology metrics: (Axiom count − SWRL rules) ÷ Axiom count.",
   "sparql": "#FILE validasi_owlapi_pellet.txt RASIO",
   "lulus": true,
-  "jawaban": "KB = 98.0% dari 15519 aksioma; aturan SWRL = 303 aksioma",
+  "jawaban": "KB = 98.3% dari 21983 aksioma; aturan SWRL = 379 aksioma",
   "cq": null
  },
  {
@@ -36,7 +36,7 @@
   "protege": "Window › Tabs › SWRLTab: kolom *Name* = kode aturan, kolom *Comment* = penjelasan.",
   "sparql": "SELECT ?pilar (COUNT(?r) AS ?jumlah) WHERE { ?r ex:kodeAturan ?k ; ex:pilarAnalisis ?pilar } GROUP BY ?pilar ORDER BY DESC(?jumlah)",
   "lulus": true,
-  "jawaban": "total 303 aturan · Fundamental 30, Regime Pasar 24, Teknikal 16, Konfluensi 15, Integrasi 14, Bandarmology 13, Sentimen 13, Geopolitik 11, Fundamental-Risiko 10, Quant Trade 10, Tesis & Invalidasi 10, Fundamental-Valuasi 8, Tata Kelola 8, Prediksi Sektor 7, Robustness Skenario 7, Katalis 6, Stakeholder 6, Struktur Pasar 6, Adaptif Regime 5, Fundamental-Sektor 5, Reaction Function 5, Refleksivitas 5, Rotasi Sektor 5, Bandarmology-Sektor 4, Bandarmology-Wyckoff 4, Ekspektasi Laba 4, Geopolitik→Emiten 4, Kapitulasi 4, Konflik Sinyal 4, Kualitas Data 4, Teknikal-Pola 4, Valuasi Relatif Obligasi 4, Case-Based Reasoning 3, Likuiditas 3, Makro-Geopolitik 3, Profil Investor 3, Skenario 3, Bandarmology-Broker 2, Intermarket 2, Konstruksi Portofolio 2, Manajemen Posisi 2, Scalper Pattern 2, Tema Struktural 2, Peringatan 1",
+  "jawaban": "total 379 aturan · Fundamental 30, Regime Pasar 24, Teknikal 16, Konfluensi 15, Integrasi 14, Bandarmology 13, Sentimen 13, Rekomendasi Horizon 12, Geopolitik 11, Pakar: Lo Kheng Hong 11, Fundamental-Risiko 10, Quant Trade 10, Tesis & Invalidasi 10, Fundamental-Valuasi 8, Tata Kelola 8, Pakar: Gema Goeyardi (Astronacci) 7, Pakar: Peter Lynch 7, Prediksi Sektor 7, Robustness Skenario 7, Katalis 6, Stakeholder 6, Struktur Pasar 6, Adaptif Regime 5, Fundamental-Sektor 5, Reaction Function 5, Refleksivitas 5, Rotasi Sektor 5, Bandarmology-Sektor 4, Bandarmology-Wyckoff 4, Ekspektasi Laba 4, Geopolitik→Emiten 4, Kapitulasi 4, Konflik Sinyal 4, Kualitas Data 4, Pakar: Benjamin Graham 4, Pakar: John Murphy (intermarket) 4, Pakar: Warren Buffett 4, Pakar: William O'Neil 4, Teknikal-Pola 4, Valuasi Relatif Obligasi 4, Case-Based Reasoning 3, Likuiditas 3, Makro-Geopolitik 3, Pakar: Caldara & Iacoviello 3, Pakar: Lukas Setia Atmaja 3, Pakar: William Hartanto 3, Profil Investor 3, Skenario 3, Bandarmology-Broker 2, Intermarket 2, Konstruksi Portofolio 2, Manajemen Posisi 2, Pakar: ACLED 2, Pakar: Andy Senjaya 2, Pakar: Ellen May 2, Pakar: Mark Minervini 2, Pakar: Paul Tetlock 2, Scalper Pattern 2, Tema Struktural 2, Pakar: Gema Goeyardi (4 dimensi) 1, Pakar: Minervini vs Lo Kheng Hong 1, Pakar: Robert Whaley 1, Pakar: Timothy Ronald 1, Peringatan 1",
   "cq": null
  },
  {
@@ -56,7 +56,7 @@
   "protege": "Contoh ANTM di *Property assertions*: fundamental + valuasi + teknikal + bandar + sentimen + kontribusiSektor + penaltiRisiko + likuiditas = skorTotalEmiten.",
   "sparql": "SELECT ?kode ?f ?v ?t ?b ?s ?k ?p ?l ?total WHERE { ?e a ex:Emiten ; ex:kodeSaham ?kode ; ex:skorFundamental ?f ; ex:skorValuasi ?v ;\n ex:skorTeknikal ?t ; ex:skorBandar ?b ; ex:skorSentimen ?s ; ex:skorKontribusiSektor ?k ; ex:penaltiRisiko ?p ; ex:poinLikuiditas ?l ; ex:skorTotalEmiten ?total } ORDER BY ?kode",
   "lulus": true,
-  "jawaban": "67/67 emiten cocok. Contoh ANTM: 9+3+7+5+(-1)+(2)+(0)+2 = 27; BRMS: 4+2+6+4+(0)+(2)+(0)+2 = 20",
+  "jawaban": "67/67 emiten cocok. Contoh ANTM: 9+3+7+5+(-1)+(2)+(0)+2 = 27; BRMS: 4+2+5+4+(0)+(2)+(0)+2 = 19",
   "cq": null
  },
  {
@@ -66,7 +66,7 @@
   "protege": "DL Query: `EmitenUji` → klik tiap individu, lihat kelas inferensi (kuning) di *Types*.",
   "sparql": "SELECT ?e ?kelas WHERE { ?e a ex:EmitenUji ; a ?k . ?k rdfs:subClassOf* ex:KategoriInferensi .\n FILTER(?k NOT IN (ex:KategoriInferensi, ex:InferensiEmiten, ex:PenandaKualitasData)) BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } ORDER BY ?e ?kelas",
   "lulus": true,
-  "jawaban": "UJI_GADAI: AkumulasiDidominasiRitel, DistribusiKeRitel, ERPSangatMenarik, FaseMarkDownWyckoff, FundamentalLemah, KonfluensiRendah, RisikoForcedSellPengendali, SinyalHindari, SinyalScalpingHindari, TrenTurun, UnderperformPasar, Undervalued, ValueTrap, ZonaAbuAbu · UJI_GORENG: AkumulasiDidominasiRitel, DistribusiBandar, DistribusiKeRitel, FaseDistribusiWyckoff, FundamentalLemah, IndikasiSahamGorengan, KonfluensiRendah, LonjakanVolume, MahalVsObligasi, MomentumTanpaFundamental, OutperformPasar, Overbought, Overvalued, RisikoGoingConcern, RisikoHSC, RisikoManipulasiLaba, RisikoPumpAndDump, SinyalExit, SinyalHindari, TrenNaik, TungguKonfirmasi, ZonaDistress · UJI_INSIDER: ERPSangatMenarik, FundamentalKuat, KualitasLabaTinggi, SinyalOrangDalam, TrenTurun, Undervalued, ZonaAman",
+  "jawaban": "UJI_GADAI: AkumulasiDidominasiRitel, DistribusiKeRitel, ERPSangatMenarik, FaseMarkDownWyckoff, FundamentalLemah, KonfluensiRendah, LolosGrahamNumber, MercyHargaBajajLKH, RisikoForcedSellPengendali, SinyalHindari, SinyalScalpingHindari, TataKelolaBaikLKH, TrenTurun, UnderperformPasar, Undervalued, ValueTrap, ZonaAbuAbu · UJI_GORENG: AkumulasiDidominasiRitel, DistribusiBandar, DistribusiKeRitel, FaseDistribusiWyckoff, FundamentalLemah, IndikasiSahamGorengan, KonfluensiRendah, LonjakanVolume, MahalVsObligasi, MomentumTanpaFundamental, OutperformPasar, Overbought, Overvalued, RisikoGoingConcern, RisikoHSC, RisikoManipulasiLaba, RisikoPumpAndDump, SinyalExit, SinyalHindari, TrenNaik, TungguKonfirmasi, ZonaDistress · UJI_INSIDER: BisnisBerkualitasBuffett, ERPSangatMenarik, FundamentalKuat, KualitasLabaTinggi, LolosGrahamNumber, MarginOfSafetyTimothy, MercyHargaBajajLKH, PEGMenarik, RekomendasiHorizon, RekomendasiTahunan, SinyalOrangDalam, TataKelolaBaikLKH, TrenTurun, Undervalued, ZonaAman",
   "cq": null
  },
  {
@@ -236,7 +236,7 @@
   "protege": "DL Query: `Undervalued`, `FairValued`, `Overvalued`. SQWRL: `Emiten(?e) ^ rasioPERvsHistoris(?e, ?r) -> sqwrl:select(?e, ?r) ^ sqwrl:orderBy(?r)`",
   "sparql": "SELECT ?kelas ?kode ?rasio WHERE { ?e ex:kodeSaham ?kode ; ex:rasioPERvsHistoris ?rasio ; a ?k . FILTER(?k IN (ex:Undervalued, ex:FairValued, ex:Overvalued)) FILTER NOT EXISTS { ?e a ex:EmitenUji }\n BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } ORDER BY ?kelas ?rasio",
   "lulus": true,
-  "jawaban": "FairValued (4): TMAS(0.92×), ITMG(0.92×), BUKA(1.00×), IMPC(1.00×) · Overvalued (5): EXCL(1.12×), MDKA(1.14×), DCII(1.25×), EMTK(1.25×), SMGR(1.25×) · Undervalued (54): ACES(0.36×), SMRA(0.43×), UNVR(0.44×), JSMR(0.50×), MAPI(0.50×), TINS(0.53×), BBRI(0.54×), BBCA(0.54×), TOWR(0.54×), BMRI(0.55×), ANTM(0.56×), BSDE(0.56×), ISAT(0.56×), AMRT(0.57×), BBNI(0.58×), BBTN(0.58×), BIRD(0.58×), PWON(0.58×), MAPA(0.59×), BRIS(0.60×), CTRA(0.60×), KLBF(0.60×), MYOR(0.60×), SIDO(0.60×), TLKM(0.60×), CPIN(0.61×), ASII(0.61×), HEAL(0.62×), SILO(0.63×), MIKA(0.63×), MTEL(0.64×), PGAS(0.64×), NCKL(0.65×), AKRA(0.65×), AALI(0.67×), AMMN(0.67×), ASSA(0.67×), BRMS(0.67×), JPFA(0.67×), MTDL(0.67×), ICBP(0.69×), UNTR(0.69×), ERAA(0.71×), INDF(0.71×), AADI(0.73×), DMAS(0.75×), PTBA(0.77×), AUTO(0.79×), INCO(0.80×), DSNG(0.81×), LSIP(0.81×), INKP(0.83×), MEDC(0.83×), SMDR(0.83×)",
+  "jawaban": "FairValued (10): INCO(0.80×), DSNG(0.81×), LSIP(0.81×), INKP(0.83×), MEDC(0.83×), SMDR(0.83×), TMAS(0.92×), ITMG(0.92×), BUKA(1.00×), IMPC(1.00×) · Overvalued (5): EXCL(1.12×), MDKA(1.14×), DCII(1.25×), EMTK(1.25×), SMGR(1.25×) · Undervalued (48): ACES(0.36×), SMRA(0.43×), UNVR(0.44×), JSMR(0.50×), MAPI(0.50×), TINS(0.53×), BBRI(0.54×), BBCA(0.54×), TOWR(0.54×), BMRI(0.55×), ANTM(0.56×), BSDE(0.56×), ISAT(0.56×), AMRT(0.57×), BBNI(0.58×), BBTN(0.58×), BIRD(0.58×), PWON(0.58×), MAPA(0.59×), BRIS(0.60×), CTRA(0.60×), KLBF(0.60×), MYOR(0.60×), SIDO(0.60×), TLKM(0.60×), CPIN(0.61×), ASII(0.61×), HEAL(0.62×), SILO(0.63×), MIKA(0.63×), MTEL(0.64×), PGAS(0.64×), NCKL(0.65×), AKRA(0.65×), AALI(0.67×), AMMN(0.67×), ASSA(0.67×), BRMS(0.67×), JPFA(0.67×), MTDL(0.67×), ICBP(0.69×), UNTR(0.69×), ERAA(0.71×), INDF(0.71×), AADI(0.73×), DMAS(0.75×), PTBA(0.77×), AUTO(0.79×)",
   "cq": null
  },
  {
@@ -246,7 +246,7 @@
   "protege": "DL Query: `ValueTrap`. Bandingkan dengan `MurahKarenaLabaTurun` (revisi laba turun + undervalued).",
   "sparql": "SELECT ?jenis ?kode WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:ValueTrap, ex:MurahKarenaLabaTurun)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?jenis) } ORDER BY ?jenis ?kode",
   "lulus": true,
-  "jawaban": "MurahKarenaLabaTurun: AADI, ACES, BBNI, BBRI, BMRI, BSDE, CTRA, DMAS, JPFA, MAPI, MYOR, PTBA, SMRA, UNVR · ValueTrap: BBTN, ERAA, INKP, SMRA",
+  "jawaban": "MurahKarenaLabaTurun: AADI, ACES, BBNI, BBRI, BMRI, BSDE, CTRA, DMAS, JPFA, MAPI, MYOR, PTBA, SMRA, UNVR · ValueTrap: BBTN, ERAA, SMRA",
   "cq": null
  },
  {
@@ -286,7 +286,7 @@
   "protege": "Individu `ANTM` → *Property assertions*: `nilaiWajar`, `potensiUpsidePersen`, `hargaPenutupan`.",
   "sparql": "SELECT ?kode ?harga ?nilaiWajar ?upside WHERE { ?e a ex:KandidatTopPickAdaptif ; ex:kodeSaham ?kode ; ex:hargaPenutupan ?harga ; ex:nilaiWajar ?nilaiWajar ; ex:potensiUpsidePersen ?upside } ORDER BY DESC(?upside)",
   "lulus": true,
-  "jawaban": "TINS: harga 1900 → wajar 3562.5 (upside 87.5%); ANTM: harga 2900 → wajar 5220 (upside 80%); MIKA: harga 2100 → wajar 3325 (upside 58.3333%); NCKL: harga 780 → wajar 1200 (upside 53.8462%); JPFA: harga 1600 → wajar 2400 (upside 50%); AADI: harga 5400 → wajar 7425 (upside 37.5%); LSIP: harga 1050 → wajar 1292.31 (upside 23.0769%)",
+  "jawaban": "TINS: harga 1900 → wajar 3562.5 (upside 87.5%); ANTM: harga 2900 → wajar 5220 (upside 80%); MIKA: harga 2100 → wajar 3325 (upside 58.3333%); JPFA: harga 1600 → wajar 2400 (upside 50%); AADI: harga 5400 → wajar 7425 (upside 37.5%); LSIP: harga 1050 → wajar 1292.31 (upside 23.0769%)",
   "cq": null
  },
  {
@@ -336,7 +336,7 @@
   "protege": "DL Query: `SinyalBuyOnWeakness`, `SinyalExit`, `SinyalHindari`.",
   "sparql": "SELECT ?sinyal (GROUP_CONCAT(?kode; separator=\", \") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:SinyalBuyOnWeakness, ex:SinyalExit, ex:SinyalHindari)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?sinyal) } GROUP BY ?sinyal",
   "lulus": true,
-  "jawaban": "SinyalHindari: EXCL, SMRA, JSMR, ASSA, BBRI, GOTO; SinyalBuyOnWeakness: CPIN, ANTM, MIKA, LSIP, JPFA, UNTR, AADI, BBCA",
+  "jawaban": "SinyalHindari: EXCL, SMRA, JSMR, ASSA, BBRI, GOTO; SinyalBuyOnWeakness: CPIN, ANTM, MIKA, JPFA, UNTR, AADI, BBCA",
   "cq": null
  },
  {
@@ -356,7 +356,7 @@
   "protege": "DL Query: `Overbought`, `Oversold`, `LonjakanVolume`.",
   "sparql": "SELECT ?kelas ?kode ?rsi ?rasioVolume WHERE { ?e ex:kodeSaham ?kode ; ex:rsi14 ?rsi ; ex:rasioVolume ?rasioVolume ; a ?k . FILTER(?k IN (ex:Overbought, ex:Oversold, ex:LonjakanVolume)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } ORDER BY ?kelas",
   "lulus": true,
-  "jawaban": "LonjakanVolume: BRMS (RSI 72, vol 2.6×); LonjakanVolume: MDKA (RSI 68, vol 2.1×)",
+  "jawaban": "LonjakanVolume: BRMS (RSI 72, vol 2.6×); LonjakanVolume: MDKA (RSI 68, vol 2.1×); Overbought: BRMS (RSI 72, vol 2.6×)",
   "cq": null
  },
  {
@@ -476,7 +476,7 @@
   "protege": "Individu `Sektor_*` → `skorSentimenSektor`, `poinSentimenSektor`.",
   "sparql": "SELECT ?sektor ?skor ?poin WHERE { ?s a ex:Sektor ; ex:skorSentimenSektor ?skor . OPTIONAL { ?s ex:poinSentimenSektor ?poin } BIND(STRAFTER(STR(?s),\"Sektor_\") AS ?sektor) } ORDER BY DESC(?skor)",
   "lulus": true,
-  "jawaban": "Energi -0.005 (poin 0); KonsumenPrimer -0.051 (poin 0); TransportasiLogistik -0.075 (poin 0); Perindustrian -0.085 (poin 0); Kesehatan -0.087 (poin 0); BarangBaku -0.094 (poin 0); KonsumenNonPrimer -0.100 (poin 0); Keuangan -0.124 (poin -1); Infrastruktur -0.185 (poin -1); PropertiRealEstat -0.222 (poin -1); Teknologi -0.243 (poin -1)",
+  "jawaban": "TransportasiLogistik -0.046 (poin 0); Kesehatan -0.052 (poin 0); KonsumenPrimer -0.054 (poin 0); Energi -0.060 (poin 0); KonsumenNonPrimer -0.084 (poin 0); BarangBaku -0.110 (poin -1); Keuangan -0.154 (poin -1); Perindustrian -0.157 (poin -1); Infrastruktur -0.227 (poin -1); PropertiRealEstat -0.246 (poin -1); Teknologi -0.291 (poin -1)",
   "cq": null
  },
  {
@@ -486,7 +486,7 @@
   "protege": "DL Query: `SentimenPositif`, `SentimenNegatif`.",
   "sparql": "SELECT ?kelas (GROUP_CONCAT(?kode; separator=\", \") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:SentimenPositif, ex:SentimenNegatif)) BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } GROUP BY ?kelas",
   "lulus": true,
-  "jawaban": "SentimenNegatif: AKRA, MEDC, ITMG, INCO, ASII, JPFA, AMMN, BBCA, BMRI, BBRI, GOTO; SentimenPositif: ISAT, EXCL, LSIP, AADI, BBNI, TINS",
+  "jawaban": "SentimenNegatif: AKRA, MEDC, ITMG, ANTM, INCO, ASII, MDKA, JPFA, AMMN, BBCA, BMRI, BBRI, GOTO; SentimenPositif: ISAT, EXCL, LSIP, AADI, BBNI, TINS",
   "cq": null
  },
  {
@@ -506,7 +506,7 @@
   "protege": "DL Query: `SinyalKetahananBeritaBuruk`.",
   "sparql": "SELECT ?kode WHERE { ?e a ex:SinyalKetahananBeritaBuruk ; ex:kodeSaham ?kode }",
   "lulus": true,
-  "jawaban": "(2) MEDC, JPFA",
+  "jawaban": "(4) MEDC, MDKA, JPFA, ANTM",
   "cq": null
  },
  {
@@ -666,7 +666,7 @@
   "protege": "DL Query: `SektorBullish` (dan `SektorBullishKuat`, `SektorBullishModerat`). SQWRL Q01/Q02.",
   "sparql": "SELECT ?sektor ?prediksi ?skorAktif WHERE { ?s a ex:Sektor ; ex:skorOutlookAktif ?skorAktif ; a ?k . FILTER(?k IN (ex:SektorBullishKuat, ex:SektorBullishModerat, ex:SektorNetral, ex:SektorBearish))\n BIND(STRAFTER(STR(?s),\"Sektor_\") AS ?sektor) BIND(STRAFTER(STR(?k),\"Sektor\") AS ?prediksi) } ORDER BY DESC(?skorAktif)",
   "lulus": true,
-  "jawaban": "NAIK: BarangBaku (BullishModerat, skor 11), Kesehatan (BullishModerat, skor 8) · lainnya: Energi Netral (6), Infrastruktur Netral (6), KonsumenPrimer Netral (6), Perindustrian Netral (4), Keuangan Bearish (0), PropertiRealEstat Bearish (-2), Teknologi Bearish (-4), TransportasiLogistik Bearish (-4), KonsumenNonPrimer Bearish (-6)",
+  "jawaban": "NAIK: BarangBaku (BullishModerat, skor 10), Kesehatan (BullishModerat, skor 8) · lainnya: Energi Netral (6), Infrastruktur Netral (6), KonsumenPrimer Netral (6), Perindustrian Netral (3), Keuangan Bearish (0), PropertiRealEstat Bearish (-2), Teknologi Bearish (-4), TransportasiLogistik Bearish (-4), KonsumenNonPrimer Bearish (-6)",
   "cq": "CQ1"
  },
  {
@@ -676,7 +676,7 @@
   "protege": "SQWRL Q23 / Q09. Atau individu `Penilaian_<Sektor>_<Skenario>` → `skorOutlook`.",
   "sparql": "SELECT ?sektor ?base ?bull ?bear ?ekspektasi WHERE { ?s a ex:Sektor ; ex:skorOutlookBase ?base ; ex:skorOutlookBull ?bull ; ex:skorOutlookBear ?bear ; ex:skorEkspektasiProbabilistik ?ekspektasi\n BIND(STRAFTER(STR(?s),\"Sektor_\") AS ?sektor) } ORDER BY DESC(?ekspektasi)",
   "lulus": true,
-  "jawaban": "BarangBaku B11/U17/D4 → E=10.75; Infrastruktur B6/U20/D-1 → E=7.75; Kesehatan B8/U8/D6 → E=7.5; KonsumenPrimer B6/U12/D1 → E=6.25; Perindustrian B4/U14/D-1 → E=5.25; Energi B6/U2/D4 → E=4.5; Keuangan B0/U19/D-10 → E=2.25; PropertiRealEstat B-2/U14/D-9 → E=0.25; Teknologi B-4/U16/D-13 → E=-1.25; TransportasiLogistik B-4/U11/D-12 → E=-2.25; KonsumenNonPrimer B-6/U13/D-16 → E=-3.75",
+  "jawaban": "BarangBaku B10/U16/D3 → E=9.75; Infrastruktur B6/U20/D-1 → E=7.75; Kesehatan B8/U8/D6 → E=7.5; KonsumenPrimer B6/U12/D1 → E=6.25; Energi B6/U2/D4 → E=4.5; Perindustrian B3/U13/D-2 → E=4.25; Keuangan B0/U19/D-10 → E=2.25; PropertiRealEstat B-2/U14/D-9 → E=0.25; Teknologi B-4/U16/D-13 → E=-1.25; TransportasiLogistik B-4/U11/D-12 → E=-2.25; KonsumenNonPrimer B-6/U13/D-16 → E=-3.75",
   "cq": null
  },
  {
@@ -746,7 +746,7 @@
   "protege": "SQWRL Q03 (ganti nama sektor): `termasukSektor(?e, Sektor_BarangBaku) ^ skorAdaptifRegime(?e, ?t) -> sqwrl:select(?e, ?t) ^ sqwrl:orderByDescending(?t) ^ sqwrl:limit(3)`",
   "sparql": "SELECT ?sektor ?kode ?skorAdaptif WHERE { ?s ex:kodeIndeksSektor ?kd . { ?s a ex:SektorPilihanInti } UNION { ?s a ex:SektorPilihanSatelit }\n ?e ex:termasukSektor ?s ; ex:kodeSaham ?kode ; ex:skorAdaptifRegime ?skorAdaptif . FILTER NOT EXISTS { ?e a ex:EmitenUji }\n { SELECT ?e (COUNT(?o) AS ?lebih) WHERE { ?e ex:termasukSektor ?s2 ; ex:skorAdaptifRegime ?sk . OPTIONAL { ?o ex:termasukSektor ?s2 ; ex:skorAdaptifRegime ?so . FILTER(?so > ?sk) FILTER NOT EXISTS { ?o a ex:EmitenUji } } } GROUP BY ?e }\n FILTER(?lebih < 3) BIND(STRAFTER(STR(?s),\"Sektor_\") AS ?sektor) } ORDER BY ?sektor DESC(?skorAdaptif)",
   "lulus": true,
-  "jawaban": "BarangBaku: ANTM (35), TINS (33), NCKL (26.5) · Infrastruktur: ISAT (23.5), TLKM (18), MTEL (17), TOWR (17) · Kesehatan: MIKA (26), KLBF (23), SIDO (23), SILO (23) · Keuangan: BBCA (23.5), BRIS (22), BMRI (20.5)",
+  "jawaban": "BarangBaku: ANTM (33), TINS (31), NCKL (24.5) · Infrastruktur: ISAT (23.5), TLKM (18), MTEL (17), TOWR (17) · Kesehatan: MIKA (26), KLBF (23), SIDO (23), SILO (23) · Keuangan: BBCA (23.5), BRIS (22), BMRI (20.5)",
   "cq": "CQ3"
  },
  {
@@ -756,7 +756,7 @@
   "protege": "DL Query: `KandidatTopPick` vs `KandidatTopPickAdaptif`. SQWRL Q21.",
   "sparql": "SELECT ?kode ?skorStatis ?skorAdaptif ?analisBiasa ?pakar WHERE { ?e ex:kodeSaham ?kode ; ex:skorTotalEmiten ?skorStatis ; ex:skorAdaptifRegime ?skorAdaptif .\n BIND(EXISTS { ?e a ex:KandidatTopPick } AS ?analisBiasa) BIND(EXISTS { ?e a ex:KandidatTopPickAdaptif } AS ?pakar) FILTER(?analisBiasa || ?pakar) } ORDER BY DESC(?skorAdaptif)",
   "lulus": true,
-  "jawaban": "Analis biasa: ANTM, TINS, NCKL, MIKA · Pakar: ANTM, TINS, LSIP, AADI, JPFA, NCKL, MIKA · Dibuang pakar: - · Ditambah pakar: LSIP, AADI, JPFA",
+  "jawaban": "Analis biasa: ANTM, TINS, MIKA, NCKL · Pakar: ANTM, TINS, AADI, LSIP, JPFA, MIKA · Dibuang pakar: NCKL · Ditambah pakar: AADI, LSIP, JPFA",
   "cq": "CQ8"
  },
  {
@@ -766,7 +766,7 @@
   "protege": "Individu `BRMS` → bandingkan `skorTotalEmiten` vs `skorAdaptifRegime`, `pertumbuhanEPS`, kelas `RevisiLabaTurun`/`MomentumTanpaFundamental`.",
   "sparql": "SELECT ?skorStatis ?skorAdaptif ?epsGrowth ?kelas WHERE { ex:BRMS ex:skorTotalEmiten ?skorStatis ; ex:skorAdaptifRegime ?skorAdaptif ; ex:pertumbuhanEPS ?epsGrowth ; a ?k .\n FILTER(?k IN (ex:MomentumTanpaFundamental, ex:RevisiLabaTurun, ex:FundamentalLemah, ex:FundamentalSedang, ex:Overvalued, ex:KonfluensiRendah, ex:TungguKonfirmasi, ex:KandidatTopPick)) BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) }",
   "lulus": true,
-  "jawaban": "skor statis 20 vs adaptif 22; EPS growth -36.9%; kelas: MomentumTanpaFundamental, TungguKonfirmasi, FundamentalLemah",
+  "jawaban": "skor statis 19 vs adaptif 19.5; EPS growth -36.9%; kelas: FundamentalLemah, TungguKonfirmasi, MomentumTanpaFundamental",
   "cq": null
  },
  {
@@ -776,7 +776,7 @@
   "protege": "SQWRL Q05 (ganti ANTM).",
   "sparql": "SELECT ?kode ?fund ?val ?tek ?band ?sent ?sek ?risiko ?likuid ?total ?adaptif WHERE { ?e a ex:KandidatTopPickAdaptif ; ex:kodeSaham ?kode ; ex:skorFundamental ?fund ; ex:skorValuasi ?val ; ex:skorTeknikal ?tek ;\n ex:skorBandar ?band ; ex:skorSentimen ?sent ; ex:skorKontribusiSektor ?sek ; ex:penaltiRisiko ?risiko ; ex:poinLikuiditas ?likuid ; ex:skorTotalEmiten ?total ; ex:skorAdaptifRegime ?adaptif } ORDER BY DESC(?adaptif)",
   "lulus": true,
-  "jawaban": "ANTM: F9 V3 T7 B5 S-1 Sek2 R0 L2 = 27 (adaptif 35); TINS: F9 V3 T7 B3 S2 Sek2 R-1 L2 = 27 (adaptif 33); LSIP: F9 V2 T7 B3 S1 Sek0 R0 L1 = 23 (adaptif 29.5); AADI: F10 V2 T5 B4 S2 Sek0 R0 L2 = 25 (adaptif 29); JPFA: F8 V2 T7 B3 S-2 Sek0 R0 L1 = 19 (adaptif 26.5); NCKL: F9 V2 T4 B3 S0 Sek2 R0 L1 = 21 (adaptif 26.5); MIKA: F9 V2 T4 B3 S0 Sek2 R0 L1 = 21 (adaptif 26)",
+  "jawaban": "ANTM: F9 V3 T7 B5 S-1 Sek2 R0 L2 = 27 (adaptif 33); TINS: F9 V3 T7 B3 S2 Sek2 R-1 L2 = 27 (adaptif 31); AADI: F10 V2 T5 B4 S2 Sek0 R0 L2 = 25 (adaptif 29); LSIP: F9 V1 T7 B3 S1 Sek0 R0 L1 = 22 (adaptif 28); JPFA: F8 V2 T7 B3 S-2 Sek0 R0 L1 = 19 (adaptif 26.5); MIKA: F9 V2 T4 B3 S0 Sek2 R0 L1 = 21 (adaptif 26)",
   "cq": null
  },
  {
@@ -796,7 +796,7 @@
   "protege": "SQWRL Q20: `KandidatTopPickAdaptif(?e) ^ skorAdaptifRegime(?e, ?s) ^ ukuranPosisiMaksPersen(?e, ?p) -> sqwrl:select(?e, ?s, ?p)`",
   "sparql": "SELECT ?kode ?posisiMaks ?atr WHERE { ?e a ex:KandidatTopPickAdaptif ; ex:kodeSaham ?kode ; ex:ukuranPosisiMaksPersen ?posisiMaks ; ex:atrPersen ?atr } ORDER BY DESC(?posisiMaks)",
   "lulus": true,
-  "jawaban": "MIKA maks 10.0% portofolio (ATR 2.5%); LSIP maks 8.3% portofolio (ATR 3%); AADI maks 7.8% portofolio (ATR 3.2%); JPFA maks 7.4% portofolio (ATR 3.4%); NCKL maks 7.4% portofolio (ATR 3.4%); ANTM maks 7.1% portofolio (ATR 3.5%); TINS maks 6.2% portofolio (ATR 4%)",
+  "jawaban": "MIKA maks 10.0% portofolio (ATR 2.5%); LSIP maks 8.3% portofolio (ATR 3%); AADI maks 7.8% portofolio (ATR 3.2%); JPFA maks 7.4% portofolio (ATR 3.4%); ANTM maks 7.1% portofolio (ATR 3.5%); TINS maks 6.2% portofolio (ATR 4%)",
   "cq": null
  },
  {
@@ -806,7 +806,7 @@
   "protege": "DL Query: `RisikoKonsentrasiTema`; individu → `terkonsentrasiDengan`.",
   "sparql": "SELECT ?a ?b WHERE { ?x ex:terkonsentrasiDengan ?y ; ex:kodeSaham ?a . ?y ex:kodeSaham ?b . FILTER(STR(?a) < STR(?b)) }",
   "lulus": true,
-  "jawaban": "ANTM ↔ NCKL",
+  "jawaban": "Tidak ada: top pick saat ini tidak berbagi komoditas yang sama (aturan R-POS-02 tidak terpicu)",
   "cq": null
  },
  {
@@ -896,7 +896,7 @@
   "protege": "DL Query: `KonfluensiTinggi`, `TungguKonfirmasi`, `KonflikFundamentalVsBandar`. SQWRL Q28.",
   "sparql": "SELECT ?kelas (GROUP_CONCAT(?kode; separator=\", \") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:KonfluensiTinggi, ex:TungguKonfirmasi, ex:KonflikFundamentalVsBandar, ex:MomentumTanpaFundamental)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } GROUP BY ?kelas",
   "lulus": true,
-  "jawaban": "KonfluensiTinggi: DSNG, ANTM, LSIP, JPFA, AADI, TINS, AALI; MomentumTanpaFundamental: BRMS; TungguKonfirmasi: JPFA, BRMS, AADI",
+  "jawaban": "KonfluensiTinggi: ANTM, LSIP, JPFA, AADI, TINS, AALI; MomentumTanpaFundamental: BRMS; TungguKonfirmasi: JPFA, BRMS, AADI",
   "cq": null
  },
  {
@@ -966,7 +966,7 @@
   "protege": "DL Query: `PerluVerifikasiData`, `DataIndikatif`.",
   "sparql": "SELECT ?kelas (COUNT(?e) AS ?n) WHERE { ?e a ?k . FILTER(?k IN (ex:PerluVerifikasiData, ex:DataIndikatif)) BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } GROUP BY ?kelas",
   "lulus": true,
-  "jawaban": "DataIndikatif: 64 emiten; PerluVerifikasiData: 7 emiten",
+  "jawaban": "DataIndikatif: 64 emiten; PerluVerifikasiData: 6 emiten",
   "cq": null
  },
  {
@@ -977,6 +977,156 @@
   "sparql": "SELECT ?jenis (COUNT(?s) AS ?n) WHERE { ?s a ?k . FILTER(?k IN (ex:SumberDataResmi, ex:SumberDataPasar, ex:SumberDataBerita, ex:SumberDataAlternatif, ex:IndikatorLeading, ex:IndikatorCoincident, ex:IndikatorLagging)) BIND(STRAFTER(STR(?k),\"#\") AS ?jenis) } GROUP BY ?jenis",
   "lulus": true,
   "jawaban": "SumberDataPasar: 11; SumberDataAlternatif: 7; IndikatorCoincident: 53; SumberDataResmi: 13; IndikatorLagging: 17; IndikatorLeading: 62; SumberDataBerita: 4",
+  "cq": null
+ },
+ {
+  "id": "P01",
+  "modul": "Pakar & parameter",
+  "tanya": "Apakah masih ada angka yang ditulis langsung (hardcode) di dalam aturan SWRL?",
+  "protege": "Window › Tabs › SWRLTab: setiap aturan hanya berisi variabel; angkanya dibaca dari atom `nilaiParameter(Param_..., ?prm)`.",
+  "sparql": "PREFIX swrl: <http://www.w3.org/2003/11/swrl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nSELECT (COUNT(?x) AS ?literalAngka) WHERE { { ?a swrl:argument1 ?x } UNION { ?a swrl:argument2 ?x } UNION { ?a swrl:arguments ?l . ?l rdf:rest*/rdf:first ?x }\n FILTER(isLiteral(?x) && isNumeric(?x)) }",
+  "lulus": true,
+  "jawaban": "0 literal angka di seluruh aturan SWRL (semua angka dibaca dari individu Param_*)",
+  "cq": null
+ },
+ {
+  "id": "P02",
+  "modul": "Pakar & parameter",
+  "tanya": "Berapa porsi aturan yang berasal dari expert knowledge dibanding teknikal baku, regulasi, dan sistem?",
+  "protege": "SWRLTab: kolom *Name* memuat nama pakar; anotasi aturan `jenisPengetahuan`.",
+  "sparql": "SELECT ?jenis (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r ex:kodeAturan ?k ; ex:jenisPengetahuan ?jenis } GROUP BY ?jenis ORDER BY DESC(?n)",
+  "lulus": true,
+  "jawaban": "Pakar 348, Regulasi 18, TeknikalBaku 9, Sistem 5 → expert knowledge 91.6%",
+  "cq": null
+ },
+ {
+  "id": "P03",
+  "modul": "Pakar & parameter",
+  "tanya": "Apakah setiap aturan punya pakar dan prinsip yang jelas?",
+  "protege": "SWRLTab: setiap aturan berisi atom `menerapkanPrinsip(?x, PR_...)` yang menyebut prinsip pakarnya. Individu `Aturan_R_...` (tab Individuals) memuat anotasi `dirumuskanOlehPakar`, `prinsipPakar`, `jenisPengetahuan`.",
+  "sparql": "SELECT (COUNT(DISTINCT ?r) AS ?total) (COUNT(DISTINCT ?tanpa) AS ?tanpaPakar) WHERE { ?r ex:kodeAturan ?k ; ex:pilarAnalisis ?pl . OPTIONAL { FILTER NOT EXISTS { ?r ex:dirumuskanOlehPakar ?p } BIND(?r AS ?tanpa) } }",
+  "lulus": true,
+  "jawaban": "379 aturan, 0 tanpa atribusi pakar",
+  "cq": null
+ },
+ {
+  "id": "P04",
+  "modul": "Pakar & parameter",
+  "tanya": "Pakar siapa saja yang dipakai dan berapa aturan dari masing-masing?",
+  "protege": "DL Query: `Pakar` (centang *Instances*); anotasi aturan `dirumuskanOlehPakar`.",
+  "sparql": "SELECT ?pakar (COUNT(DISTINCT ?r) AS ?aturan) WHERE { ?r ex:kodeAturan ?k ; ex:dirumuskanOlehPakar ?pakar } GROUP BY ?pakar ORDER BY DESC(?aturan)",
+  "lulus": true,
+  "jawaban": "Dr. Gema Merdeka Goeyardi (43); Lo Kheng Hong (36); Ray Dalio (32); Ryan Filbert Wijaya (24); Warren Buffett (23); Paul C. Tetlock (20); OJK & BEI (18); William J. O'Neil (18); Peter Lynch (17); Howard Marks (15); Dario Caldara & Matteo Iacoviello (14); William Hartanto (14); George Soros (12); Mark Minervini (10); Benjamin Graham (9); Ellen May (9); Prof. Lukas Setia Atmaja (8); Richard D. Wyckoff (8); Edward I. Altman (7); J. Welles Wilder (7); Joel Greenblatt (7); John J. Murphy (7); Andy Senjaya (6); Aswath Damodaran (5); John B. Taylor (5); Richard G. Sloan (5); Sam Stovall (5); Tim KBR Kelompok 9 (5); Sir John Templeton (4); Timothy Ronald (3); ACLED (Raleigh dkk.) (2); Albert Gunawan (2); Gerald Appel (2); Messod D. Beneish (2); Steven Heston & Nitish Sinha (2); Robert E. Whaley (1); Van K. Tharp (1)",
+  "cq": null
+ },
+ {
+  "id": "P05",
+  "modul": "Pakar & parameter",
+  "tanya": "Pakar siapa dan prinsip apa yang mendasari kesimpulan sistem tentang ANTM? (expert judgement & decision)",
+  "protege": "Individu `ANTM` → *Object property assertions* `menerapkanPrinsip` (kuning). Klik prinsip → `dikemukakanOleh`, `ringkasanPrinsip`. Tombol **?** pada tipe kuning menampilkan aturan pemicunya.",
+  "sparql": "SELECT ?pakar ?area ?prinsip WHERE { ex:ANTM ex:menerapkanPrinsip ?p . ?p ex:dikemukakanOleh ?pk ; ex:areaPrinsip ?area ; ex:ringkasanPrinsip ?prinsip . ?pk rdfs:label ?pakar .\n ?p a ex:PrinsipKeahlianPakar } ORDER BY ?area ?pakar",
+  "lulus": true,
+  "jawaban": "[Bandarmology] Richard D. Wyckoff: Pemain besar bergerak dalam siklus akumulasi, mark-up, distribusi, dan mark-down.; [Bandarmology] Ryan Filbert Wijaya: Baca broker summary: akumulasi bila pembeli dominan secara berulang, distribusi bila penju; [Bandarmology] William Hartanto: Sinyal teknikal baru dipercaya bila dikonfirmasi aksi bandar; pola bullish saat bandar dis; [Dividen] Prof. Lukas Setia Atmaja: Untuk jangka panjang dan pensiunan, pilih saham yang dividennya berkelanjutan dan imbal ha; [Fundamental] Lo Kheng Hong: Hanya membeli perusahaan yang labanya besar; menolak perusahaan berlaba kecil walau murah.; [Fundamental] Peter Lynch: Dalam jangka panjang harga saham mengikuti laba; revisi dan pertumbuhan laba lebih penting; [Fundamental] Richard G. Sloan: Laba yang didukung arus kas operasi lebih persisten daripada laba akrual.; [Fundamental] Warren Buffett: Bisnis bagus: ROE tinggi secara konsisten, utang kecil, margin tinggi (moat).; [Integrasi] Dr. Gema Merdeka Goeyardi: Keputusan memakai empat dimensi sekaligus: makroekonomi, fundamental, teknikal, dan time f; [Katalis] Joel Greenblatt: Peristiwa khusus berjadwal (rebalancing indeks, keputusan kebijakan) menciptakan peluang d; [Makro] Ray Dalio: Ekonomi bergerak sebagai mesin: suku bunga, inflasi, kurs, dan harga komoditas merambat ke; [Makro] Ray Dalio: Strategi harus berubah mengikuti regime (krisis, risk-off, normal, euforia); bobot analisi; [Manajemen risiko] Ellen May: Five golden rules: mulai kecil, punya trading plan, tetapkan titik cut loss sebelum masuk ; [Pertumbuhan & momentum] William J. O'Neil: CAN SLIM: pertumbuhan EPS tinggi (≥25%), volume besar saat breakout, kekuatan relatif, dan; [Risiko] Edward I. Altman: Altman Z < 1,81 zona distress; 1,81-2,99 abu-abu; > 2,99 aman.; [Risiko] Messod D. Beneish: Beneish M-Score > -1,78 mengindikasikan manipulasi laba.; [Sentimen] George Soros: Refleksivitas: persepsi pasar mengubah fundamental dan sebaliknya; reaksi harga terhadap b; [Sentimen] Paul C. Tetlock: Pesimisme media yang tinggi menekan harga dalam jangka pendek lalu harga kembali ke fundam; [Sentimen] Steven Heston & Nitish Sinha: Berita harian memprediksi return 1-2 hari, agregat mingguan memprediksi satu kuartal; beri; [Siklus pasar] Sir John Templeton: Pasar bullish lahir dari pesimisme; waktu pesimisme maksimum adalah waktu terbaik membeli.; [Tata kelola] Lo Kheng Hong: Tata kelola dan karakter pengendali nomor satu; PER/PBV hanya pembuka.; [Teknikal] Andy Senjaya: Ikuti tren dengan disiplin dan kerangka berpikir rasional; masuk saat harga dan volume men; [Teknikal] Mark Minervini: Trend template: harga di atas MA50/MA200, MA50 > MA200, harga dalam 25% dari tertinggi 52 ; [Valuasi] Benjamin Graham: Investor defensif: PER × PBV tidak lebih dari 22,5 dan kondisi keuangan memadai.; [Valuasi] Lo Kheng Hong: Beli perusahaan bagus dengan PER maksimal 9x dan PBV maksimal 1x; boleh lewat sedikit bila; [Valuasi] Peter Lynch: PER yang wajar kira-kira sama dengan laju pertumbuhan laba; PEG ≤ 1 menarik, PEG ≥ 2 mahal; [Valuasi] Timothy Ronald: Pahami bisnis, utamakan margin of safety, fokus compounding jangka panjang.",
+  "cq": null
+ },
+ {
+  "id": "P06",
+  "modul": "Pakar & parameter",
+  "tanya": "Angka apa saja yang dipakai dari Lo Kheng Hong, dan bisa diubah di mana?",
+  "protege": "DL Query: `ParameterPakar and parameterDariPrinsip some (dikemukakanOleh value Pakar_LoKhengHong)`. Ubah `nilaiParameter` atau kolom *nilai* di data/parameter_pakar.csv.",
+  "sparql": "SELECT ?param ?nilai ?arti WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?nilai ; ex:parameterDariPrinsip ?pr ; rdfs:label ?arti . ?pr ex:dikemukakanOleh ex:Pakar_LoKhengHong .\n FILTER(!STRSTARTS(STR(?p), STR(ex:Param_R_))) BIND(STRAFTER(STR(?p),\"Param_\") AS ?param) } ORDER BY ?param",
+  "lulus": true,
+  "jawaban": "AMBANG_TAHUNAN = 12 (skor minimum masuk daftar rekomendasi TAHUNAN (maks ±22)); LKH_LABA_MIN = 1 (laba bersih minimum (Rp triliun) agar dianggap 'laba besar'); LKH_PBV_BANK = 1 (PBV maksimum bank incaran LKH); LKH_PBV_MAKS = 1 (PBV maksimum (x) Lo Kheng Hong); LKH_PER_MAKS = 9 (PER maksimum (x) Lo Kheng Hong); LKH_TOLERANSI = 1.2 (toleransi 'lewat sedikit' untuk perusahaan sangat bagus (× batas)); W_T_PKR = 1 (bobot poin pakar nilai (LKH + Graham + Lynch) — rekomendasi TAHUNAN); W_T_VAL = 1 (bobot valuasi — rekomendasi TAHUNAN)",
+  "cq": null
+ },
+ {
+  "id": "P07",
+  "modul": "Pakar & parameter",
+  "tanya": "Apakah setiap parameter punya nilai, prinsip pakar, dan status validasi?",
+  "protege": "DL Query: `ParameterPakar`; klik individu → `nilaiParameter`, `parameterDariPrinsip`, anotasi `statusValidasi`.",
+  "sparql": "SELECT ?status (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?v ; ex:parameterDariPrinsip ?pr ; ex:statusValidasi ?status } GROUP BY ?status ORDER BY DESC(?n)",
+  "lulus": true,
+  "jawaban": "Ambang awal tim mengikuti prinsip pakar (perlu validasi pakar): 184; Poin skor desain tim (perlu validasi pakar): 118; Konstanta matematis: 57; Adaptasi tim untuk BEI (perlu validasi pakar saat wawancara): 50; Nilai dari sumber pakar: 27; Konstanta Fibonacci: 3; Konstanta status: 3; Konstanta skor: 2; Ketentuan regulator (verifikasi aturan terbaru BEI): 1",
+  "cq": null
+ },
+ {
+  "id": "P08",
+  "modul": "Pakar & parameter",
+  "tanya": "Kesimpulan apa yang BERBEDA dari pengetahuan umum karena keputusan pakar?",
+  "protege": "DL Query: `PertumbuhanWajarLynch`, `PeluangKontrarianBuffett`, `JanganPanicSellEllenMay`, `BearTrapPeluang`, `PeluangKrisisLKH`, `KonflikAntarPakar`.",
+  "sparql": "SELECT ?kelas (GROUP_CONCAT(?kode; separator=\", \") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:PertumbuhanWajarLynch, ex:PeluangKontrarianBuffett, ex:JanganPanicSellEllenMay, ex:BearTrapPeluang, ex:PeluangKrisisLKH, ex:KonflikAntarPakar, ex:PeluangReversiTetlock))\n FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } GROUP BY ?kelas",
+  "lulus": true,
+  "jawaban": "PeluangKrisisLKH: DSNG, MEDC, BSDE, TOWR, ITMG, ERAA, ASII, PWON, PTBA, LSIP, JSMR, JPFA, CTRA, UNTR, BBTN, AADI, PGAS, BMRI, INDF, INKP, BBNI, DMAS, TINS, AUTO, AALI; PeluangKontrarianBuffett: ITMG, BBCA, BMRI; JanganPanicSellEllenMay: DCII, AMMN, BBCA, BMRI; PertumbuhanWajarLynch: EMTK",
+  "cq": null
+ },
+ {
+  "id": "P09",
+  "modul": "Pakar & parameter",
+  "tanya": "Apakah ada pola chart yang menurut pakar BERBAHAYA saat ini (false breakout, bull trap)?",
+  "protege": "DL Query: `FalseBreakoutBahaya`, `BullTrapBahaya`, `FallenAngelMinervini`.",
+  "sparql": "SELECT ?kelas ?kode WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:FalseBreakoutBahaya, ex:BullTrapBahaya, ex:FallenAngelMinervini)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),\"#\") AS ?kelas) } ORDER BY ?kelas",
+  "lulus": true,
+  "jawaban": "Tidak ada pola berbahaya pada data saat ini (uji W09 membuktikan aturannya bekerja)",
+  "cq": null
+ },
+ {
+  "id": "P10",
+  "modul": "Pakar & parameter",
+  "tanya": "Apa 10 rekomendasi SEKARANG (real-time) beserta skornya?",
+  "protege": "DL Query: `RekomendasiSekarang`; urutkan dengan SQWRL: `RekomendasiSekarang(?e) ^ skorHorizonSekarang(?e, ?s) -> sqwrl:select(?e, ?s) ^ sqwrl:orderByDescending(?s) ^ sqwrl:limit(10)`.",
+  "sparql": "SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiSekarang ; ex:kodeSaham ?kode ; ex:skorHorizonSekarang ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10",
+  "lulus": true,
+  "jawaban": "AADI 12; ANTM 12; TINS 12; LSIP 11.5; BRMS 10; MEDC 10; AALI 9.5; DSNG 9.5; IMPC 9.5",
+  "cq": null
+ },
+ {
+  "id": "P11",
+  "modul": "Pakar & parameter",
+  "tanya": "Apa 10 rekomendasi BULANAN beserta skornya?",
+  "protege": "DL Query: `RekomendasiBulanan`; urutkan dengan SQWRL: `RekomendasiBulanan(?e) ^ skorHorizonBulanan(?e, ?s) -> sqwrl:select(?e, ?s) ^ sqwrl:orderByDescending(?s) ^ sqwrl:limit(10)`.",
+  "sparql": "SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiBulanan ; ex:kodeSaham ?kode ; ex:skorHorizonBulanan ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10",
+  "lulus": true,
+  "jawaban": "ANTM 17.6; LSIP 17; TINS 16.5; JPFA 15; NCKL 14.1; CPIN 13.6; AADI 13.2; DSNG 13.2; AALI 12.7; IMPC 12.2",
+  "cq": null
+ },
+ {
+  "id": "P12",
+  "modul": "Pakar & parameter",
+  "tanya": "Apa 10 rekomendasi TAHUNAN beserta skornya?",
+  "protege": "DL Query: `RekomendasiTahunan`; urutkan dengan SQWRL: `RekomendasiTahunan(?e) ^ skorHorizonTahunan(?e, ?s) -> sqwrl:select(?e, ?s) ^ sqwrl:orderByDescending(?s) ^ sqwrl:limit(10)`.",
+  "sparql": "SELECT ?kode ?skor WHERE { ?e a ex:RekomendasiTahunan ; ex:kodeSaham ?kode ; ex:skorHorizonTahunan ?skor . FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari } } ORDER BY DESC(?skor) LIMIT 10",
+  "lulus": true,
+  "jawaban": "AADI 17; ANTM 16; BMRI 15; JPFA 15; LSIP 15; NCKL 15; TINS 14.5; AALI 14; DSNG 14; UNTR 14",
+  "cq": null
+ },
+ {
+  "id": "P13",
+  "modul": "Pakar & parameter",
+  "tanya": "Input awal apa saja yang menggerakkan penalaran (sentimen, teknikal, geopolitik, fundamental, makro)?",
+  "protege": "Data properties: anotasi `kelompokInput` (InputFundamental, InputTeknikal, InputSentimen, InputGeopolitik, InputMakro).",
+  "sparql": "SELECT ?kelompok (COUNT(?p) AS ?jumlah) (GROUP_CONCAT(?nama; separator=\", \") AS ?properti) WHERE { ?p ex:kelompokInput ?kelompok . BIND(STRAFTER(STR(?p),\"#\") AS ?nama) } GROUP BY ?kelompok ORDER BY ?kelompok",
+  "lulus": true,
+  "jawaban": "InputFundamental (20): cfoPerLabaBersih, altmanZ, dpr, beneishM, revisiEPS3BulanPersen, npl, transaksiOrangDalam, pbv, per5Tahun, der, sahamDig; InputGeopolitik (5): gprGlobal, statusKebijakanBerjalan, rataKejadianACLED30Hari, jumlahKejadianACLED30Hari, gprAncaman; InputMakro (21): biRatePersen, drawdownIHSGPersen, inflasiYoY, perubahanMSCIEM1BulanPersen, perubahanNasdaq1BulanPersen, spreadSBNUSTBps,; InputSentimen (6): umurHari, skorSentimenBerita, pesimismeMediaPersen, skorSentimenSektor, skorSentimenEmiten, kredibilitasSumber; InputTeknikal (22): jarakMA50Persen, hargaSwingRendah, rsi14, skorAccDistBroker, jumlahARA5Hari, atrPersen, perubahanHarga20HariPersen, harg",
+  "cq": null
+ },
+ {
+  "id": "P14",
+  "modul": "Pakar & parameter",
+  "tanya": "Berapa risiko geopolitik terukur saat ini (GPR) dan apa kesimpulannya?",
+  "protege": "Individu `Pasar_ID_Okt2026` → `gprGlobal`, `gprAncaman`; *Types*: `RisikoGeopolitikTinggi`, `AncamanGeopolitikTinggi`.",
+  "sparql": "SELECT ?gpr ?ancaman (GROUP_CONCAT(DISTINCT ?kelas; separator=\", \") AS ?kesimpulan) WHERE { ?k a ex:KondisiPasarAktif ; ex:gprGlobal ?gpr ; ex:gprAncaman ?ancaman .\n OPTIONAL { ?k a ?c . FILTER(?c IN (ex:RisikoGeopolitikTinggi, ex:RisikoGeopolitikEkstrem, ex:AncamanGeopolitikTinggi)) BIND(STRAFTER(STR(?c),\"#\") AS ?kelas) } } GROUP BY ?gpr ?ancaman",
+  "lulus": true,
+  "jawaban": "GPR 137.13 (ancaman 183.07) → RisikoGeopolitikTinggi, AncamanGeopolitikTinggi",
+  "cq": null
+ },
+ {
+  "id": "P15",
+  "modul": "Pakar & parameter",
+  "tanya": "Seberapa pesimis media saat ini dan apa keputusannya menurut Tetlock?",
+  "protege": "Individu `Pasar_ID_Okt2026` → `pesimismeMediaPersen`; DL Query `TekananPesimismeMedia`, `PeluangReversiTetlock`.",
+  "sparql": "SELECT ?pesimis ?batas (EXISTS { ?k a ex:TekananPesimismeMedia } AS ?tekanan) WHERE { ?k a ex:KondisiPasarAktif ; ex:pesimismeMediaPersen ?pesimis . ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?batas }",
+  "lulus": true,
+  "jawaban": "berita negatif 30 hari 42.31% (batas Tetlock 60%) → tekanan media: tidak",
   "cq": null
  },
  {
@@ -1027,6 +1177,56 @@
   "sparql": "(what-if: ubah data → Pellet ulang)",
   "lulus": true,
   "jawaban": "skor stres 10.0 (sebelumnya 11), regime Regime_KrisisLikuiditas; DivergensiIntermarketBullish: Pasar_ID_Okt2026; TesisTerpicu: Tesis_Keuangan_Kontrarian; PremiRisikoNegaraTinggi: hilang",
+  "cq": null
+ },
+ {
+  "id": "W06",
+  "modul": "What-if parameter pakar",
+  "tanya": "Jika batas PER Lo Kheng Hong diperketat dari 9x menjadi 5x (tanpa mengubah aturan), berapa kandidat value LKH yang tersisa?",
+  "protege": "Individu `Param_LKH_PER_MAKS`: ubah `nilaiParameter` 9 → 5. Synchronize. DL Query `KandidatValueLKH`.",
+  "sparql": "(what-if: ubah data → Pellet ulang)",
+  "lulus": true,
+  "jawaban": "KandidatValueLKH 25 → 14 emiten (AADI, BBTN, BMRI, BSDE, DMAS, ERAA, INDF, INKP, ITMG, JPFA, JSMR, MEDC, PTBA, UNTR); aturan SWRL tidak diubah, hanya nilaiParameter",
+  "cq": null
+ },
+ {
+  "id": "W07",
+  "modul": "What-if input geopolitik",
+  "tanya": "Jika indeks risiko geopolitik turun ke level normal (GPR 95, ancaman 100), apakah status risiko geopolitik tinggi hilang?",
+  "protege": "Individu `Pasar_ID_Okt2026`: `gprGlobal` 137.13 → 95, `gprAncaman` 183.07 → 100. Synchronize. DL Query `RisikoGeopolitikTinggi`.",
+  "sparql": "(what-if: ubah data → Pellet ulang)",
+  "lulus": true,
+  "jawaban": "RisikoGeopolitikTinggi: hilang; AncamanGeopolitikTinggi: hilang",
+  "cq": null
+ },
+ {
+  "id": "W08",
+  "modul": "What-if input sentimen",
+  "tanya": "Jika pesimisme media melonjak ke 70% berita negatif, keputusan pakar apa yang muncul?",
+  "protege": "Individu `Pasar_ID_Okt2026`: `pesimismeMediaPersen` → 70. Synchronize. DL Query `TekananPesimismeMedia`, `PeluangReversiTetlock`, `PeluangKontrarianBuffett`.",
+  "sparql": "(what-if: ubah data → Pellet ulang)",
+  "lulus": true,
+  "jawaban": "TekananPesimismeMedia: Pasar_ID_Okt2026; PeluangReversiTetlock (Tetlock): AADI, AMMN, ANTM, BBCA, BMRI, BRIS, CPIN, DMAS, JPFA, MAPA, MIKA, NCKL, PWON, SIDO, SILO, TINS, UJI_INSIDER, UNTR; PeluangKontrarianBuffett: AADI, BBCA, BMRI, BRIS, DMAS, ITMG, MIKA, PTBA, SIDO, SILO, UJI_INSIDER, UNTR",
+  "cq": null
+ },
+ {
+  "id": "W09",
+  "modul": "What-if input teknikal",
+  "tanya": "Jika bandar mulai distribusi di ANTM (Acc/Dist −30) padahal pola chart-nya bullish, apa keputusan pakar?",
+  "protege": "Individu `ANTM`: `skorAccDistBroker` 45 → −30. Synchronize. Tipe ANTM: `BullTrapBahaya`, `SinyalHindari`.",
+  "sparql": "(what-if: ubah data → Pellet ulang)",
+  "lulus": true,
+  "jawaban": "Pola ANTM: BullFlag, CupAndHandle; kelas: BullTrapBahaya, DistribusiBandar, KandidatTopPickAdaptif, SinyalHindari → pola bullish dinilai BERBAHAYA (William Hartanto)",
+  "cq": null
+ },
+ {
+  "id": "W10",
+  "modul": "What-if input teknikal",
+  "tanya": "Jika harga ANTM tepat di retracement Fibonacci 61,8% dan tanggal pembalikan Astronacci tinggal 1 hari, apakah sinyal Astronacci 4 dimensi muncul?",
+  "protege": "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga. `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
+  "sparql": "(what-if: ubah data → Pellet ulang)",
+  "lulus": true,
+  "jawaban": "harga 2900.0, level 61,8% = 2900.0; zona waktu: Pasar_ID_Okt2026; kelas ANTM: Konfluensi4DimensiGema, SinyalReversalAstronacci, ZonaFibonacciBeli",
   "cq": null
  }
 ]

@@ -1,0 +1,28 @@
+domain,media,kredibilitas,alasan
+idx.co.id,Bursa Efek Indonesia,1.0,Sumber resmi (keterbukaan informasi)
+ojk.go.id,OJK,1.0,Sumber resmi regulator
+bi.go.id,Bank Indonesia,1.0,Sumber resmi bank sentral
+bps.go.id,BPS,1.0,Sumber resmi statistik
+reuters.com,Reuters,0.95,Kantor berita internasional; verifikasi ganda
+bloomberg.com,Bloomberg,0.95,Media keuangan internasional
+bloombergtechnoz.com,Bloomberg Technoz,0.9,Afiliasi Bloomberg di Indonesia
+ft.com,Financial Times,0.95,Media keuangan internasional
+wsj.com,Wall Street Journal,0.95,Media keuangan internasional
+cnbcindonesia.com,CNBC Indonesia,0.9,Media keuangan nasional
+bisnis.com,Bisnis.com,0.9,Media bisnis nasional
+kontan.co.id,Kontan,0.9,Media bisnis nasional
+katadata.co.id,Katadata,0.9,Media data & bisnis
+investor.id,Investor Daily,0.85,Media pasar modal
+investortrust.id,Investortrust,0.85,Media pasar modal
+idxchannel.com,IDX Channel,0.85,Media pasar modal
+antaranews.com,Antara,0.85,Kantor berita negara
+kompas.com,Kompas,0.85,Media nasional
+tempo.co,Tempo,0.85,Media nasional
+cnnindonesia.com,CNN Indonesia,0.85,Media nasional
+detik.com,detikcom,0.8,Media nasional
+kabarbursa.com,KabarBursa,0.75,Media pasar modal (lebih kecil)
+liputan6.com,Liputan6,0.75,Media nasional umum
+okezone.com,Okezone,0.7,Media nasional umum
+sindonews.com,SINDOnews,0.7,Media nasional umum
+tribunnews.com,Tribunnews,0.6,Media umum; judul sering sensasional
+*,Lainnya,0.5,Default untuk media yang belum dinilai

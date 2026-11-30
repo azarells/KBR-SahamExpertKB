@@ -1,0 +1,36 @@
+kata,peristiwa,sektor,variabel,keterangan
+iran,Ev_PerangIran_AS_Israel_2026,Sektor_Energi,MINYAK,Konflik Iran
+israel,Ev_PerangIran_AS_Israel_2026,Sektor_Energi,MINYAK,Konflik Israel
+hormuz,Ev_PenutupanHormuz_2026,Sektor_Energi,MINYAK,Jalur minyak Hormuz
+houthi,Ev_EskalasiTimurTengah_Okt2026,Sektor_TransportasiLogistik,MINYAK,Serangan kapal Laut Merah
+timur tengah,Ev_EskalasiTimurTengah_Okt2026,Sektor_Energi,MINYAK,Kawasan Timur Tengah
+middle east,Ev_EskalasiTimurTengah_Okt2026,Sektor_Energi,MINYAK,Kawasan Timur Tengah
+ukraina,Ev_GencatanRusiaUkraina_Okt2026,,PASAR,Konflik Rusia-Ukraina
+ukraine,Ev_GencatanRusiaUkraina_Okt2026,,PASAR,Konflik Rusia-Ukraina
+opec,Ev_OPEC_PertahankanProduksi,Sektor_Energi,MINYAK,Kebijakan produksi OPEC+
+brent,,Sektor_Energi,MINYAK,Harga minyak
+harga minyak,,Sektor_Energi,MINYAK,Harga minyak
+oil price,,Sektor_Energi,MINYAK,Harga minyak
+harga emas,Ev_EmasRekor_2026,Sektor_BarangBaku,EMAS,Harga emas
+gold price,Ev_EmasRekor_2026,Sektor_BarangBaku,EMAS,Harga emas
+the fed,Ev_FOMC_Hawkish_2026,Sektor_Keuangan,BUNGA,Kebijakan The Fed
+fomc,Ev_FOMC_Hawkish_2026,Sektor_Keuangan,BUNGA,Rapat FOMC
+federal reserve,Ev_FOMC_Hawkish_2026,Sektor_Keuangan,BUNGA,Kebijakan The Fed
+bi-rate,Ev_EkspektasiKenaikanBIRate,Sektor_Keuangan,BUNGA,Suku bunga BI
+bi rate,Ev_EkspektasiKenaikanBIRate,Sektor_Keuangan,BUNGA,Suku bunga BI
+bank indonesia,Ev_EkspektasiKenaikanBIRate,Sektor_Keuangan,BUNGA,Kebijakan BI
+suku bunga,,Sektor_Keuangan,BUNGA,Suku bunga
+rupiah,Ev_RupiahTertekan_2026,,USD,Nilai tukar rupiah
+inflasi,Ev_InflasiNaik_Sep2026,Sektor_KonsumenPrimer,INFLASI,Inflasi
+msci,Ev_MSCI_KonsultasiStandalone_Okt2026,,MSCI,Status pasar MSCI
+frontier market,Ev_MSCI_KonsultasiStandalone_Okt2026,,MSCI,Risiko reklasifikasi
+free float,Ev_ReformasiFreeFloat_OJK,,PASAR,Reformasi free float
+cpo,Ev_HargaCPONaik_Okt2026,Sektor_KonsumenPrimer,CPO,Harga sawit
+sawit,Ev_HargaCPONaik_Okt2026,Sektor_KonsumenPrimer,CPO,Harga sawit
+biodiesel,Ev_MandatoriBiodiesel,Sektor_KonsumenPrimer,CPO,Program biodiesel
+nikel,Ev_HilirisasiNikel,Sektor_BarangBaku,,Nikel & hilirisasi
+batu bara,,Sektor_Energi,,Batu bara
+data center,Ev_InvestasiDataCenter,Sektor_Infrastruktur,,Investasi pusat data
+ihsg,,,PASAR,Indeks harga saham gabungan
+net sell asing,,,PASAR,Aliran dana asing
+tarif,Ev_TarifAS_LiberationDay_2025,,PASAR,Tarif dagang AS

@@ -1,0 +1,33 @@
+1. Indikator teknikal baku
+  LULUS RSI seri naik terus = 100
+  LULUS RSI seri bolak-balik ≈ 50  (51.9)
+  LULUS ATR rentang konstan = 2
+  LULUS MACD histogram tren naik > 0
+  LULUS ringkas: harga > MA50 > MA200  (ma50 7.32%, ma50v200 28.90%)
+  LULUS ringkas: 52 minggu dihitung
+2. Pengambil data (respons tiruan)
+[harga_emiten] OK — 64/64 emiten diperbarui
+[pasar_global] OK — 30/30 indeks/komoditas/kurs; 14 detik
+  LULUS ambil_pasar berjalan
+  LULUS emiten_live.csv berisi 64 emiten  (64 baris)
+  LULUS VIX & MSCI EM & kurs masuk kondisi_live  (VIX 35.0, EM -10.0%)
+  LULUS drawdown IHSG dihitung vs akhir 2025  (-41.0%)
+[berita] OK — 3 berita relevan ≤ 30 hari (sumber: {"google": 240, "gdelt": 1})
+  LULUS ambil_berita berjalan
+  LULUS berita tak relevan dibuang, relevan dipetakan  (Harga minyak melonjak, Iran an → ev Ev_PerangIran_AS_Israel_2026;Ev_PenutupanHormuz_2026, emiten -, kred 0.9; Laba ANTM tumbuh 30 persen → ev -, emiten ANTM, kred 0.9; Houthi attack ships in Red Sea → ev Ev_EskalasiTimurTengah_Okt2026, emiten -, kred 0.95)
+  LULUS kredibilitas media dari tabel (Reuters 0.95)
+[gpr] OK — GPR 30 hari = 150.0, ancaman = 190.0 (daily.xls)
+  LULUS ambil_gpr berjalan
+[acled] OK — 5 peristiwa diperbarui
+  LULUS ambil_acled berjalan (OAuth + paging)
+  LULUS ACLED: jumlah 30 hari & rata-rata 12 bulan  (60 vs 20.0)
+3. Data live masuk ontologi & aturan pakar bereaksi (Pellet)
+  LULUS harga live menimpa emiten.csv & PER diskalakan ulang  (ANTM harga 1027, PER 3.54)
+  LULUS input 52 minggu masuk
+  LULUS VIX 35 → PasarGlobalTakut (Whaley)
+  LULUS GPR 150 → RisikoGeopolitikTinggi (Caldara-Iacoviello)
+  LULUS ACLED lonjakan 3× → EskalasiKonflikTerukur  (Ev_EskalasiTimurTengah_Okt2026, Ev_GencatanRusiaUkraina_Okt2026, Ev_GencatanSenjata_AS_Iran_Apr2026, Ev_PenutupanHormuz_2026, Ev_PerangIran_AS_Israel_2026)
+  LULUS MSCI EM −10% → arus asing keluar EM aktif (Murphy)
+  LULUS aturan Minervini terpicu oleh data 52 minggu  (64 emiten)
+
+HASIL: SEMUA LULUS

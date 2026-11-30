@@ -9,323 +9,323 @@
 [rdfs_subclass_transitif: (?a rdfs:subClassOf ?b) (?b rdfs:subClassOf ?c) -> (?a rdfs:subClassOf ?c)]
 [rdfs_tipe_turunan: (?x rdf:type ?a) (?a rdfs:subClassOf ?b) -> (?x rdf:type ?b)]
 
-# R-FUND-01a | Fundamental | Poin ROE: roe ∈ [15.0, +inf) → poinROE 2
-[R_FUND_01a: (?e rdf:type ex:Emiten) (?e ex:roe ?v) ge(?v, '15.0'^^xsd:double) -> (?e ex:poinROE 2)]
+# R-FUND-01a | Fundamental | Poin ROE: roe ∈ [R_FUND_01_BATAS2, +inf) → poinROE 2
+[R_FUND_01a: (ex:Param_R_FUND_01_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:roe ?v) ge(?v, ?prm1) -> (?e ex:poinROE ?prm2)]
 
-# R-FUND-01b | Fundamental | Poin ROE: roe ∈ [8.0, 15.0) → poinROE 1
-[R_FUND_01b: (?e rdf:type ex:Emiten) (?e ex:roe ?v) ge(?v, '8.0'^^xsd:double) lessThan(?v, '15.0'^^xsd:double) -> (?e ex:poinROE 1)]
+# R-FUND-01b | Fundamental | Poin ROE: roe ∈ [R_FUND_01_BATAS1, R_FUND_01_BATAS2) → poinROE 1
+[R_FUND_01b: (ex:Param_R_FUND_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_01_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:roe ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinROE ?prm3)]
 
-# R-FUND-01c | Fundamental | Poin ROE: roe ∈ [-inf, 8.0) → poinROE 0
-[R_FUND_01c: (?e rdf:type ex:Emiten) (?e ex:roe ?v) lessThan(?v, '8.0'^^xsd:double) -> (?e ex:poinROE 0)]
+# R-FUND-01c | Fundamental | Poin ROE: roe ∈ [-inf, R_FUND_01_BATAS1) → poinROE 0
+[R_FUND_01c: (ex:Param_R_FUND_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_01c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:roe ?v) lessThan(?v, ?prm1) -> (?e ex:poinROE ?prm2)]
 
-# R-FUND-02a | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [-inf, 0.5) → poinSolvabilitas 2
-[R_FUND_02a: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) lessThan(?v, '0.5'^^xsd:double) -> (?e ex:poinSolvabilitas 2)]
+# R-FUND-02a | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [-inf, R_FUND_02_BATAS1) → poinSolvabilitas 2
+[R_FUND_02a: (ex:Param_R_FUND_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) lessThan(?v, ?prm1) -> (?e ex:poinSolvabilitas ?prm2)]
 
-# R-FUND-02b | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [0.5, 1.5) → poinSolvabilitas 1
-[R_FUND_02b: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) ge(?v, '0.5'^^xsd:double) lessThan(?v, '1.5'^^xsd:double) -> (?e ex:poinSolvabilitas 1)]
+# R-FUND-02b | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [R_FUND_02_BATAS1, R_FUND_02_BATAS2) → poinSolvabilitas 1
+[R_FUND_02b: (ex:Param_R_FUND_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_02_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_02b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinSolvabilitas ?prm3)]
 
-# R-FUND-02c | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [1.5, +inf) → poinSolvabilitas 0
-[R_FUND_02c: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) ge(?v, '1.5'^^xsd:double) -> (?e ex:poinSolvabilitas 0)]
+# R-FUND-02c | Fundamental | Poin solvabilitas non-bank (DER): der ∈ [R_FUND_02_BATAS2, +inf) → poinSolvabilitas 0
+[R_FUND_02c: (ex:Param_R_FUND_02_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_02c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:der ?v) ge(?v, ?prm1) -> (?e ex:poinSolvabilitas ?prm2)]
 
-# R-FUND-03a | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [-inf, 2.0) → poinSolvabilitas 2
-[R_FUND_03a: (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) lessThan(?v, '2.0'^^xsd:double) -> (?e ex:poinSolvabilitas 2)]
+# R-FUND-03a | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [-inf, R_FUND_03_BATAS1) → poinSolvabilitas 2
+[R_FUND_03a: (ex:Param_R_FUND_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_03a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) lessThan(?v, ?prm1) -> (?e ex:poinSolvabilitas ?prm2)]
 
-# R-FUND-03b | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [2.0, 3.5) → poinSolvabilitas 1
-[R_FUND_03b: (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) ge(?v, '2.0'^^xsd:double) lessThan(?v, '3.5'^^xsd:double) -> (?e ex:poinSolvabilitas 1)]
+# R-FUND-03b | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [R_FUND_03_BATAS1, R_FUND_03_BATAS2) → poinSolvabilitas 1
+[R_FUND_03b: (ex:Param_R_FUND_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_03_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_03b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinSolvabilitas ?prm3)]
 
-# R-FUND-03c | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [3.5, +inf) → poinSolvabilitas 0
-[R_FUND_03c: (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) ge(?v, '3.5'^^xsd:double) -> (?e ex:poinSolvabilitas 0)]
+# R-FUND-03c | Fundamental | Poin solvabilitas bank (NPL): npl ∈ [R_FUND_03_BATAS2, +inf) → poinSolvabilitas 0
+[R_FUND_03c: (ex:Param_R_FUND_03_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_03c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?v) ge(?v, ?prm1) -> (?e ex:poinSolvabilitas ?prm2)]
 
-# R-FUND-04a | Fundamental | Poin margin non-bank (NPM): npm ∈ [15.0, +inf) → poinMargin 2
-[R_FUND_04a: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) ge(?v, '15.0'^^xsd:double) -> (?e ex:poinMargin 2)]
+# R-FUND-04a | Fundamental | Poin margin non-bank (NPM): npm ∈ [R_FUND_04_BATAS2, +inf) → poinMargin 2
+[R_FUND_04a: (ex:Param_R_FUND_04_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_04a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) ge(?v, ?prm1) -> (?e ex:poinMargin ?prm2)]
 
-# R-FUND-04b | Fundamental | Poin margin non-bank (NPM): npm ∈ [5.0, 15.0) → poinMargin 1
-[R_FUND_04b: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) ge(?v, '5.0'^^xsd:double) lessThan(?v, '15.0'^^xsd:double) -> (?e ex:poinMargin 1)]
+# R-FUND-04b | Fundamental | Poin margin non-bank (NPM): npm ∈ [R_FUND_04_BATAS1, R_FUND_04_BATAS2) → poinMargin 1
+[R_FUND_04b: (ex:Param_R_FUND_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_04_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_04b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinMargin ?prm3)]
 
-# R-FUND-04c | Fundamental | Poin margin non-bank (NPM): npm ∈ [-inf, 5.0) → poinMargin 0
-[R_FUND_04c: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) lessThan(?v, '5.0'^^xsd:double) -> (?e ex:poinMargin 0)]
+# R-FUND-04c | Fundamental | Poin margin non-bank (NPM): npm ∈ [-inf, R_FUND_04_BATAS1) → poinMargin 0
+[R_FUND_04c: (ex:Param_R_FUND_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_04c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:npm ?v) lessThan(?v, ?prm1) -> (?e ex:poinMargin ?prm2)]
 
-# R-FUND-05a | Fundamental | Poin margin bank (NIM): nim ∈ [5.0, +inf) → poinMargin 2
-[R_FUND_05a: (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) ge(?v, '5.0'^^xsd:double) -> (?e ex:poinMargin 2)]
+# R-FUND-05a | Fundamental | Poin margin bank (NIM): nim ∈ [R_FUND_05_BATAS2, +inf) → poinMargin 2
+[R_FUND_05a: (ex:Param_R_FUND_05_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_05a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) ge(?v, ?prm1) -> (?e ex:poinMargin ?prm2)]
 
-# R-FUND-05b | Fundamental | Poin margin bank (NIM): nim ∈ [3.5, 5.0) → poinMargin 1
-[R_FUND_05b: (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) ge(?v, '3.5'^^xsd:double) lessThan(?v, '5.0'^^xsd:double) -> (?e ex:poinMargin 1)]
+# R-FUND-05b | Fundamental | Poin margin bank (NIM): nim ∈ [R_FUND_05_BATAS1, R_FUND_05_BATAS2) → poinMargin 1
+[R_FUND_05b: (ex:Param_R_FUND_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_05_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_05b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinMargin ?prm3)]
 
-# R-FUND-05c | Fundamental | Poin margin bank (NIM): nim ∈ [-inf, 3.5) → poinMargin 0
-[R_FUND_05c: (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) lessThan(?v, '3.5'^^xsd:double) -> (?e ex:poinMargin 0)]
+# R-FUND-05c | Fundamental | Poin margin bank (NIM): nim ∈ [-inf, R_FUND_05_BATAS1) → poinMargin 0
+[R_FUND_05c: (ex:Param_R_FUND_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_05c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:nim ?v) lessThan(?v, ?prm1) -> (?e ex:poinMargin ?prm2)]
 
-# R-FUND-06a | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [15.0, +inf) → poinPertumbuhan 2
-[R_FUND_06a: (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) ge(?v, '15.0'^^xsd:double) -> (?e ex:poinPertumbuhan 2)]
+# R-FUND-06a | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [R_FUND_06_BATAS2, +inf) → poinPertumbuhan 2
+[R_FUND_06a: (ex:Param_R_FUND_06_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_06a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) ge(?v, ?prm1) -> (?e ex:poinPertumbuhan ?prm2)]
 
-# R-FUND-06b | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [0.0, 15.0) → poinPertumbuhan 1
-[R_FUND_06b: (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) ge(?v, '0.0'^^xsd:double) lessThan(?v, '15.0'^^xsd:double) -> (?e ex:poinPertumbuhan 1)]
+# R-FUND-06b | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [R_FUND_06_BATAS1, R_FUND_06_BATAS2) → poinPertumbuhan 1
+[R_FUND_06b: (ex:Param_R_FUND_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_06_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_06b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinPertumbuhan ?prm3)]
 
-# R-FUND-06c | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [-inf, 0.0) → poinPertumbuhan 0
-[R_FUND_06c: (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) lessThan(?v, '0.0'^^xsd:double) -> (?e ex:poinPertumbuhan 0)]
+# R-FUND-06c | Fundamental | Poin pertumbuhan EPS: pertumbuhanEPS ∈ [-inf, R_FUND_06_BATAS1) → poinPertumbuhan 0
+[R_FUND_06c: (ex:Param_R_FUND_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_06c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?v) lessThan(?v, ?prm1) -> (?e ex:poinPertumbuhan ?prm2)]
 
-# R-FUND-07a | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [1.0, +inf) → poinKualitas 2
-[R_FUND_07a: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) ge(?v, '1.0'^^xsd:double) -> (?e ex:poinKualitas 2)]
+# R-FUND-07a | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [R_FUND_07_BATAS2, +inf) → poinKualitas 2
+[R_FUND_07a: (ex:Param_R_FUND_07_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_07a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) ge(?v, ?prm1) -> (?e ex:poinKualitas ?prm2)]
 
-# R-FUND-07b | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [0.7, 1.0) → poinKualitas 1
-[R_FUND_07b: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) ge(?v, '0.7'^^xsd:double) lessThan(?v, '1.0'^^xsd:double) -> (?e ex:poinKualitas 1)]
+# R-FUND-07b | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [R_FUND_07_BATAS1, R_FUND_07_BATAS2) → poinKualitas 1
+[R_FUND_07b: (ex:Param_R_FUND_07_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_07_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_07b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinKualitas ?prm3)]
 
-# R-FUND-07c | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [-inf, 0.7) → poinKualitas 0
-[R_FUND_07c: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) lessThan(?v, '0.7'^^xsd:double) -> (?e ex:poinKualitas 0)]
+# R-FUND-07c | Fundamental | Poin kualitas laba (CFO/laba): cfoPerLabaBersih ∈ [-inf, R_FUND_07_BATAS1) → poinKualitas 0
+[R_FUND_07c: (ex:Param_R_FUND_07_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_07c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?v) lessThan(?v, ?prm1) -> (?e ex:poinKualitas ?prm2)]
 
-# R-FUND-08a | Fundamental | Poin permodalan bank (CAR): car ∈ [20.0, +inf) → poinKualitas 2
-[R_FUND_08a: (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, '20.0'^^xsd:double) -> (?e ex:poinKualitas 2)]
+# R-FUND-08a | Fundamental | Poin permodalan bank (CAR): car ∈ [R_FUND_08_BATAS2, +inf) → poinKualitas 2
+[R_FUND_08a: (ex:Param_R_FUND_08_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_08a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, ?prm1) -> (?e ex:poinKualitas ?prm2)]
 
-# R-FUND-08b | Fundamental | Poin permodalan bank (CAR): car ∈ [15.0, 20.0) → poinKualitas 1
-[R_FUND_08b: (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, '15.0'^^xsd:double) lessThan(?v, '20.0'^^xsd:double) -> (?e ex:poinKualitas 1)]
+# R-FUND-08b | Fundamental | Poin permodalan bank (CAR): car ∈ [R_FUND_08_BATAS1, R_FUND_08_BATAS2) → poinKualitas 1
+[R_FUND_08b: (ex:Param_R_FUND_08_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_08_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_08b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinKualitas ?prm3)]
 
-# R-FUND-08c | Fundamental | Poin permodalan bank (CAR): car ∈ [-inf, 15.0) → poinKualitas 0
-[R_FUND_08c: (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) lessThan(?v, '15.0'^^xsd:double) -> (?e ex:poinKualitas 0)]
+# R-FUND-08c | Fundamental | Poin permodalan bank (CAR): car ∈ [-inf, R_FUND_08_BATAS1) → poinKualitas 0
+[R_FUND_08c: (ex:Param_R_FUND_08_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_08c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) lessThan(?v, ?prm1) -> (?e ex:poinKualitas ?prm2)]
 
 # R-FUND-09 | Fundamental | Skor fundamental = ROE + solvabilitas + margin + pertumbuhan + kualitas (0-10)
 [R_FUND_09: (?e rdf:type ex:Emiten) (?e ex:poinROE ?a) (?e ex:poinSolvabilitas ?b) (?e ex:poinMargin ?c) (?e ex:poinPertumbuhan ?d) (?e ex:poinKualitas ?f) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?_t2) sum(?_t2, ?d, ?_t3) sum(?_t3, ?f, ?s) -> (?e ex:skorFundamental ?s)]
 
-# R-FUND-10a | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [8, +inf) →   FundamentalKuat
-[R_FUND_10a: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, 8) -> (?e rdf:type ex:FundamentalKuat)]
+# R-FUND-10a | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [R_FUND_10_BATAS2, +inf) →   FundamentalKuat
+[R_FUND_10a: (ex:Param_R_FUND_10_BATAS2 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, ?prm1) -> (?e rdf:type ex:FundamentalKuat) (?e ex:menerapkanPrinsip ex:PR_GRAHAM_DEFENSIF)]
 
-# R-FUND-10b | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [5, 8) →   FundamentalSedang
-[R_FUND_10b: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, 5) lessThan(?v, 8) -> (?e rdf:type ex:FundamentalSedang)]
+# R-FUND-10b | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [R_FUND_10_BATAS1, R_FUND_10_BATAS2) →   FundamentalSedang
+[R_FUND_10b: (ex:Param_R_FUND_10_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_10_BATAS2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e rdf:type ex:FundamentalSedang) (?e ex:menerapkanPrinsip ex:PR_GRAHAM_DEFENSIF)]
 
-# R-FUND-10c | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [-inf, 5) →   FundamentalLemah
-[R_FUND_10c: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) lessThan(?v, 5) -> (?e rdf:type ex:FundamentalLemah)]
+# R-FUND-10c | Fundamental | Klasifikasi kesehatan fundamental: skorFundamental ∈ [-inf, R_FUND_10_BATAS1) →   FundamentalLemah
+[R_FUND_10c: (ex:Param_R_FUND_10_BATAS1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) lessThan(?v, ?prm1) -> (?e rdf:type ex:FundamentalLemah) (?e ex:menerapkanPrinsip ex:PR_GRAHAM_DEFENSIF)]
 
 # R-FUND-11 | Fundamental | Kualitas laba tinggi: CFO ≥ laba bersih pada emiten yang laba
-[R_FUND_11: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?c) ge(?c, '1.0'^^xsd:double) (?e ex:per ?p) greaterThan(?p, '0.0'^^xsd:double) -> (?e rdf:type ex:KualitasLabaTinggi)]
+[R_FUND_11: (ex:Param_R_FUND_11_1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_11_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:cfoPerLabaBersih ?c) ge(?c, ?prm1) (?e ex:per ?p) greaterThan(?p, ?prm2) -> (?e rdf:type ex:KualitasLabaTinggi) (?e ex:menerapkanPrinsip ex:PR_SLOAN_AKRUAL)]
 
 # R-FUND-12 | Fundamental | Dividen andalan: yield ≥ 6%, payout ≤ 90%, fundamental ≥ 5
-[R_FUND_12: (?e rdf:type ex:Emiten) (?e ex:dividendYield ?y) ge(?y, '6.0'^^xsd:double) (?e ex:dpr ?d) le(?d, '90.0'^^xsd:double) (?e ex:skorFundamental ?s) ge(?s, 5) -> (?e rdf:type ex:DividenAndalan)]
+[R_FUND_12: (ex:Param_R_FUND_12_1 ex:nilaiParameter ?prm1) (ex:Param_R_FUND_12_2 ex:nilaiParameter ?prm2) (ex:Param_R_FUND_12_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:dividendYield ?y) ge(?y, ?prm1) (?e ex:dpr ?d) le(?d, ?prm2) (?e ex:skorFundamental ?s) ge(?s, ?prm3) -> (?e rdf:type ex:DividenAndalan) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
 
 # R-VAL-01 | Fundamental-Valuasi | Emiten merugi (PER ≤ 0) → skor valuasi 0
-[R_VAL_01: (?e rdf:type ex:Emiten) (?e ex:per ?p) le(?p, '0.0'^^xsd:double) -> (?e rdf:type ex:EmitenMerugi) (?e ex:skorValuasi 0)]
+[R_VAL_01: (ex:Param_R_VAL_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_01_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) le(?p, ?prm1) -> (?e rdf:type ex:EmitenMerugi) (?e ex:skorValuasi ?prm2) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
 # R-VAL-02 | Fundamental-Valuasi | Rasio PER terhadap rata-rata 5 tahun (PER band)
-[R_VAL_02: (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, '0.0'^^xsd:double) (?e ex:per5Tahun ?q) greaterThan(?q, '0.0'^^xsd:double) quotient(?p, ?q, ?r) -> (?e ex:rasioPERvsHistoris ?r)]
+[R_VAL_02: (ex:Param_R_VAL_02_1 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_02_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) (?e ex:per5Tahun ?q) greaterThan(?q, ?prm2) quotient(?p, ?q, ?r) -> (?e ex:rasioPERvsHistoris ?r)]
 
-# R-VAL-03a | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [-inf, 0.6) → skorValuasi 3 Undervalued
-[R_VAL_03a: (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) lessThan(?v, '0.6'^^xsd:double) -> (?e ex:skorValuasi 3) (?e rdf:type ex:Undervalued)]
+# R-VAL-03a | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [-inf, R_VAL_03_BATAS1) → skorValuasi 3 Undervalued
+[R_VAL_03a: (ex:Param_R_VAL_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_03a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) lessThan(?v, ?prm1) -> (?e ex:skorValuasi ?prm2) (?e rdf:type ex:Undervalued) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
-# R-VAL-03b | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [0.6, 0.85) → skorValuasi 2 Undervalued
-[R_VAL_03b: (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, '0.6'^^xsd:double) lessThan(?v, '0.85'^^xsd:double) -> (?e ex:skorValuasi 2) (?e rdf:type ex:Undervalued)]
+# R-VAL-03b | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [R_VAL_03_BATAS1, R_VAL_03_BATAS2) → skorValuasi 2 Undervalued
+[R_VAL_03b: (ex:Param_R_VAL_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_03_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_VAL_03b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorValuasi ?prm3) (?e rdf:type ex:Undervalued) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
-# R-VAL-03c | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [0.85, 1.1) → skorValuasi 1 FairValued
-[R_VAL_03c: (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, '0.85'^^xsd:double) lessThan(?v, '1.1'^^xsd:double) -> (?e ex:skorValuasi 1) (?e rdf:type ex:FairValued)]
+# R-VAL-03c | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [R_VAL_03_BATAS2, R_VAL_03_BATAS3) → skorValuasi 1 FairValued
+[R_VAL_03c: (ex:Param_R_VAL_03_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_03_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_VAL_03c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorValuasi ?prm3) (?e rdf:type ex:FairValued) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
-# R-VAL-03d | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [1.1, +inf) → skorValuasi 0 Overvalued
-[R_VAL_03d: (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, '1.1'^^xsd:double) -> (?e ex:skorValuasi 0) (?e rdf:type ex:Overvalued)]
+# R-VAL-03d | Fundamental-Valuasi | Skor valuasi PER band: rasioPERvsHistoris ∈ [R_VAL_03_BATAS3, +inf) → skorValuasi 0 Overvalued
+[R_VAL_03d: (ex:Param_R_VAL_03_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_03d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rasioPERvsHistoris ?v) ge(?v, ?prm1) -> (?e ex:skorValuasi ?prm2) (?e rdf:type ex:Overvalued) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
 # R-VAL-04 | Fundamental-Valuasi | EPS estimasi = harga / PER
-[R_VAL_04: (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?h) (?e ex:per ?p) greaterThan(?p, '0.0'^^xsd:double) quotient(?h, ?p, ?eps) -> (?e ex:epsEstimasi ?eps)]
+[R_VAL_04: (ex:Param_R_VAL_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?h) (?e ex:per ?p) greaterThan(?p, ?prm1) quotient(?h, ?p, ?eps) -> (?e ex:epsEstimasi ?eps)]
 
 # R-VAL-05 | Fundamental-Valuasi | Nilai wajar = EPS × PER rata-rata 5 tahun; upside = (NW/harga - 1) × 100
-[R_VAL_05: (?e rdf:type ex:Emiten) (?e ex:epsEstimasi ?eps) (?e ex:per5Tahun ?q) (?e ex:hargaPenutupan ?h) product(?eps, ?q, ?nw) quotient(?nw, ?h, ?r) difference(?r, '1.0'^^xsd:double, ?u0) product(?u0, '100.0'^^xsd:double, ?u) -> (?e ex:nilaiWajar ?nw) (?e ex:potensiUpsidePersen ?u)]
+[R_VAL_05: (ex:Param_R_VAL_05_1 ex:nilaiParameter ?prm1) (ex:Param_R_VAL_05_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:epsEstimasi ?eps) (?e ex:per5Tahun ?q) (?e ex:hargaPenutupan ?h) product(?eps, ?q, ?nw) quotient(?nw, ?h, ?r) difference(?r, ?prm1, ?u0) product(?u0, ?prm2, ?u) -> (?e ex:nilaiWajar ?nw) (?e ex:potensiUpsidePersen ?u)]
 
-# R-RISK-01a | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [-inf, 1.81) → penaltiRisiko -5 ZonaDistress
-[R_RISK_01a: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) lessThan(?v, '1.81'^^xsd:double) -> (?e ex:penaltiRisiko -5) (?e rdf:type ex:ZonaDistress)]
+# R-RISK-01a | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [-inf, R_RISK_01_BATAS1) → penaltiRisiko -5 ZonaDistress
+[R_RISK_01a: (ex:Param_R_RISK_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_RISK_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) lessThan(?v, ?prm1) -> (?e ex:penaltiRisiko ?prm2) (?e rdf:type ex:ZonaDistress) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
-# R-RISK-01b | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [1.81, 2.99) → penaltiRisiko -1 ZonaAbuAbu
-[R_RISK_01b: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) ge(?v, '1.81'^^xsd:double) lessThan(?v, '2.99'^^xsd:double) -> (?e ex:penaltiRisiko -1) (?e rdf:type ex:ZonaAbuAbu)]
+# R-RISK-01b | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [R_RISK_01_BATAS1, R_RISK_01_BATAS2) → penaltiRisiko -1 ZonaAbuAbu
+[R_RISK_01b: (ex:Param_R_RISK_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_RISK_01_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_RISK_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:penaltiRisiko ?prm3) (?e rdf:type ex:ZonaAbuAbu) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
-# R-RISK-01c | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [2.99, +inf) → penaltiRisiko 0 ZonaAman
-[R_RISK_01c: (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) ge(?v, '2.99'^^xsd:double) -> (?e ex:penaltiRisiko 0) (?e rdf:type ex:ZonaAman)]
+# R-RISK-01c | Fundamental-Risiko | Zona Altman Z non-bank & penalti risiko: altmanZ ∈ [R_RISK_01_BATAS2, +inf) → penaltiRisiko 0 ZonaAman
+[R_RISK_01c: (ex:Param_R_RISK_01_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_RISK_01c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:altmanZ ?v) ge(?v, ?prm1) -> (?e ex:penaltiRisiko ?prm2) (?e rdf:type ex:ZonaAman) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
-# R-RISK-02a | Fundamental-Risiko | Permodalan bank & penalti risiko: car ∈ [-inf, 12.0) → penaltiRisiko -5 BankModalLemah
-[R_RISK_02a: (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) lessThan(?v, '12.0'^^xsd:double) -> (?e ex:penaltiRisiko -5) (?e rdf:type ex:BankModalLemah)]
+# R-RISK-02a | Fundamental-Risiko | Permodalan bank & penalti risiko: car ∈ [-inf, R_RISK_02_BATAS1) → penaltiRisiko -5 BankModalLemah
+[R_RISK_02a: (ex:Param_R_RISK_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_RISK_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) lessThan(?v, ?prm1) -> (?e ex:penaltiRisiko ?prm2) (?e rdf:type ex:BankModalLemah) (?e ex:menerapkanPrinsip ex:PR_OJK_BANK)]
 
-# R-RISK-02b | Fundamental-Risiko | Permodalan bank & penalti risiko: car ∈ [12.0, +inf) → penaltiRisiko 0
-[R_RISK_02b: (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, '12.0'^^xsd:double) -> (?e ex:penaltiRisiko 0)]
+# R-RISK-02b | Fundamental-Risiko | Permodalan bank & penalti risiko: car ∈ [R_RISK_02_BATAS1, +inf) → penaltiRisiko 0
+[R_RISK_02b: (ex:Param_R_RISK_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_RISK_02b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:car ?v) ge(?v, ?prm1) -> (?e ex:penaltiRisiko ?prm2)]
 
 # R-RISK-03 | Fundamental-Risiko | Bank NPL > 5% → modal lemah (batas OJK)
-[R_RISK_03: (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?n) greaterThan(?n, '5.0'^^xsd:double) -> (?e rdf:type ex:BankModalLemah)]
+[R_RISK_03: (ex:Param_R_RISK_03_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:EmitenPerbankan) (?e ex:npl ?n) greaterThan(?n, ?prm1) -> (?e rdf:type ex:BankModalLemah) (?e ex:menerapkanPrinsip ex:PR_OJK_BANK)]
 
 # R-RISK-04 | Fundamental-Risiko | Going concern: distress + DER > 1,5
-[R_RISK_04: (?e rdf:type ex:ZonaDistress) (?e ex:der ?d) greaterThan(?d, '1.5'^^xsd:double) -> (?e rdf:type ex:RisikoGoingConcern)]
+[R_RISK_04: (ex:Param_R_RISK_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:ZonaDistress) (?e ex:der ?d) greaterThan(?d, ?prm1) -> (?e rdf:type ex:RisikoGoingConcern) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
 # R-RISK-05 | Fundamental-Risiko | Going concern: distress + arus kas lemah (CFO/laba < 0,7)
-[R_RISK_05: (?e rdf:type ex:ZonaDistress) (?e ex:cfoPerLabaBersih ?c) lessThan(?c, '0.7'^^xsd:double) -> (?e rdf:type ex:RisikoGoingConcern)]
+[R_RISK_05: (ex:Param_R_RISK_05_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:ZonaDistress) (?e ex:cfoPerLabaBersih ?c) lessThan(?c, ?prm1) -> (?e rdf:type ex:RisikoGoingConcern) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z) (?e ex:menerapkanPrinsip ex:PR_SLOAN_AKRUAL)]
 
 # R-RISK-06 | Fundamental-Risiko | Going concern: merugi + distress
-[R_RISK_06: (?e rdf:type ex:ZonaDistress) (?e rdf:type ex:EmitenMerugi) -> (?e rdf:type ex:RisikoGoingConcern)]
+[R_RISK_06: (?e rdf:type ex:ZonaDistress) (?e rdf:type ex:EmitenMerugi) -> (?e rdf:type ex:RisikoGoingConcern) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
 # R-RISK-07 | Fundamental-Risiko | Beneish M > -1,78 → indikasi manipulasi laba
-[R_RISK_07: (?e rdf:type ex:Emiten) (?e ex:beneishM ?m) greaterThan(?m, '-1.78'^^xsd:double) -> (?e rdf:type ex:RisikoManipulasiLaba)]
+[R_RISK_07: (ex:Param_R_RISK_07_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:beneishM ?m) greaterThan(?m, ?prm1) -> (?e rdf:type ex:RisikoManipulasiLaba) (?e ex:menerapkanPrinsip ex:PR_BENEISH_M)]
 
 # R-TEK-01a | Teknikal | Tren naik penuh: harga > MA50, harga > MA200, MA50 > MA200 → 3 poin
-[R_TEK_01a: (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, '0.0'^^xsd:double) (?e ex:jarakMA50Persen ?b) ge(?b, '0.0'^^xsd:double) (?e ex:selisihMA50MA200Persen ?c) ge(?c, '0.0'^^xsd:double) -> (?e ex:poinTren 3) (?e rdf:type ex:TrenNaik)]
+[R_TEK_01a: (ex:Param_R_TEK_01a_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_01a_2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_01a_3 ex:nilaiParameter ?prm3) (ex:Param_R_TEK_01a_4 ex:nilaiParameter ?prm4) (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, ?prm1) (?e ex:jarakMA50Persen ?b) ge(?b, ?prm2) (?e ex:selisihMA50MA200Persen ?c) ge(?c, ?prm3) -> (?e ex:poinTren ?prm4) (?e rdf:type ex:TrenNaik) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
 
 # R-TEK-01b | Teknikal | Pullback dalam uptrend: harga > MA200, harga < MA50 → 2 poin
-[R_TEK_01b: (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, '0.0'^^xsd:double) (?e ex:jarakMA50Persen ?b) lessThan(?b, '0.0'^^xsd:double) -> (?e ex:poinTren 2) (?e rdf:type ex:PullbackDalamUptrend)]
+[R_TEK_01b: (ex:Param_R_TEK_01b_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_01b_2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_01b_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, ?prm1) (?e ex:jarakMA50Persen ?b) lessThan(?b, ?prm2) -> (?e ex:poinTren ?prm3) (?e rdf:type ex:PullbackDalamUptrend) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
 
 # R-TEK-01c | Teknikal | Pemulihan awal: harga > MA50 & MA200 tetapi MA50 < MA200 (menuju golden cross) → 2 poin
-[R_TEK_01c: (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, '0.0'^^xsd:double) (?e ex:jarakMA50Persen ?b) ge(?b, '0.0'^^xsd:double) (?e ex:selisihMA50MA200Persen ?c) lessThan(?c, '0.0'^^xsd:double) -> (?e ex:poinTren 2)]
+[R_TEK_01c: (ex:Param_R_TEK_01c_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_01c_2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_01c_3 ex:nilaiParameter ?prm3) (ex:Param_R_TEK_01c_4 ex:nilaiParameter ?prm4) (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) ge(?a, ?prm1) (?e ex:jarakMA50Persen ?b) ge(?b, ?prm2) (?e ex:selisihMA50MA200Persen ?c) lessThan(?c, ?prm3) -> (?e ex:poinTren ?prm4)]
 
 # R-TEK-01d | Teknikal | Rebound di bawah MA200: harga > MA50, harga < MA200 → 1 poin
-[R_TEK_01d: (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) lessThan(?a, '0.0'^^xsd:double) (?e ex:jarakMA50Persen ?b) ge(?b, '0.0'^^xsd:double) -> (?e ex:poinTren 1)]
+[R_TEK_01d: (ex:Param_R_TEK_01d_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_01d_2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_01d_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) lessThan(?a, ?prm1) (?e ex:jarakMA50Persen ?b) ge(?b, ?prm2) -> (?e ex:poinTren ?prm3)]
 
 # R-TEK-01e | Teknikal | Downtrend: harga < MA50 & < MA200 → 0 poin
-[R_TEK_01e: (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) lessThan(?a, '0.0'^^xsd:double) (?e ex:jarakMA50Persen ?b) lessThan(?b, '0.0'^^xsd:double) -> (?e ex:poinTren 0) (?e rdf:type ex:TrenTurun)]
+[R_TEK_01e: (ex:Param_R_TEK_01e_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_01e_2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_01e_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:jarakMA200Persen ?a) lessThan(?a, ?prm1) (?e ex:jarakMA50Persen ?b) lessThan(?b, ?prm2) -> (?e ex:poinTren ?prm3) (?e rdf:type ex:TrenTurun) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
 
-# R-TEK-02a | Teknikal | Poin RSI-14: rsi14 ∈ [-inf, 30.0) → poinRSI 1 Oversold
-[R_TEK_02a: (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) lessThan(?v, '30.0'^^xsd:double) -> (?e ex:poinRSI 1) (?e rdf:type ex:Oversold)]
+# R-TEK-02a | Teknikal | Poin RSI-14: rsi14 ∈ [-inf, R_TEK_02_BATAS1) → poinRSI 1 Oversold
+[R_TEK_02a: (ex:Param_R_TEK_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) lessThan(?v, ?prm1) -> (?e ex:poinRSI ?prm2) (?e rdf:type ex:Oversold) (?e ex:menerapkanPrinsip ex:PR_WILDER_RSI)]
 
-# R-TEK-02b | Teknikal | Poin RSI-14: rsi14 ∈ [30.0, 40.0) → poinRSI 1
-[R_TEK_02b: (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, '30.0'^^xsd:double) lessThan(?v, '40.0'^^xsd:double) -> (?e ex:poinRSI 1)]
+# R-TEK-02b | Teknikal | Poin RSI-14: rsi14 ∈ [R_TEK_02_BATAS1, R_TEK_02_BATAS2) → poinRSI 1
+[R_TEK_02b: (ex:Param_R_TEK_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_02_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_02b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinRSI ?prm3)]
 
-# R-TEK-02c | Teknikal | Poin RSI-14: rsi14 ∈ [40.0, 65.0) → poinRSI 2
-[R_TEK_02c: (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, '40.0'^^xsd:double) lessThan(?v, '65.0'^^xsd:double) -> (?e ex:poinRSI 2)]
+# R-TEK-02c | Teknikal | Poin RSI-14: rsi14 ∈ [R_TEK_02_BATAS2, R_TEK_02_BATAS3) → poinRSI 2
+[R_TEK_02c: (ex:Param_R_TEK_02_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_02_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_02c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinRSI ?prm3)]
 
-# R-TEK-02d | Teknikal | Poin RSI-14: rsi14 ∈ [65.0, 75.0) → poinRSI 1
-[R_TEK_02d: (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, '65.0'^^xsd:double) lessThan(?v, '75.0'^^xsd:double) -> (?e ex:poinRSI 1)]
+# R-TEK-02d | Teknikal | Poin RSI-14: rsi14 ∈ [R_TEK_02_BATAS3, R_TEK_02_BATAS4) → poinRSI 1
+[R_TEK_02d: (ex:Param_R_TEK_02_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_02_BATAS4 ex:nilaiParameter ?prm2) (ex:Param_R_TEK_02d_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinRSI ?prm3)]
 
-# R-TEK-02e | Teknikal | Poin RSI-14: rsi14 ∈ [75.0, +inf) → poinRSI 0 Overbought
-[R_TEK_02e: (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, '75.0'^^xsd:double) -> (?e ex:poinRSI 0) (?e rdf:type ex:Overbought)]
+# R-TEK-02e | Teknikal | Poin RSI-14: rsi14 ∈ [R_TEK_02_BATAS4, +inf) → poinRSI 0 Overbought
+[R_TEK_02e: (ex:Param_R_TEK_02_BATAS4 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_02e_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rsi14 ?v) ge(?v, ?prm1) -> (?e ex:poinRSI ?prm2) (?e rdf:type ex:Overbought) (?e ex:menerapkanPrinsip ex:PR_WILDER_RSI)]
 
 # R-TEK-03a | Teknikal | MACD histogram positif → 1
-[R_TEK_03a: (?e rdf:type ex:Emiten) (?e ex:histogramMACD ?m) greaterThan(?m, 0) -> (?e ex:poinMACD 1)]
+[R_TEK_03a: (ex:Param_R_TEK_03a_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_03a_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:histogramMACD ?m) greaterThan(?m, ?prm1) -> (?e ex:poinMACD ?prm2)]
 
 # R-TEK-03b | Teknikal | MACD histogram ≤ 0 → 0
-[R_TEK_03b: (?e rdf:type ex:Emiten) (?e ex:histogramMACD ?m) le(?m, 0) -> (?e ex:poinMACD 0)]
+[R_TEK_03b: (ex:Param_R_TEK_03b_1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_03b_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:histogramMACD ?m) le(?m, ?prm1) -> (?e ex:poinMACD ?prm2)]
 
-# R-TEK-04a | Teknikal | Poin volume: rasioVolume ∈ [1.5, +inf) → poinVolume 1
-[R_TEK_04a: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, '1.5'^^xsd:double) -> (?e ex:poinVolume 1)]
+# R-TEK-04a | Teknikal | Poin volume: rasioVolume ∈ [R_TEK_04_BATAS1, +inf) → poinVolume 1
+[R_TEK_04a: (ex:Param_R_TEK_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_04a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, ?prm1) -> (?e ex:poinVolume ?prm2)]
 
-# R-TEK-04b | Teknikal | Poin volume: rasioVolume ∈ [-inf, 1.5) → poinVolume 0
-[R_TEK_04b: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) lessThan(?v, '1.5'^^xsd:double) -> (?e ex:poinVolume 0)]
+# R-TEK-04b | Teknikal | Poin volume: rasioVolume ∈ [-inf, R_TEK_04_BATAS1) → poinVolume 0
+[R_TEK_04b: (ex:Param_R_TEK_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_TEK_04b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) lessThan(?v, ?prm1) -> (?e ex:poinVolume ?prm2)]
 
 # R-TEK-05 | Teknikal | Lonjakan volume ≥ 2× rata-rata
-[R_TEK_05: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, '2.0'^^xsd:double) -> (?e rdf:type ex:LonjakanVolume)]
+[R_TEK_05: (ex:Param_R_TEK_05_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, ?prm1) -> (?e rdf:type ex:LonjakanVolume) (?e ex:menerapkanPrinsip ex:PR_ONEIL_CANSLIM)]
 
 # R-TEK-06 | Teknikal | Skor teknikal = tren + RSI + MACD + volume (0-7)
 [R_TEK_06: (?e rdf:type ex:Emiten) (?e ex:poinTren ?a) (?e ex:poinRSI ?b) (?e ex:poinMACD ?c) (?e ex:poinVolume ?d) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?_t2) sum(?_t2, ?d, ?s) -> (?e ex:skorTeknikal ?s)]
 
 # R-TEK-07 | Teknikal-Pola | Pola chart bullish terkonfirmasi akumulasi bandar
-[R_TEK_07: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBullish) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:KonfirmasiPolaBullish)]
+[R_TEK_07: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBullish) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:KonfirmasiPolaBullish) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-TEK-08 | Teknikal-Pola | Candlestick bullish terkonfirmasi akumulasi bandar
-[R_TEK_08: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:CandlestickBullish) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:KonfirmasiPolaBullish)]
+[R_TEK_08: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:CandlestickBullish) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:KonfirmasiPolaBullish) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-TEK-09 | Teknikal-Pola | Pola bearish terkonfirmasi distribusi (acc/dist ≤ -10)
-[R_TEK_09: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBearish) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) -> (?e rdf:type ex:KonfirmasiPolaBearish)]
+[R_TEK_09: (ex:Param_R_TEK_09_1 ex:nilaiParameter ?prm1) (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBearish) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) -> (?e rdf:type ex:KonfirmasiPolaBearish) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-TEK-10 | Teknikal-Pola | Candlestick bearish + downtrend
-[R_TEK_10: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:CandlestickBearish) (?e rdf:type ex:TrenTurun) -> (?e rdf:type ex:KonfirmasiPolaBearish)]
+[R_TEK_10: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:CandlestickBearish) (?e rdf:type ex:TrenTurun) -> (?e rdf:type ex:KonfirmasiPolaBearish) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
-# R-BDR-01a | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [30.0, +inf) → poinAccDist 3
-[R_BDR_01a: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, '30.0'^^xsd:double) -> (?e ex:poinAccDist 3)]
+# R-BDR-01a | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [R_BDR_01_BATAS3, +inf) → poinAccDist 3
+[R_BDR_01a: (ex:Param_R_BDR_01_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, ?prm1) -> (?e ex:poinAccDist ?prm2)]
 
-# R-BDR-01b | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [10.0, 30.0) → poinAccDist 2
-[R_BDR_01b: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, '10.0'^^xsd:double) lessThan(?v, '30.0'^^xsd:double) -> (?e ex:poinAccDist 2)]
+# R-BDR-01b | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [R_BDR_01_BATAS2, R_BDR_01_BATAS3) → poinAccDist 2
+[R_BDR_01b: (ex:Param_R_BDR_01_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_01_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAccDist ?prm3)]
 
-# R-BDR-01c | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [-10.0, 10.0) → poinAccDist 1
-[R_BDR_01c: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, '-10.0'^^xsd:double) lessThan(?v, '10.0'^^xsd:double) -> (?e ex:poinAccDist 1)]
+# R-BDR-01c | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [R_BDR_01_BATAS1, R_BDR_01_BATAS2) → poinAccDist 1
+[R_BDR_01c: (ex:Param_R_BDR_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_01_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_01c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAccDist ?prm3)]
 
-# R-BDR-01d | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [-inf, -10.0) → poinAccDist 0
-[R_BDR_01d: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) lessThan(?v, '-10.0'^^xsd:double) -> (?e ex:poinAccDist 0)]
+# R-BDR-01d | Bandarmology | Poin Acc/Dist broker: skorAccDistBroker ∈ [-inf, R_BDR_01_BATAS1) → poinAccDist 0
+[R_BDR_01d: (ex:Param_R_BDR_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_01d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?v) lessThan(?v, ?prm1) -> (?e ex:poinAccDist ?prm2)]
 
-# R-BDR-02a | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [50.0, +inf) → poinAsing 2 AsingAkumulasi
-[R_BDR_02a: (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, '50.0'^^xsd:double) -> (?e ex:poinAsing 2) (?e rdf:type ex:AsingAkumulasi)]
+# R-BDR-02a | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [R_BDR_02_BATAS3, +inf) → poinAsing 2 AsingAkumulasi
+[R_BDR_02a: (ex:Param_R_BDR_02_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, ?prm1) -> (?e ex:poinAsing ?prm2) (?e rdf:type ex:AsingAkumulasi) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
-# R-BDR-02b | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [0.0, 50.0) → poinAsing 1
-[R_BDR_02b: (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, '0.0'^^xsd:double) lessThan(?v, '50.0'^^xsd:double) -> (?e ex:poinAsing 1)]
+# R-BDR-02b | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [R_BDR_02_BATAS2, R_BDR_02_BATAS3) → poinAsing 1
+[R_BDR_02b: (ex:Param_R_BDR_02_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_02_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_02b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAsing ?prm3)]
 
-# R-BDR-02c | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [-50.0, 0.0) → poinAsing 0
-[R_BDR_02c: (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, '-50.0'^^xsd:double) lessThan(?v, '0.0'^^xsd:double) -> (?e ex:poinAsing 0)]
+# R-BDR-02c | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [R_BDR_02_BATAS1, R_BDR_02_BATAS2) → poinAsing 0
+[R_BDR_02c: (ex:Param_R_BDR_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_02_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_02c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAsing ?prm3)]
 
-# R-BDR-02d | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [-inf, -50.0) → poinAsing 0 AsingDistribusi
-[R_BDR_02d: (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) lessThan(?v, '-50.0'^^xsd:double) -> (?e ex:poinAsing 0) (?e rdf:type ex:AsingDistribusi)]
+# R-BDR-02d | Bandarmology | Poin net foreign 20 hari: netAsing20HariM ∈ [-inf, R_BDR_02_BATAS1) → poinAsing 0 AsingDistribusi
+[R_BDR_02d: (ex:Param_R_BDR_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_02d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:netAsing20HariM ?v) lessThan(?v, ?prm1) -> (?e ex:poinAsing ?prm2) (?e rdf:type ex:AsingDistribusi) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-BDR-03 | Bandarmology | Skor bandarmology = acc/dist + asing (0-5)
 [R_BDR_03: (?e rdf:type ex:Emiten) (?e ex:poinAccDist ?a) (?e ex:poinAsing ?b) sum(?a, ?b, ?s) -> (?e ex:skorBandar ?s)]
 
 # R-BDR-04 | Bandarmology | Akumulasi bandar: Acc/Dist ≥ 20
-[R_BDR_04: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '20.0'^^xsd:double) -> (?e rdf:type ex:AkumulasiBandar)]
+[R_BDR_04: (ex:Param_R_BDR_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) -> (?e rdf:type ex:AkumulasiBandar) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-BDR-05 | Bandarmology | Distribusi bandar: Acc/Dist ≤ -20
-[R_BDR_05: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, '-20.0'^^xsd:double) -> (?e rdf:type ex:DistribusiBandar)]
+[R_BDR_05: (ex:Param_R_BDR_05_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) -> (?e rdf:type ex:DistribusiBandar) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-BDR-06 | Bandarmology | Smart money divergence: bandar akumulasi saat harga turun & ritel jual (Wyckoff akumulasi)
-[R_BDR_06: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '20.0'^^xsd:double) (?e ex:netRitel20HariM ?r) lessThan(?r, '0.0'^^xsd:double) (?e ex:perubahanHarga20HariPersen ?c) lessThan(?c, '0.0'^^xsd:double) -> (?e rdf:type ex:AkumulasiTersembunyi)]
+[R_BDR_06: (ex:Param_R_BDR_06_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_06_2 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_06_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) (?e ex:netRitel20HariM ?r) lessThan(?r, ?prm2) (?e ex:perubahanHarga20HariPersen ?c) lessThan(?c, ?prm3) -> (?e rdf:type ex:AkumulasiTersembunyi) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-BDR-07 | Bandarmology | Distribusi ke ritel: bandar jual, broker ritel net buy
-[R_BDR_07: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) (?e ex:netRitel20HariM ?r) greaterThan(?r, '0.0'^^xsd:double) -> (?e rdf:type ex:DistribusiKeRitel)]
+[R_BDR_07: (ex:Param_R_BDR_07_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_07_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) (?e ex:netRitel20HariM ?r) greaterThan(?r, ?prm2) -> (?e rdf:type ex:DistribusiKeRitel) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-BDR-08 | Bandarmology-Wyckoff | Fase akumulasi: akumulasi di bawah MA200
-[R_BDR_08: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '20.0'^^xsd:double) (?e ex:jarakMA200Persen ?m) lessThan(?m, '0.0'^^xsd:double) -> (?e rdf:type ex:FaseAkumulasiWyckoff)]
+[R_BDR_08: (ex:Param_R_BDR_08_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_08_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) (?e ex:jarakMA200Persen ?m) lessThan(?m, ?prm2) -> (?e rdf:type ex:FaseAkumulasiWyckoff) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-BDR-09 | Bandarmology-Wyckoff | Fase mark-up: akumulasi + di atas MA200 + MA50 > MA200
-[R_BDR_09: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '10.0'^^xsd:double) (?e ex:jarakMA200Persen ?m) ge(?m, '0.0'^^xsd:double) (?e ex:selisihMA50MA200Persen ?s) ge(?s, '0.0'^^xsd:double) -> (?e rdf:type ex:FaseMarkUpWyckoff)]
+[R_BDR_09: (ex:Param_R_BDR_09_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_09_2 ex:nilaiParameter ?prm2) (ex:Param_R_BDR_09_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) (?e ex:jarakMA200Persen ?m) ge(?m, ?prm2) (?e ex:selisihMA50MA200Persen ?s) ge(?s, ?prm3) -> (?e rdf:type ex:FaseMarkUpWyckoff) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-BDR-10 | Bandarmology-Wyckoff | Fase distribusi: bandar jual saat RSI tinggi
-[R_BDR_10: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) (?e ex:rsi14 ?r) ge(?r, '65.0'^^xsd:double) -> (?e rdf:type ex:FaseDistribusiWyckoff)]
+[R_BDR_10: (ex:Param_R_BDR_10_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_10_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) (?e ex:rsi14 ?r) ge(?r, ?prm2) -> (?e rdf:type ex:FaseDistribusiWyckoff) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-BDR-11 | Bandarmology-Wyckoff | Fase mark-down: bandar jual + di bawah MA200
-[R_BDR_11: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) (?e ex:jarakMA200Persen ?m) lessThan(?m, '0.0'^^xsd:double) -> (?e rdf:type ex:FaseMarkDownWyckoff)]
+[R_BDR_11: (ex:Param_R_BDR_11_1 ex:nilaiParameter ?prm1) (ex:Param_R_BDR_11_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) (?e ex:jarakMA200Persen ?m) lessThan(?m, ?prm2) -> (?e rdf:type ex:FaseMarkDownWyckoff) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-BDR-12 | Bandarmology-Broker | Akumulator utama broker asing + akumulasi → akumulasi institusi asing
-[R_BDR_12: (?e ex:brokerAkumulatorUtama ?b) (?b rdf:type ex:BrokerAsing) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:AkumulasiInstitusiAsing)]
+[R_BDR_12: (?e ex:brokerAkumulatorUtama ?b) (?b rdf:type ex:BrokerAsing) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:AkumulasiInstitusiAsing) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-BDR-13 | Bandarmology-Broker | Pembeli utama broker ritel → waspada (exit liquidity)
-[R_BDR_13: (?e ex:brokerAkumulatorUtama ?b) (?b rdf:type ex:BrokerRitel) -> (?e rdf:type ex:AkumulasiDidominasiRitel)]
+[R_BDR_13: (?e ex:brokerAkumulatorUtama ?b) (?b rdf:type ex:BrokerRitel) -> (?e rdf:type ex:AkumulasiDidominasiRitel) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
-# R-SEN-01a | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [0.3, +inf) → skorSentimen 2
-[R_SEN_01a: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, '0.3'^^xsd:double) -> (?e ex:skorSentimen 2)]
+# R-SEN-01a | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [R_SEN_01_BATAS4, +inf) → skorSentimen 2
+[R_SEN_01a: (ex:Param_R_SEN_01_BATAS4 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, ?prm1) -> (?e ex:skorSentimen ?prm2)]
 
-# R-SEN-01b | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [0.1, 0.3) → skorSentimen 1
-[R_SEN_01b: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, '0.1'^^xsd:double) lessThan(?v, '0.3'^^xsd:double) -> (?e ex:skorSentimen 1)]
+# R-SEN-01b | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [R_SEN_01_BATAS3, R_SEN_01_BATAS4) → skorSentimen 1
+[R_SEN_01b: (ex:Param_R_SEN_01_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_01_BATAS4 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorSentimen ?prm3)]
 
-# R-SEN-01c | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [-0.1, 0.1) → skorSentimen 0
-[R_SEN_01c: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, '-0.1'^^xsd:double) lessThan(?v, '0.1'^^xsd:double) -> (?e ex:skorSentimen 0)]
+# R-SEN-01c | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [R_SEN_01_BATAS2, R_SEN_01_BATAS3) → skorSentimen 0
+[R_SEN_01c: (ex:Param_R_SEN_01_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_01_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_01c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorSentimen ?prm3)]
 
-# R-SEN-01d | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [-0.3, -0.1) → skorSentimen -1
-[R_SEN_01d: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, '-0.3'^^xsd:double) lessThan(?v, '-0.1'^^xsd:double) -> (?e ex:skorSentimen -1)]
+# R-SEN-01d | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [R_SEN_01_BATAS1, R_SEN_01_BATAS2) → skorSentimen -1
+[R_SEN_01d: (ex:Param_R_SEN_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_01_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_01d_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorSentimen ?prm3)]
 
-# R-SEN-01e | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [-inf, -0.3) → skorSentimen -2
-[R_SEN_01e: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) lessThan(?v, '-0.3'^^xsd:double) -> (?e ex:skorSentimen -2)]
+# R-SEN-01e | Sentimen | Poin sentimen emiten: skorSentimenEmiten ∈ [-inf, R_SEN_01_BATAS1) → skorSentimen -2
+[R_SEN_01e: (ex:Param_R_SEN_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_01e_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?v) lessThan(?v, ?prm1) -> (?e ex:skorSentimen ?prm2)]
 
 # R-SEN-02 | Sentimen | Sentimen positif ≥ 0,2
-[R_SEN_02: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?s) ge(?s, '0.2'^^xsd:double) -> (?e rdf:type ex:SentimenPositif)]
+[R_SEN_02: (ex:Param_R_SEN_02_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?s) ge(?s, ?prm1) -> (?e rdf:type ex:SentimenPositif) (?e ex:menerapkanPrinsip ex:PR_TETLOCK_MEDIA)]
 
 # R-SEN-03 | Sentimen | Sentimen negatif ≤ -0,2
-[R_SEN_03: (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?s) le(?s, '-0.2'^^xsd:double) -> (?e rdf:type ex:SentimenNegatif)]
+[R_SEN_03: (ex:Param_R_SEN_03_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorSentimenEmiten ?s) le(?s, ?prm1) -> (?e rdf:type ex:SentimenNegatif) (?e ex:menerapkanPrinsip ex:PR_TETLOCK_MEDIA)]
 
 # R-SEN-04 | Sentimen | Red flag: berita kredibel (≥0,8) bernada sangat negatif (≤ -0,4) dalam 180 hari
-[R_SEN_04: (?n rdf:type ex:Berita) (?n ex:tentangEmiten ?e) (?n ex:skorSentimenBerita ?s) le(?s, '-0.4'^^xsd:double) (?n ex:kredibilitasSumber ?c) ge(?c, '0.8'^^xsd:double) (?n ex:umurHari ?d) le(?d, 180) -> (?e rdf:type ex:RedFlagBerita) (?e ex:memilikiRedFlag ?n)]
+[R_SEN_04: (ex:Param_R_SEN_04_1 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_04_2 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_04_3 ex:nilaiParameter ?prm3) (?n rdf:type ex:Berita) (?n ex:tentangEmiten ?e) (?n ex:skorSentimenBerita ?s) le(?s, ?prm1) (?n ex:kredibilitasSumber ?c) ge(?c, ?prm2) (?n ex:umurHari ?d) le(?d, ?prm3) -> (?e rdf:type ex:RedFlagBerita) (?e ex:memilikiRedFlag ?n) (?e ex:menerapkanPrinsip ex:PR_HESTONSINHA_DECAY)]
 
-# R-SEN-05a | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [0.3, +inf) → poinSentimenSektor 2
-[R_SEN_05a: (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, '0.3'^^xsd:double) -> (?e ex:poinSentimenSektor 2)]
+# R-SEN-05a | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [R_SEN_05_BATAS4, +inf) → poinSentimenSektor 2
+[R_SEN_05a: (ex:Param_R_SEN_05_BATAS4 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_05a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, ?prm1) -> (?e ex:poinSentimenSektor ?prm2)]
 
-# R-SEN-05b | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [0.1, 0.3) → poinSentimenSektor 1
-[R_SEN_05b: (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, '0.1'^^xsd:double) lessThan(?v, '0.3'^^xsd:double) -> (?e ex:poinSentimenSektor 1)]
+# R-SEN-05b | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [R_SEN_05_BATAS3, R_SEN_05_BATAS4) → poinSentimenSektor 1
+[R_SEN_05b: (ex:Param_R_SEN_05_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_05_BATAS4 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_05b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinSentimenSektor ?prm3)]
 
-# R-SEN-05c | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [-0.1, 0.1) → poinSentimenSektor 0
-[R_SEN_05c: (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, '-0.1'^^xsd:double) lessThan(?v, '0.1'^^xsd:double) -> (?e ex:poinSentimenSektor 0)]
+# R-SEN-05c | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [R_SEN_05_BATAS2, R_SEN_05_BATAS3) → poinSentimenSektor 0
+[R_SEN_05c: (ex:Param_R_SEN_05_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_05_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_05c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinSentimenSektor ?prm3)]
 
-# R-SEN-05d | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [-0.3, -0.1) → poinSentimenSektor -1
-[R_SEN_05d: (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, '-0.3'^^xsd:double) lessThan(?v, '-0.1'^^xsd:double) -> (?e ex:poinSentimenSektor -1)]
+# R-SEN-05d | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [R_SEN_05_BATAS1, R_SEN_05_BATAS2) → poinSentimenSektor -1
+[R_SEN_05d: (ex:Param_R_SEN_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_05_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_SEN_05d_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinSentimenSektor ?prm3)]
 
-# R-SEN-05e | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [-inf, -0.3) → poinSentimenSektor -2
-[R_SEN_05e: (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) lessThan(?v, '-0.3'^^xsd:double) -> (?e ex:poinSentimenSektor -2)]
+# R-SEN-05e | Sentimen | Poin sentimen sektor: skorSentimenSektor ∈ [-inf, R_SEN_05_BATAS1) → poinSentimenSektor -2
+[R_SEN_05e: (ex:Param_R_SEN_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEN_05e_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:skorSentimenSektor ?v) lessThan(?v, ?prm1) -> (?e ex:poinSentimenSektor ?prm2)]
 
 # R-GEO-01 | Geopolitik | Peristiwa aktif bila dikonfirmasi berita kredibel (≥ 0,7) berumur ≤ 180 hari
-[R_GEO_01: (?n rdf:type ex:Berita) (?n ex:tentangPeristiwa ?ev) (?n ex:kredibilitasSumber ?c) ge(?c, '0.7'^^xsd:double) (?n ex:umurHari ?d) le(?d, 180) -> (?ev rdf:type ex:PeristiwaAktif)]
+[R_GEO_01: (ex:Param_R_GEO_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_GEO_01_2 ex:nilaiParameter ?prm2) (?n rdf:type ex:Berita) (?n ex:tentangPeristiwa ?ev) (?n ex:kredibilitasSumber ?c) ge(?c, ?prm1) (?n ex:umurHari ?d) le(?d, ?prm2) -> (?ev rdf:type ex:PeristiwaAktif) (?ev ex:menerapkanPrinsip ex:PR_HESTONSINHA_DECAY) (?ev ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-02 | Geopolitik | Kebijakan domestik yang masih berjalan selalu aktif
-[R_GEO_02: (?ev rdf:type ex:KebijakanDomestik) (?ev ex:statusKebijakanBerjalan 1) -> (?ev rdf:type ex:PeristiwaAktif)]
+[R_GEO_02: (ex:Param_R_GEO_02_1 ex:nilaiParameter ?prm1) (?ev rdf:type ex:KebijakanDomestik) (?ev ex:statusKebijakanBerjalan ?prm1) -> (?ev rdf:type ex:PeristiwaAktif) (?ev ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-03 | Geopolitik | Hop-1: peristiwa aktif memicu node transmisi
-[R_GEO_03: (?ev rdf:type ex:PeristiwaAktif) (?ev ex:memicuPergerakan ?m) -> (?m rdf:type ex:PergerakanAktif)]
+[R_GEO_03: (?ev rdf:type ex:PeristiwaAktif) (?ev ex:memicuPergerakan ?m) -> (?m rdf:type ex:PergerakanAktif) (?m ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-04 | Geopolitik | Hop-n: propagasi kausal antar node transmisi (multi-hop)
-[R_GEO_04: (?m rdf:type ex:PergerakanAktif) (?m ex:menyebabkan ?n) -> (?n rdf:type ex:PergerakanAktif)]
+[R_GEO_04: (?m rdf:type ex:PergerakanAktif) (?m ex:menyebabkan ?n) -> (?n rdf:type ex:PergerakanAktif) (?n ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-05 | Geopolitik | Provenans geopolitik: node yang dipicu peristiwa global aktif
-[R_GEO_05: (?ev rdf:type ex:PeristiwaAktif) (?ev rdf:type ex:PeristiwaGlobal) (?ev ex:memicuPergerakan ?m) -> (?m rdf:type ex:PergerakanGeopolitik)]
+[R_GEO_05: (?ev rdf:type ex:PeristiwaAktif) (?ev rdf:type ex:PeristiwaGlobal) (?ev ex:memicuPergerakan ?m) -> (?m rdf:type ex:PergerakanGeopolitik) (?m ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-06 | Geopolitik | Provenans geopolitik diturunkan sepanjang rantai kausal aktif
-[R_GEO_06: (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) (?m ex:menyebabkan ?n) -> (?n rdf:type ex:PergerakanGeopolitik)]
+[R_GEO_06: (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) (?m ex:menyebabkan ?n) -> (?n rdf:type ex:PergerakanGeopolitik) (?n ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-07 | Geopolitik | Tailwind sektor dari node aktif
 [R_GEO_07: (?m rdf:type ex:PergerakanAktif) (?m ex:menguntungkanSektor ?s) -> (?s ex:memilikiTailwind ?m)]
@@ -334,28 +334,28 @@
 [R_GEO_08: (?m rdf:type ex:PergerakanAktif) (?m ex:merugikanSektor ?s) -> (?s ex:memilikiHeadwind ?m)]
 
 # R-GEO-09 | Geopolitik | Peluang kontrarian (diskon teknikal/pasif)
-[R_GEO_09: (?m rdf:type ex:PergerakanAktif) (?m ex:menciptakanPeluangKontrarian ?s) -> (?s ex:memilikiPeluangKontrarian ?m) (?s rdf:type ex:SektorPeluangKontrarian)]
+[R_GEO_09: (?m rdf:type ex:PergerakanAktif) (?m ex:menciptakanPeluangKontrarian ?s) -> (?s ex:memilikiPeluangKontrarian ?m) (?s rdf:type ex:SektorPeluangKontrarian) (?s ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-10 | Geopolitik | Sektor diuntungkan geopolitik
-[R_GEO_10: (?s ex:memilikiTailwind ?m) (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) -> (?s rdf:type ex:SektorDiuntungkanGeopolitik)]
+[R_GEO_10: (?s ex:memilikiTailwind ?m) (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) -> (?s rdf:type ex:SektorDiuntungkanGeopolitik) (?s ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-11 | Geopolitik | Sektor dirugikan geopolitik
-[R_GEO_11: (?s ex:memilikiHeadwind ?m) (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) -> (?s rdf:type ex:SektorDirugikanGeopolitik)]
+[R_GEO_11: (?s ex:memilikiHeadwind ?m) (?m rdf:type ex:PergerakanGeopolitik) (?m rdf:type ex:PergerakanAktif) -> (?s rdf:type ex:SektorDirugikanGeopolitik) (?s ex:menerapkanPrinsip ex:PR_CI_GPR)]
 
 # R-GEO-12 | Geopolitik→Emiten | Routing ke emiten: komoditas pendapatan naik
-[R_GEO_12: (?m rdf:type ex:PergerakanAktif) (?m ex:menaikkanHargaKomoditas ?k) (?e ex:eksposurKomoditasPendapatan ?k) -> (?e ex:diuntungkanOleh ?m) (?e rdf:type ex:PenerimaManfaatKomoditas)]
+[R_GEO_12: (?m rdf:type ex:PergerakanAktif) (?m ex:menaikkanHargaKomoditas ?k) (?e ex:eksposurKomoditasPendapatan ?k) -> (?e ex:diuntungkanOleh ?m) (?e rdf:type ex:PenerimaManfaatKomoditas) (?e ex:menerapkanPrinsip ex:PR_DALIO_MESIN)]
 
 # R-GEO-13 | Geopolitik→Emiten | Routing ke emiten: komoditas biaya naik
-[R_GEO_13: (?m rdf:type ex:PergerakanAktif) (?m ex:menaikkanHargaKomoditas ?k) (?e ex:eksposurKomoditasBiaya ?k) -> (?e ex:ditekanOleh ?m) (?e rdf:type ex:KorbanKenaikanKomoditas)]
+[R_GEO_13: (?m rdf:type ex:PergerakanAktif) (?m ex:menaikkanHargaKomoditas ?k) (?e ex:eksposurKomoditasBiaya ?k) -> (?e ex:ditekanOleh ?m) (?e rdf:type ex:KorbanKenaikanKomoditas) (?e ex:menerapkanPrinsip ex:PR_DALIO_MESIN)]
 
 # R-GEO-14 | Geopolitik→Emiten | Routing ke emiten: komoditas pendapatan turun
 [R_GEO_14: (?m rdf:type ex:PergerakanAktif) (?m ex:menurunkanHargaKomoditas ?k) (?e ex:eksposurKomoditasPendapatan ?k) -> (?e ex:ditekanOleh ?m)]
 
 # R-GEO-15 | Geopolitik→Emiten | Keputusan penyedia indeks aktif → risiko outflow pasif konstituen
-[R_GEO_15: (?ev rdf:type ex:KeputusanPenyediaIndeks) (?ev rdf:type ex:PeristiwaAktif) (?ev ex:berdampakPadaIndeks ?i) (?e ex:anggotaIndeks ?i) -> (?e rdf:type ex:RisikoOutflowPasif)]
+[R_GEO_15: (?ev rdf:type ex:KeputusanPenyediaIndeks) (?ev rdf:type ex:PeristiwaAktif) (?ev ex:berdampakPadaIndeks ?i) (?e ex:anggotaIndeks ?i) -> (?e rdf:type ex:RisikoOutflowPasif) (?e ex:menerapkanPrinsip ex:PR_GREENBLATT_KATALIS)]
 
 # R-SKN-01 | Skenario | Skenario aktif dipilih (statusAktif = 1)
-[R_SKN_01: (?sc rdf:type ex:Skenario) (?sc ex:statusAktif 1) -> (?sc rdf:type ex:SkenarioAktif)]
+[R_SKN_01: (ex:Param_R_SKN_01_1 ex:nilaiParameter ?prm1) (?sc rdf:type ex:Skenario) (?sc ex:statusAktif ?prm1) -> (?sc rdf:type ex:SkenarioAktif) (?sc ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-SEK-01a | Makro-Geopolitik | Skor makro-geo bagian A = Σ sensitivitas × arah (faktor 1-6: energi, USD, suku bunga, inflasi, emas, logam/China)
 [R_SEK_01a: (?a rdf:type ex:PenilaianSektor) (?a ex:menilaiSektor ?s) (?a ex:dibawahSkenario ?sc) (?s ex:sensEnergi ?x0) (?sc ex:arahEnergi ?y0) product(?x0, ?y0, ?p0) (?s ex:sensUSD ?x1) (?sc ex:arahUSD ?y1) product(?x1, ?y1, ?p1) (?s ex:sensSukuBunga ?x2) (?sc ex:arahSukuBunga ?y2) product(?x2, ?y2, ?p2) (?s ex:sensInflasi ?x3) (?sc ex:arahInflasi ?y3) product(?x3, ?y3, ?p3) (?s ex:sensEmas ?x4) (?sc ex:arahEmas ?y4) product(?x4, ?y4, ?p4) (?s ex:sensLogamChina ?x5) (?sc ex:arahLogamChina ?y5) product(?x5, ?y5, ?p5) sum(?p0, ?p1, ?_t1) sum(?_t1, ?p2, ?_t2) sum(?_t2, ?p3, ?_t3) sum(?_t3, ?p4, ?_t4) sum(?_t4, ?p5, ?t) -> (?a ex:skorMakroGeoA ?t)]
@@ -369,35 +369,35 @@
 # R-SEK-02 | Fundamental-Sektor | Rasio valuasi sektor = PER / PER 5 th
 [R_SEK_02: (?s rdf:type ex:Sektor) (?s ex:perSektor ?p) (?s ex:per5TahunSektor ?q) quotient(?p, ?q, ?r) -> (?s ex:rasioValuasiSektor ?r)]
 
-# R-SEK-03a | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [-inf, 0.6) → skorValuasiSektor 3 SektorMurahHistoris
-[R_SEK_03a: (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) lessThan(?v, '0.6'^^xsd:double) -> (?e ex:skorValuasiSektor 3) (?e rdf:type ex:SektorMurahHistoris)]
+# R-SEK-03a | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [-inf, R_SEK_03_BATAS1) → skorValuasiSektor 3 SektorMurahHistoris
+[R_SEK_03a: (ex:Param_R_SEK_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_03a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) lessThan(?v, ?prm1) -> (?e ex:skorValuasiSektor ?prm2) (?e rdf:type ex:SektorMurahHistoris) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
-# R-SEK-03b | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [0.6, 0.85) → skorValuasiSektor 2 SektorMurahHistoris
-[R_SEK_03b: (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, '0.6'^^xsd:double) lessThan(?v, '0.85'^^xsd:double) -> (?e ex:skorValuasiSektor 2) (?e rdf:type ex:SektorMurahHistoris)]
+# R-SEK-03b | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [R_SEK_03_BATAS1, R_SEK_03_BATAS2) → skorValuasiSektor 2 SektorMurahHistoris
+[R_SEK_03b: (ex:Param_R_SEK_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_03_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_SEK_03b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorValuasiSektor ?prm3) (?e rdf:type ex:SektorMurahHistoris) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
 
-# R-SEK-03c | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [0.85, 1.1) → skorValuasiSektor 1
-[R_SEK_03c: (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, '0.85'^^xsd:double) lessThan(?v, '1.1'^^xsd:double) -> (?e ex:skorValuasiSektor 1)]
+# R-SEK-03c | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [R_SEK_03_BATAS2, R_SEK_03_BATAS3) → skorValuasiSektor 1
+[R_SEK_03c: (ex:Param_R_SEK_03_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_03_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_SEK_03c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorValuasiSektor ?prm3)]
 
-# R-SEK-03d | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [1.1, +inf) → skorValuasiSektor 0
-[R_SEK_03d: (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, '1.1'^^xsd:double) -> (?e ex:skorValuasiSektor 0)]
+# R-SEK-03d | Fundamental-Sektor | Skor valuasi sektor: rasioValuasiSektor ∈ [R_SEK_03_BATAS3, +inf) → skorValuasiSektor 0
+[R_SEK_03d: (ex:Param_R_SEK_03_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_03d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:rasioValuasiSektor ?v) ge(?v, ?prm1) -> (?e ex:skorValuasiSektor ?prm2)]
 
 # R-SEK-04 | Tema Struktural | Skor tema tertimbang = tema × 2
-[R_SEK_04: (?s rdf:type ex:Sektor) (?s ex:skorTemaStruktural ?t) product(?t, 2, ?w) -> (?s ex:skorTemaTertimbang ?w)]
+[R_SEK_04: (ex:Param_R_SEK_04_1 ex:nilaiParameter ?prm1) (?s rdf:type ex:Sektor) (?s ex:skorTemaStruktural ?t) product(?t, ?prm1, ?w) -> (?s ex:skorTemaTertimbang ?w)]
 
 # R-SEK-05 | Tema Struktural | Sektor didukung tema (skor ≥ 2)
-[R_SEK_05: (?s rdf:type ex:Sektor) (?s ex:skorTemaStruktural ?t) ge(?t, 2) -> (?s rdf:type ex:SektorDidukungTema)]
+[R_SEK_05: (ex:Param_R_SEK_05_1 ex:nilaiParameter ?prm1) (?s rdf:type ex:Sektor) (?s ex:skorTemaStruktural ?t) ge(?t, ?prm1) -> (?s rdf:type ex:SektorDidukungTema) (?s ex:menerapkanPrinsip ex:PR_TIMOTHY_INDUSTRI)]
 
-# R-SEK-06a | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [1.0, +inf) → poinAliranAsing 2
-[R_SEK_06a: (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, '1.0'^^xsd:double) -> (?e ex:poinAliranAsing 2)]
+# R-SEK-06a | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [R_SEK_06_BATAS3, +inf) → poinAliranAsing 2
+[R_SEK_06a: (ex:Param_R_SEK_06_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_06a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, ?prm1) -> (?e ex:poinAliranAsing ?prm2)]
 
-# R-SEK-06b | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [0.0, 1.0) → poinAliranAsing 1
-[R_SEK_06b: (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, '0.0'^^xsd:double) lessThan(?v, '1.0'^^xsd:double) -> (?e ex:poinAliranAsing 1)]
+# R-SEK-06b | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [R_SEK_06_BATAS2, R_SEK_06_BATAS3) → poinAliranAsing 1
+[R_SEK_06b: (ex:Param_R_SEK_06_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_06_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_SEK_06b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAliranAsing ?prm3)]
 
-# R-SEK-06c | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [-5.0, 0.0) → poinAliranAsing 0
-[R_SEK_06c: (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, '-5.0'^^xsd:double) lessThan(?v, '0.0'^^xsd:double) -> (?e ex:poinAliranAsing 0)]
+# R-SEK-06c | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [R_SEK_06_BATAS1, R_SEK_06_BATAS2) → poinAliranAsing 0
+[R_SEK_06c: (ex:Param_R_SEK_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_06_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_SEK_06c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinAliranAsing ?prm3)]
 
-# R-SEK-06d | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [-inf, -5.0) → poinAliranAsing -1
-[R_SEK_06d: (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) lessThan(?v, '-5.0'^^xsd:double) -> (?e ex:poinAliranAsing -1)]
+# R-SEK-06d | Bandarmology-Sektor | Poin aliran asing sektor 3 bulan: aliranAsing3BulanT ∈ [-inf, R_SEK_06_BATAS1) → poinAliranAsing -1
+[R_SEK_06d: (ex:Param_R_SEK_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_SEK_06d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Sektor) (?e ex:aliranAsing3BulanT ?v) lessThan(?v, ?prm1) -> (?e ex:poinAliranAsing ?prm2)]
 
 # R-ROT-EarlyCycle | Rotasi Sektor | Skor rotasi bila skenario berada di Fase_EarlyCycle
 [R_ROT_EarlyCycle: (?a rdf:type ex:PenilaianSektor) (?a ex:dibawahSkenario ?sc) (?sc ex:faseSiklus ex:Fase_EarlyCycle) (?a ex:menilaiSektor ?s) (?s ex:skorFaseEarly ?v) -> (?a ex:skorRotasi ?v)]
@@ -415,139 +415,139 @@
 [R_SEK_07: (?a rdf:type ex:PenilaianSektor) (?a ex:menilaiSektor ?s) (?a ex:skorMakroGeo ?m) (?a ex:skorRotasi ?r) (?s ex:skorValuasiSektor ?v) (?s ex:skorTemaTertimbang ?t) (?s ex:poinSentimenSektor ?n) (?s ex:poinAliranAsing ?f) sum(?m, ?r, ?_t1) sum(?_t1, ?v, ?_t2) sum(?_t2, ?t, ?_t3) sum(?_t3, ?n, ?_t4) sum(?_t4, ?f, ?o) -> (?a ex:skorOutlook ?o)]
 
 # R-SEK-08a | Integrasi | Kelas penilaian PenilaianBullishKuat
-[R_SEK_08a: (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, 12) -> (?a rdf:type ex:PenilaianBullishKuat)]
+[R_SEK_08a: (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm1) (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, ?prm1) -> (?a rdf:type ex:PenilaianBullishKuat) (?a ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-08b | Integrasi | Kelas penilaian PenilaianBullishModerat
-[R_SEK_08b: (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, 7) lessThan(?o, 12) -> (?a rdf:type ex:PenilaianBullishModerat)]
+[R_SEK_08b: (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm2) (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?a rdf:type ex:PenilaianBullishModerat) (?a ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-08c | Integrasi | Kelas penilaian PenilaianNetral
-[R_SEK_08c: (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, 2) lessThan(?o, 7) -> (?a rdf:type ex:PenilaianNetral)]
+[R_SEK_08c: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm2) (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?a rdf:type ex:PenilaianNetral) (?a ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-08d | Integrasi | Kelas penilaian PenilaianBearish
-[R_SEK_08d: (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) lessThan(?o, 2) -> (?a rdf:type ex:PenilaianBearish)]
+[R_SEK_08d: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (?a rdf:type ex:PenilaianSektor) (?a ex:skorOutlook ?o) lessThan(?o, ?prm1) -> (?a rdf:type ex:PenilaianBearish) (?a ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-09 | Skenario | Penilaian di skenario aktif
-[R_SEK_09: (?a rdf:type ex:PenilaianSektor) (?a ex:dibawahSkenario ?sc) (?sc rdf:type ex:SkenarioAktif) -> (?a rdf:type ex:PenilaianAktif)]
+[R_SEK_09: (?a rdf:type ex:PenilaianSektor) (?a ex:dibawahSkenario ?sc) (?sc rdf:type ex:SkenarioAktif) -> (?a rdf:type ex:PenilaianAktif) (?a ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-SEK-10 | Skenario | Skor outlook sektor mengikuti skenario aktif
 [R_SEK_10: (?a rdf:type ex:PenilaianAktif) (?a ex:menilaiSektor ?s) (?a ex:skorOutlook ?o) -> (?s ex:skorOutlookAktif ?o)]
 
 # R-SEK-11 | Rotasi Sektor | Sektor favorit fase siklus (rotasi ≥ 2 di skenario aktif)
-[R_SEK_11: (?a rdf:type ex:PenilaianAktif) (?a ex:menilaiSektor ?s) (?a ex:skorRotasi ?r) ge(?r, 2) -> (?s rdf:type ex:SektorFavoritSiklus)]
+[R_SEK_11: (ex:Param_R_SEK_11_1 ex:nilaiParameter ?prm1) (?a rdf:type ex:PenilaianAktif) (?a ex:menilaiSektor ?s) (?a ex:skorRotasi ?r) ge(?r, ?prm1) -> (?s rdf:type ex:SektorFavoritSiklus) (?s ex:menerapkanPrinsip ex:PR_STOVALL_ROTASI)]
 
 # R-SEK-12a | Prediksi Sektor | PREDIKSI 1-3 TH: SektorBullishKuat
-[R_SEK_12a: (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, 12) -> (?s rdf:type ex:SektorBullishKuat)]
+[R_SEK_12a: (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm1) (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) -> (?s rdf:type ex:SektorBullishKuat) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-12b | Prediksi Sektor | PREDIKSI 1-3 TH: SektorBullishModerat
-[R_SEK_12b: (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, 7) lessThan(?o, 12) -> (?s rdf:type ex:SektorBullishModerat)]
+[R_SEK_12b: (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm2) (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?s rdf:type ex:SektorBullishModerat) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-12c | Prediksi Sektor | PREDIKSI 1-3 TH: SektorNetral
-[R_SEK_12c: (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, 2) lessThan(?o, 7) -> (?s rdf:type ex:SektorNetral)]
+[R_SEK_12c: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm2) (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?s rdf:type ex:SektorNetral) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-12d | Prediksi Sektor | PREDIKSI 1-3 TH: SektorBearish
-[R_SEK_12d: (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) lessThan(?o, 2) -> (?s rdf:type ex:SektorBearish)]
+[R_SEK_12d: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (?s rdf:type ex:Sektor) (?s ex:skorOutlookAktif ?o) lessThan(?o, ?prm1) -> (?s rdf:type ex:SektorBearish) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-13a | Prediksi Sektor | Bullish kuat ⊂ bullish
-[R_SEK_13a: (?s rdf:type ex:SektorBullishKuat) -> (?s rdf:type ex:SektorBullish)]
+[R_SEK_13a: (?s rdf:type ex:SektorBullishKuat) -> (?s rdf:type ex:SektorBullish) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-13b | Prediksi Sektor | Bullish moderat ⊂ bullish
-[R_SEK_13b: (?s rdf:type ex:SektorBullishModerat) -> (?s rdf:type ex:SektorBullish)]
+[R_SEK_13b: (?s rdf:type ex:SektorBullishModerat) -> (?s rdf:type ex:SektorBullish) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-SEK-14 | Prediksi Sektor | Keyakinan tinggi: bullish + preseden historis + tema struktural (konfluensi)
-[R_SEK_14: (?s rdf:type ex:SektorBullish) (?s rdf:type ex:SektorPresedenHistoris) (?s rdf:type ex:SektorDidukungTema) -> (?s rdf:type ex:SektorKeyakinanTinggi)]
+[R_SEK_14: (?s rdf:type ex:SektorBullish) (?s rdf:type ex:SektorPresedenHistoris) (?s rdf:type ex:SektorDidukungTema) -> (?s rdf:type ex:SektorKeyakinanTinggi) (?s ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-CBR-01 | Case-Based Reasoning | Skor kemiripan = 20 - Σ bobot × |fitur skenario - fitur kasus| (bobot Fed, minyak, USD = 2)
-[R_CBR_01: (?sc rdf:type ex:SkenarioAktif) (?p rdf:type ex:PeriodeHistoris) (?sc ex:cbrFed ?a0) (?p ex:cbrFed ?b0) difference(?a0, ?b0, ?d0) product(?d0, -1, ?_t1) max(?d0, ?_t1, ?g0) product(?g0, 2, ?w0) (?sc ex:cbrMinyak ?a1) (?p ex:cbrMinyak ?b1) difference(?a1, ?b1, ?d1) product(?d1, -1, ?_t2) max(?d1, ?_t2, ?g1) product(?g1, 2, ?w1) (?sc ex:cbrUSD ?a2) (?p ex:cbrUSD ?b2) difference(?a2, ?b2, ?d2) product(?d2, -1, ?_t3) max(?d2, ?_t3, ?g2) product(?g2, 2, ?w2) (?sc ex:cbrRiskOff ?a3) (?p ex:cbrRiskOff ?b3) difference(?a3, ?b3, ?d3) product(?d3, -1, ?_t4) max(?d3, ?_t4, ?g3) product(?g3, 1, ?w3) (?sc ex:cbrKomoditas ?a4) (?p ex:cbrKomoditas ?b4) difference(?a4, ?b4, ?d4) product(?d4, -1, ?_t5) max(?d4, ?_t5, ?g4) product(?g4, 1, ?w4) (?sc ex:cbrInflasi ?a5) (?p ex:cbrInflasi ?b5) difference(?a5, ?b5, ?d5) product(?d5, -1, ?_t6) max(?d5, ?_t6, ?g5) product(?g5, 1, ?w5) sum(?w0, ?w1, ?_t7) sum(?_t7, ?w2, ?_t8) sum(?_t8, ?w3, ?_t9) sum(?_t9, ?w4, ?_t10) sum(?_t10, ?w5, ?dist) difference(20, ?dist, ?sim) -> (?p ex:skorKemiripan ?sim)]
+[R_CBR_01: (ex:Param_R_CBR_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_CBR_01_2 ex:nilaiParameter ?prm2) (ex:Param_R_CBR_01_3 ex:nilaiParameter ?prm3) (ex:Param_R_CBR_01_4 ex:nilaiParameter ?prm4) (ex:Param_R_CBR_01_5 ex:nilaiParameter ?prm5) (ex:Param_R_CBR_01_6 ex:nilaiParameter ?prm6) (ex:Param_R_CBR_01_7 ex:nilaiParameter ?prm7) (?sc rdf:type ex:SkenarioAktif) (?p rdf:type ex:PeriodeHistoris) (?sc ex:cbrFed ?a0) (?p ex:cbrFed ?b0) difference(?a0, ?b0, ?d0) product(?d0, -1, ?_t1) max(?d0, ?_t1, ?g0) product(?g0, ?prm1, ?w0) (?sc ex:cbrMinyak ?a1) (?p ex:cbrMinyak ?b1) difference(?a1, ?b1, ?d1) product(?d1, -1, ?_t2) max(?d1, ?_t2, ?g1) product(?g1, ?prm2, ?w1) (?sc ex:cbrUSD ?a2) (?p ex:cbrUSD ?b2) difference(?a2, ?b2, ?d2) product(?d2, -1, ?_t3) max(?d2, ?_t3, ?g2) product(?g2, ?prm3, ?w2) (?sc ex:cbrRiskOff ?a3) (?p ex:cbrRiskOff ?b3) difference(?a3, ?b3, ?d3) product(?d3, -1, ?_t4) max(?d3, ?_t4, ?g3) product(?g3, ?prm4, ?w3) (?sc ex:cbrKomoditas ?a4) (?p ex:cbrKomoditas ?b4) difference(?a4, ?b4, ?d4) product(?d4, -1, ?_t5) max(?d4, ?_t5, ?g4) product(?g4, ?prm5, ?w4) (?sc ex:cbrInflasi ?a5) (?p ex:cbrInflasi ?b5) difference(?a5, ?b5, ?d5) product(?d5, -1, ?_t6) max(?d5, ?_t6, ?g5) product(?g5, ?prm6, ?w5) sum(?w0, ?w1, ?_t7) sum(?_t7, ?w2, ?_t8) sum(?_t8, ?w3, ?_t9) sum(?_t9, ?w4, ?_t10) sum(?_t10, ?w5, ?dist) difference(?prm7, ?dist, ?sim) -> (?p ex:skorKemiripan ?sim)]
 
 # R-CBR-02 | Case-Based Reasoning | Periode analog bila kemiripan ≥ 13
-[R_CBR_02: (?sc rdf:type ex:SkenarioAktif) (?p rdf:type ex:PeriodeHistoris) (?p ex:skorKemiripan ?k) ge(?k, 13) -> (?p rdf:type ex:PeriodeAnalog) (?sc ex:analogDengan ?p)]
+[R_CBR_02: (ex:Param_R_CBR_02_1 ex:nilaiParameter ?prm1) (?sc rdf:type ex:SkenarioAktif) (?p rdf:type ex:PeriodeHistoris) (?p ex:skorKemiripan ?k) ge(?k, ?prm1) -> (?p rdf:type ex:PeriodeAnalog) (?sc ex:analogDengan ?p) (?p ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-CBR-03 | Case-Based Reasoning | Sektor pemenang periode analog → preseden historis
-[R_CBR_03: (?p rdf:type ex:PeriodeAnalog) (?p ex:unggulPadaPeriode ?s) -> (?s rdf:type ex:SektorPresedenHistoris) (?s ex:memilikiPreseden ?p)]
+[R_CBR_03: (?p rdf:type ex:PeriodeAnalog) (?p ex:unggulPadaPeriode ?s) -> (?s rdf:type ex:SektorPresedenHistoris) (?s ex:memilikiPreseden ?p) (?s ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-EMT-01a | Integrasi | Kontribusi outlook sektor ke emiten = 4
-[R_EMT_01a: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, 12) -> (?e ex:skorKontribusiSektor 4)]
+[R_EMT_01a: (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) -> (?e ex:skorKontribusiSektor ?prm2)]
 
 # R-EMT-01b | Integrasi | Kontribusi outlook sektor ke emiten = 2
-[R_EMT_01b: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, 7) lessThan(?o, 12) -> (?e ex:skorKontribusiSektor 2)]
+[R_EMT_01b: (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_EMT_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?e ex:skorKontribusiSektor ?prm3)]
 
 # R-EMT-01c | Integrasi | Kontribusi outlook sektor ke emiten = 0
-[R_EMT_01c: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, 2) lessThan(?o, 7) -> (?e ex:skorKontribusiSektor 0)]
+[R_EMT_01c: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_OUTLOOK_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_EMT_01c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) ge(?o, ?prm1) lessThan(?o, ?prm2) -> (?e ex:skorKontribusiSektor ?prm3)]
 
 # R-EMT-01d | Integrasi | Kontribusi outlook sektor ke emiten = -3
-[R_EMT_01d: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) lessThan(?o, 2) -> (?e ex:skorKontribusiSektor -3)]
+[R_EMT_01d: (ex:Param_R_OUTLOOK_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_01d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorOutlookAktif ?o) lessThan(?o, ?prm1) -> (?e ex:skorKontribusiSektor ?prm2)]
 
-# R-EMT-02a | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [100.0, +inf) → poinLikuiditas 2
-[R_EMT_02a: (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) ge(?v, '100.0'^^xsd:double) -> (?e ex:poinLikuiditas 2)]
+# R-EMT-02a | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [R_EMT_02_BATAS2, +inf) → poinLikuiditas 2
+[R_EMT_02a: (ex:Param_R_EMT_02_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) ge(?v, ?prm1) -> (?e ex:poinLikuiditas ?prm2)]
 
-# R-EMT-02b | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [20.0, 100.0) → poinLikuiditas 1
-[R_EMT_02b: (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) ge(?v, '20.0'^^xsd:double) lessThan(?v, '100.0'^^xsd:double) -> (?e ex:poinLikuiditas 1)]
+# R-EMT-02b | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [R_EMT_02_BATAS1, R_EMT_02_BATAS2) → poinLikuiditas 1
+[R_EMT_02b: (ex:Param_R_EMT_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_02_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_EMT_02b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinLikuiditas ?prm3)]
 
-# R-EMT-02c | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [-inf, 20.0) → poinLikuiditas 0
-[R_EMT_02c: (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) lessThan(?v, '20.0'^^xsd:double) -> (?e ex:poinLikuiditas 0)]
+# R-EMT-02c | Likuiditas | Poin likuiditas (nilai transaksi harian): likuiditasHarianM ∈ [-inf, R_EMT_02_BATAS1) → poinLikuiditas 0
+[R_EMT_02c: (ex:Param_R_EMT_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_02c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:likuiditasHarianM ?v) lessThan(?v, ?prm1) -> (?e ex:poinLikuiditas ?prm2)]
 
 # R-EMT-03 | Integrasi | SKOR TOTAL EMITEN = fundamental + valuasi + teknikal + bandar + sentimen + sektor + risiko + likuiditas
 [R_EMT_03: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?a) (?e ex:skorValuasi ?b) (?e ex:skorTeknikal ?c) (?e ex:skorBandar ?d) (?e ex:skorSentimen ?f) (?e ex:skorKontribusiSektor ?g) (?e ex:penaltiRisiko ?h) (?e ex:poinLikuiditas ?i) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?_t2) sum(?_t2, ?d, ?_t3) sum(?_t3, ?f, ?_t4) sum(?_t4, ?g, ?_t5) sum(?_t5, ?h, ?_t6) sum(?_t6, ?i, ?t) -> (?e ex:skorTotalEmiten ?t)]
 
 # R-EMT-04 | Integrasi | Kandidat top pick: skor total ≥ 21 di sektor bullish
-[R_EMT_04: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorBullish) (?e ex:skorTotalEmiten ?t) ge(?t, 21) -> (?e rdf:type ex:KandidatTopPick) (?s ex:topPickSektor ?e)]
+[R_EMT_04: (ex:Param_R_EMT_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorBullish) (?e ex:skorTotalEmiten ?t) ge(?t, ?prm1) -> (?e rdf:type ex:KandidatTopPick) (?s ex:topPickSektor ?e) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-EMT-05 | Integrasi | Watchlist: skor total 16-20 di sektor bullish
-[R_EMT_05: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorBullish) (?e ex:skorTotalEmiten ?t) ge(?t, 16) lessThan(?t, 21) -> (?e rdf:type ex:KandidatWatchlist) (?s ex:watchlistSektor ?e)]
+[R_EMT_05: (ex:Param_R_EMT_05_1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_05_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorBullish) (?e ex:skorTotalEmiten ?t) ge(?t, ?prm1) lessThan(?t, ?prm2) -> (?e rdf:type ex:KandidatWatchlist) (?s ex:watchlistSektor ?e) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-EMT-06 | Integrasi | Keyakinan tinggi: top pick + akumulasi bandar + fundamental kuat
-[R_EMT_06: (?e rdf:type ex:KandidatTopPick) (?e rdf:type ex:AkumulasiBandar) (?e rdf:type ex:FundamentalKuat) -> (?e rdf:type ex:KeyakinanTinggi)]
+[R_EMT_06: (?e rdf:type ex:KandidatTopPick) (?e rdf:type ex:AkumulasiBandar) (?e rdf:type ex:FundamentalKuat) -> (?e rdf:type ex:KeyakinanTinggi) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-EMT-07 | Peringatan | Value trap: murah tetapi fundamental lemah & downtrend
-[R_EMT_07: (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) ge(?v, 2) (?e rdf:type ex:FundamentalLemah) (?e ex:jarakMA200Persen ?m) lessThan(?m, '0.0'^^xsd:double) -> (?e rdf:type ex:ValueTrap)]
+[R_EMT_07: (ex:Param_R_EMT_07_1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_07_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) ge(?v, ?prm1) (?e rdf:type ex:FundamentalLemah) (?e ex:jarakMA200Persen ?m) lessThan(?m, ?prm2) -> (?e rdf:type ex:ValueTrap) (?e ex:menerapkanPrinsip ex:PR_LKH_LABA)]
 
 # R-EMT-08 | Integrasi | Defensif berkualitas: sektor defensif + fundamental kuat + zona aman + yield ≥ 4%
-[R_EMT_08: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorDefensif) (?e rdf:type ex:FundamentalKuat) (?e ex:penaltiRisiko ?p) equal(?p, 0) (?e ex:dividendYield ?y) ge(?y, '4.0'^^xsd:double) -> (?e rdf:type ex:DefensifBerkualitas)]
+[R_EMT_08: (ex:Param_R_EMT_08_1 ex:nilaiParameter ?prm1) (ex:Param_R_EMT_08_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorDefensif) (?e rdf:type ex:FundamentalKuat) (?e ex:penaltiRisiko ?p) equal(?p, ?prm1) (?e ex:dividendYield ?y) ge(?y, ?prm2) -> (?e rdf:type ex:DefensifBerkualitas) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
 
 # R-SIG-01 | Quant Trade | ATR rupiah = harga × ATR% / 100
-[R_SIG_01: (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?h) (?e ex:atrPersen ?a) product(?h, ?a, ?x) quotient(?x, '100.0'^^xsd:double, ?r) -> (?e ex:atrRupiah ?r)]
+[R_SIG_01: (ex:Param_R_SIG_01_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?h) (?e ex:atrPersen ?a) product(?h, ?a, ?x) quotient(?x, ?prm1, ?r) -> (?e ex:atrRupiah ?r)]
 
 # R-SIG-02 | Quant Trade | Sinyal entry: teknikal ≥ 5, bandar ≥ 3, RSI < 70
-[R_SIG_02: (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?t) ge(?t, 5) (?e ex:skorBandar ?b) ge(?b, 3) (?e ex:rsi14 ?r) lessThan(?r, '70.0'^^xsd:double) -> (?e rdf:type ex:SinyalEntry)]
+[R_SIG_02: (ex:Param_R_SIG_02_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_02_2 ex:nilaiParameter ?prm2) (ex:Param_R_SIG_02_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?t) ge(?t, ?prm1) (?e ex:skorBandar ?b) ge(?b, ?prm2) (?e ex:rsi14 ?r) lessThan(?r, ?prm3) -> (?e rdf:type ex:SinyalEntry) (?e ex:menerapkanPrinsip ex:PR_ANDY_TEKNIKAL)]
 
 # R-SIG-03 | Quant Trade | Buy on weakness: fundamental kuat, pullback dalam uptrend, RSI < 50, acc/dist ≥ 10
-[R_SIG_03: (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:PullbackDalamUptrend) (?e ex:rsi14 ?r) lessThan(?r, '50.0'^^xsd:double) (?e ex:skorAccDistBroker ?a) ge(?a, '10.0'^^xsd:double) -> (?e rdf:type ex:SinyalBuyOnWeakness)]
+[R_SIG_03: (ex:Param_R_SIG_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_03_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:PullbackDalamUptrend) (?e ex:rsi14 ?r) lessThan(?r, ?prm1) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm2) -> (?e rdf:type ex:SinyalBuyOnWeakness) (?e ex:menerapkanPrinsip ex:PR_ELLEN_BLUECHIP)]
 
 # R-SIG-04 | Quant Trade | Buy on weakness kontrarian: fundamental kuat + undervalued + akumulasi tersembunyi + tanpa penalti risiko
-[R_SIG_04: (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e rdf:type ex:AkumulasiTersembunyi) (?e ex:penaltiRisiko ?p) equal(?p, 0) -> (?e rdf:type ex:SinyalBuyOnWeakness)]
+[R_SIG_04: (ex:Param_R_SIG_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e rdf:type ex:AkumulasiTersembunyi) (?e ex:penaltiRisiko ?p) equal(?p, ?prm1) -> (?e rdf:type ex:SinyalBuyOnWeakness) (?e ex:menerapkanPrinsip ex:PR_TEMPLETON_PESIMISME)]
 
 # R-SIG-05 | Quant Trade | Stop loss & take profit untuk sinyal entry (SL = H - 2×ATR, TP = H + 3×ATR)
-[R_SIG_05: (?e rdf:type ex:SinyalEntry) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, '2.0'^^xsd:double, ?a2) product(?a, '3.0'^^xsd:double, ?a3) difference(?h, ?a2, ?sl) sum(?h, ?a3, ?tp) -> (?e ex:hargaStopLoss ?sl) (?e ex:hargaTakeProfit ?tp)]
+[R_SIG_05: (ex:Param_R_SIG_05_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_05_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:SinyalEntry) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, ?prm1, ?a2) product(?a, ?prm2, ?a3) difference(?h, ?a2, ?sl) sum(?h, ?a3, ?tp) -> (?e ex:hargaStopLoss ?sl) (?e ex:hargaTakeProfit ?tp)]
 
 # R-SIG-06 | Quant Trade | Stop loss & take profit untuk buy on weakness
-[R_SIG_06: (?e rdf:type ex:SinyalBuyOnWeakness) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, '2.0'^^xsd:double, ?a2) product(?a, '3.0'^^xsd:double, ?a3) difference(?h, ?a2, ?sl) sum(?h, ?a3, ?tp) -> (?e ex:hargaStopLoss ?sl) (?e ex:hargaTakeProfit ?tp)]
+[R_SIG_06: (ex:Param_R_SIG_06_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_06_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:SinyalBuyOnWeakness) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, ?prm1, ?a2) product(?a, ?prm2, ?a3) difference(?h, ?a2, ?sl) sum(?h, ?a3, ?tp) -> (?e ex:hargaStopLoss ?sl) (?e ex:hargaTakeProfit ?tp)]
 
 # R-SIG-07 | Quant Trade | Exit/take profit: overbought + distribusi
-[R_SIG_07: (?e rdf:type ex:Overbought) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) -> (?e rdf:type ex:SinyalExit)]
+[R_SIG_07: (ex:Param_R_SIG_07_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Overbought) (?e ex:skorAccDistBroker ?a) le(?a, ?prm1) -> (?e rdf:type ex:SinyalExit) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-SIG-08 | Quant Trade | Exit: konfirmasi pola bearish + asing distribusi
-[R_SIG_08: (?e rdf:type ex:KonfirmasiPolaBearish) (?e rdf:type ex:AsingDistribusi) -> (?e rdf:type ex:SinyalExit)]
+[R_SIG_08: (?e rdf:type ex:KonfirmasiPolaBearish) (?e rdf:type ex:AsingDistribusi) -> (?e rdf:type ex:SinyalExit) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_FASE)]
 
 # R-SIG-09 | Quant Trade | Hindari: downtrend + asing jual + bandar distribusi
-[R_SIG_09: (?e rdf:type ex:TrenTurun) (?e ex:netAsing20HariM ?f) lessThan(?f, '-50.0'^^xsd:double) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) -> (?e rdf:type ex:SinyalHindari)]
+[R_SIG_09: (ex:Param_R_SIG_09_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_09_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:TrenTurun) (?e ex:netAsing20HariM ?f) lessThan(?f, ?prm1) (?e ex:skorAccDistBroker ?a) le(?a, ?prm2) -> (?e rdf:type ex:SinyalHindari) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER)]
 
 # R-SIG-10 | Quant Trade | Hindari: risiko going concern
-[R_SIG_10: (?e rdf:type ex:RisikoGoingConcern) -> (?e rdf:type ex:SinyalHindari)]
+[R_SIG_10: (?e rdf:type ex:RisikoGoingConcern) -> (?e rdf:type ex:SinyalHindari) (?e ex:menerapkanPrinsip ex:PR_ALTMAN_Z)]
 
 # R-SIG-11 | Scalper Pattern | Scalping long: volume ≥ 2×, di atas VWAP, bid/offer ≥ 1,5, likuid, free float ≥ 15% (bukan saham gorengan)
-[R_SIG_11: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, '2.0'^^xsd:double) (?e ex:jarakVWAPPersen ?w) greaterThan(?w, '0.0'^^xsd:double) (?e ex:rasioBidOffer ?b) ge(?b, '1.5'^^xsd:double) (?e ex:likuiditasHarianM ?l) ge(?l, '20.0'^^xsd:double) (?e ex:freeFloatPersen ?f) ge(?f, '15.0'^^xsd:double) -> (?e rdf:type ex:SinyalScalpingLong)]
+[R_SIG_11: (ex:Param_R_SIG_11_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_11_2 ex:nilaiParameter ?prm2) (ex:Param_R_SIG_11_3 ex:nilaiParameter ?prm3) (ex:Param_R_SIG_11_4 ex:nilaiParameter ?prm4) (ex:Param_R_SIG_11_5 ex:nilaiParameter ?prm5) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, ?prm1) (?e ex:jarakVWAPPersen ?w) greaterThan(?w, ?prm2) (?e ex:rasioBidOffer ?b) ge(?b, ?prm3) (?e ex:likuiditasHarianM ?l) ge(?l, ?prm4) (?e ex:freeFloatPersen ?f) ge(?f, ?prm5) -> (?e rdf:type ex:SinyalScalpingLong) (?e ex:menerapkanPrinsip ex:PR_ALBERTG_MARKETFLOW)]
 
 # R-SIG-12 | Scalper Pattern | Scalping hindari: volume tinggi di bawah VWAP & tekanan offer
-[R_SIG_12: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, '1.5'^^xsd:double) (?e ex:jarakVWAPPersen ?w) lessThan(?w, '0.0'^^xsd:double) (?e ex:rasioBidOffer ?b) lessThan(?b, '0.8'^^xsd:double) -> (?e rdf:type ex:SinyalScalpingHindari)]
+[R_SIG_12: (ex:Param_R_SIG_12_1 ex:nilaiParameter ?prm1) (ex:Param_R_SIG_12_2 ex:nilaiParameter ?prm2) (ex:Param_R_SIG_12_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, ?prm1) (?e ex:jarakVWAPPersen ?w) lessThan(?w, ?prm2) (?e ex:rasioBidOffer ?b) lessThan(?b, ?prm3) -> (?e rdf:type ex:SinyalScalpingHindari) (?e ex:menerapkanPrinsip ex:PR_ALBERTG_MARKETFLOW)]
 
 # R-PRF-01 | Profil Investor | Cocok konservatif: fundamental kuat, tanpa penalti, yield ≥ 5%, likuid
-[R_PRF_01: (?e rdf:type ex:FundamentalKuat) (?e ex:penaltiRisiko ?p) equal(?p, 0) (?e ex:dividendYield ?y) ge(?y, '5.0'^^xsd:double) (?e ex:likuiditasHarianM ?l) ge(?l, '50.0'^^xsd:double) -> (?e rdf:type ex:CocokKonservatif)]
+[R_PRF_01: (ex:Param_R_PRF_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_PRF_01_2 ex:nilaiParameter ?prm2) (ex:Param_R_PRF_01_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:FundamentalKuat) (?e ex:penaltiRisiko ?p) equal(?p, ?prm1) (?e ex:dividendYield ?y) ge(?y, ?prm2) (?e ex:likuiditasHarianM ?l) ge(?l, ?prm3) -> (?e rdf:type ex:CocokKonservatif) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
 
 # R-PRF-02 | Profil Investor | Cocok moderat: skor total ≥ 20, fundamental ≥ 5, penalti ≥ -1
-[R_PRF_02: (?e rdf:type ex:Emiten) (?e ex:skorTotalEmiten ?t) ge(?t, 20) (?e ex:skorFundamental ?f) ge(?f, 5) (?e ex:penaltiRisiko ?p) ge(?p, -1) -> (?e rdf:type ex:CocokModerat)]
+[R_PRF_02: (ex:Param_R_PRF_02_1 ex:nilaiParameter ?prm1) (ex:Param_R_PRF_02_2 ex:nilaiParameter ?prm2) (ex:Param_R_PRF_02_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorTotalEmiten ?t) ge(?t, ?prm1) (?e ex:skorFundamental ?f) ge(?f, ?prm2) (?e ex:penaltiRisiko ?p) ge(?p, ?prm3) -> (?e rdf:type ex:CocokModerat) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-PRF-03 | Profil Investor | Cocok agresif: teknikal ≥ 5 & bandar ≥ 3
-[R_PRF_03: (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?t) ge(?t, 5) (?e ex:skorBandar ?b) ge(?b, 3) -> (?e rdf:type ex:CocokAgresif)]
+[R_PRF_03: (ex:Param_R_PRF_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_PRF_03_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?t) ge(?t, ?prm1) (?e ex:skorBandar ?b) ge(?b, ?prm2) -> (?e rdf:type ex:CocokAgresif) (?e ex:menerapkanPrinsip ex:PR_ANDY_TEKNIKAL)]
 
 # R-PRF-04 | Stakeholder | Rekomendasi persona konservatif
 [R_PRF_04: (?i rdf:type ex:InvestorRitel) (?i ex:memilikiProfilRisiko ex:ProfilKonservatif) (?e rdf:type ex:CocokKonservatif) -> (?e ex:direkomendasikanUntuk ?i)]
@@ -562,313 +562,313 @@
 [R_PRF_07: (?i rdf:type ex:InvestorRitel) (?i ex:memilikiHorizon ex:Horizon_Intraday) (?e rdf:type ex:SinyalScalpingLong) -> (?e ex:direkomendasikanUntuk ?i)]
 
 # R-DAT-01 | Kualitas Data | Data kedaluwarsa bila umur > 5 × frekuensi pembaruan
-[R_DAT_01: (?i rdf:type ex:IndikatorMakro) (?i ex:umurDataHari ?u) (?i ex:frekuensiHari ?f) product(?f, 5, ?b) greaterThan(?u, ?b) -> (?i rdf:type ex:DataKedaluwarsa)]
+[R_DAT_01: (ex:Param_R_DAT_01_1 ex:nilaiParameter ?prm1) (?i rdf:type ex:IndikatorMakro) (?i ex:umurDataHari ?u) (?i ex:frekuensiHari ?f) product(?f, ?prm1, ?b) greaterThan(?u, ?b) -> (?i rdf:type ex:DataKedaluwarsa) (?i ex:menerapkanPrinsip ex:PR_SISTEM_DATA)]
 
 # R-DAT-02 | Kualitas Data | Top pick adaptif berbasis data indikatif wajib diverifikasi
-[R_DAT_02: (?e rdf:type ex:DataIndikatif) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:PerluVerifikasiData)]
+[R_DAT_02: (?e rdf:type ex:DataIndikatif) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:PerluVerifikasiData) (?e ex:menerapkanPrinsip ex:PR_SISTEM_DATA)]
 
 # R-DAT-03 | Kualitas Data | Kandidat akumulasi bertahap berbasis data indikatif wajib diverifikasi
-[R_DAT_03: (?e rdf:type ex:DataIndikatif) (?e rdf:type ex:KandidatAkumulasiBertahap) -> (?e rdf:type ex:PerluVerifikasiData)]
+[R_DAT_03: (?e rdf:type ex:DataIndikatif) (?e rdf:type ex:KandidatAkumulasiBertahap) -> (?e rdf:type ex:PerluVerifikasiData) (?e ex:menerapkanPrinsip ex:PR_SISTEM_DATA)]
 
 # R-DAT-04 | Kualitas Data | Tesis dengan indikator kunci kedaluwarsa perlu data baru
-[R_DAT_04: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i rdf:type ex:DataKedaluwarsa) -> (?t rdf:type ex:TesisPerluDataBaru)]
+[R_DAT_04: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i rdf:type ex:DataKedaluwarsa) -> (?t rdf:type ex:TesisPerluDataBaru) (?t ex:menerapkanPrinsip ex:PR_SISTEM_DATA)]
 
 # R-PAS-00 | Regime Pasar | Kondisi pasar aktif (statusAktifKondisi = 1)
-[R_PAS_00: (?k rdf:type ex:KondisiPasar) (?k ex:statusAktifKondisi 1) -> (?k rdf:type ex:KondisiPasarAktif)]
+[R_PAS_00: (ex:Param_R_PAS_00_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasar) (?k ex:statusAktifKondisi ?prm1) -> (?k rdf:type ex:KondisiPasarAktif) (?k ex:menerapkanPrinsip ex:PR_SISTEM_DATA)]
 
-# R-STR-01a | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [-inf, -30.0) → poinStresDrawdown 2
-[R_STR_01a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) lessThan(?v, '-30.0'^^xsd:double) -> (?e ex:poinStresDrawdown 2)]
+# R-STR-01a | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [-inf, R_STR_01_BATAS1) → poinStresDrawdown 2
+[R_STR_01a: (ex:Param_R_STR_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresDrawdown ?prm2)]
 
-# R-STR-01b | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [-30.0, -15.0) → poinStresDrawdown 1
-[R_STR_01b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) ge(?v, '-30.0'^^xsd:double) lessThan(?v, '-15.0'^^xsd:double) -> (?e ex:poinStresDrawdown 1)]
+# R-STR-01b | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [R_STR_01_BATAS1, R_STR_01_BATAS2) → poinStresDrawdown 1
+[R_STR_01b: (ex:Param_R_STR_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_01_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_01b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresDrawdown ?prm3)]
 
-# R-STR-01c | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [-15.0, +inf) → poinStresDrawdown 0
-[R_STR_01c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) ge(?v, '-15.0'^^xsd:double) -> (?e ex:poinStresDrawdown 0)]
+# R-STR-01c | Regime Pasar | Poin stres drawdown IHSG: drawdownIHSGPersen ∈ [R_STR_01_BATAS2, +inf) → poinStresDrawdown 0
+[R_STR_01c: (ex:Param_R_STR_01_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_01c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:drawdownIHSGPersen ?v) ge(?v, ?prm1) -> (?e ex:poinStresDrawdown ?prm2)]
 
-# R-STR-02a | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [120.0, +inf) → poinStresCDS 2
-[R_STR_02a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) ge(?v, '120.0'^^xsd:double) -> (?e ex:poinStresCDS 2)]
+# R-STR-02a | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [R_STR_02_BATAS2, +inf) → poinStresCDS 2
+[R_STR_02a: (ex:Param_R_STR_02_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) ge(?v, ?prm1) -> (?e ex:poinStresCDS ?prm2)]
 
-# R-STR-02b | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [80.0, 120.0) → poinStresCDS 1
-[R_STR_02b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) ge(?v, '80.0'^^xsd:double) lessThan(?v, '120.0'^^xsd:double) -> (?e ex:poinStresCDS 1)]
+# R-STR-02b | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [R_STR_02_BATAS1, R_STR_02_BATAS2) → poinStresCDS 1
+[R_STR_02b: (ex:Param_R_STR_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_02_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_02b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresCDS ?prm3)]
 
-# R-STR-02c | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [-inf, 80.0) → poinStresCDS 0
-[R_STR_02c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) lessThan(?v, '80.0'^^xsd:double) -> (?e ex:poinStresCDS 0)]
+# R-STR-02c | Regime Pasar | Poin stres CDS 5Y: cds5YBps ∈ [-inf, R_STR_02_BATAS1) → poinStresCDS 0
+[R_STR_02c: (ex:Param_R_STR_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_02c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:cds5YBps ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresCDS ?prm2)]
 
-# R-STR-03a | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [-inf, -50.0) → poinStresAsing 2
-[R_STR_03a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) lessThan(?v, '-50.0'^^xsd:double) -> (?e ex:poinStresAsing 2)]
+# R-STR-03a | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [-inf, R_STR_03_BATAS1) → poinStresAsing 2
+[R_STR_03a: (ex:Param_R_STR_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_03a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresAsing ?prm2)]
 
-# R-STR-03b | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [-50.0, -10.0) → poinStresAsing 1
-[R_STR_03b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) ge(?v, '-50.0'^^xsd:double) lessThan(?v, '-10.0'^^xsd:double) -> (?e ex:poinStresAsing 1)]
+# R-STR-03b | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [R_STR_03_BATAS1, R_STR_03_BATAS2) → poinStresAsing 1
+[R_STR_03b: (ex:Param_R_STR_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_03_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_03b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresAsing ?prm3)]
 
-# R-STR-03c | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [-10.0, +inf) → poinStresAsing 0
-[R_STR_03c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) ge(?v, '-10.0'^^xsd:double) -> (?e ex:poinStresAsing 0)]
+# R-STR-03c | Regime Pasar | Poin stres net asing YTD: netAsingYTDT ∈ [R_STR_03_BATAS2, +inf) → poinStresAsing 0
+[R_STR_03c: (ex:Param_R_STR_03_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_03c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:netAsingYTDT ?v) ge(?v, ?prm1) -> (?e ex:poinStresAsing ?prm2)]
 
-# R-STR-04a | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [17500.0, +inf) → poinStresKurs 2
-[R_STR_04a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) ge(?v, '17500.0'^^xsd:double) -> (?e ex:poinStresKurs 2)]
+# R-STR-04a | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [R_STR_04_BATAS2, +inf) → poinStresKurs 2
+[R_STR_04a: (ex:Param_R_STR_04_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_04a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) ge(?v, ?prm1) -> (?e ex:poinStresKurs ?prm2)]
 
-# R-STR-04b | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [16500.0, 17500.0) → poinStresKurs 1
-[R_STR_04b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) ge(?v, '16500.0'^^xsd:double) lessThan(?v, '17500.0'^^xsd:double) -> (?e ex:poinStresKurs 1)]
+# R-STR-04b | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [R_STR_04_BATAS1, R_STR_04_BATAS2) → poinStresKurs 1
+[R_STR_04b: (ex:Param_R_STR_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_04_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_04b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresKurs ?prm3)]
 
-# R-STR-04c | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [-inf, 16500.0) → poinStresKurs 0
-[R_STR_04c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) lessThan(?v, '16500.0'^^xsd:double) -> (?e ex:poinStresKurs 0)]
+# R-STR-04c | Regime Pasar | Poin stres kurs USD/IDR: kursUSDIDR ∈ [-inf, R_STR_04_BATAS1) → poinStresKurs 0
+[R_STR_04c: (ex:Param_R_STR_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_04c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:kursUSDIDR ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresKurs ?prm2)]
 
-# R-STR-05a | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [7.5, +inf) → poinStresYield 2
-[R_STR_05a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) ge(?v, '7.5'^^xsd:double) -> (?e ex:poinStresYield 2)]
+# R-STR-05a | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [R_STR_05_BATAS2, +inf) → poinStresYield 2
+[R_STR_05a: (ex:Param_R_STR_05_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_05a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) ge(?v, ?prm1) -> (?e ex:poinStresYield ?prm2)]
 
-# R-STR-05b | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [6.75, 7.5) → poinStresYield 1
-[R_STR_05b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) ge(?v, '6.75'^^xsd:double) lessThan(?v, '7.5'^^xsd:double) -> (?e ex:poinStresYield 1)]
+# R-STR-05b | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [R_STR_05_BATAS1, R_STR_05_BATAS2) → poinStresYield 1
+[R_STR_05b: (ex:Param_R_STR_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_05_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_05b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresYield ?prm3)]
 
-# R-STR-05c | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [-inf, 6.75) → poinStresYield 0
-[R_STR_05c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) lessThan(?v, '6.75'^^xsd:double) -> (?e ex:poinStresYield 0)]
+# R-STR-05c | Regime Pasar | Poin stres yield SBN 10Y: yieldSBN10Y ∈ [-inf, R_STR_05_BATAS1) → poinStresYield 0
+[R_STR_05c: (ex:Param_R_STR_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_05c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:yieldSBN10Y ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresYield ?prm2)]
 
-# R-STR-06a | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [-inf, 25.0) → poinStresBreadth 2
-[R_STR_06a: (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) lessThan(?v, '25.0'^^xsd:double) -> (?e ex:poinStresBreadth 2)]
+# R-STR-06a | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [-inf, R_STR_06_BATAS1) → poinStresBreadth 2
+[R_STR_06a: (ex:Param_R_STR_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_06a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) lessThan(?v, ?prm1) -> (?e ex:poinStresBreadth ?prm2)]
 
-# R-STR-06b | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [25.0, 50.0) → poinStresBreadth 1
-[R_STR_06b: (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) ge(?v, '25.0'^^xsd:double) lessThan(?v, '50.0'^^xsd:double) -> (?e ex:poinStresBreadth 1)]
+# R-STR-06b | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [R_STR_06_BATAS1, R_STR_06_BATAS2) → poinStresBreadth 1
+[R_STR_06b: (ex:Param_R_STR_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_STR_06_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_STR_06b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:poinStresBreadth ?prm3)]
 
-# R-STR-06c | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [50.0, +inf) → poinStresBreadth 0
-[R_STR_06c: (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) ge(?v, '50.0'^^xsd:double) -> (?e ex:poinStresBreadth 0)]
+# R-STR-06c | Regime Pasar | Poin stres breadth (% saham > MA200): breadthPersenDiAtasMA200 ∈ [R_STR_06_BATAS2, +inf) → poinStresBreadth 0
+[R_STR_06c: (ex:Param_R_STR_06_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_STR_06c_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:KondisiPasarAktif) (?e ex:breadthPersenDiAtasMA200 ?v) ge(?v, ?prm1) -> (?e ex:poinStresBreadth ?prm2)]
 
 # R-STR-07 | Regime Pasar | Skor stres pasar = Σ 6 poin stres (0-12)
 [R_STR_07: (?k rdf:type ex:KondisiPasarAktif) (?k ex:poinStresDrawdown ?a) (?k ex:poinStresCDS ?b) (?k ex:poinStresAsing ?c) (?k ex:poinStresKurs ?d) (?k ex:poinStresYield ?f) (?k ex:poinStresBreadth ?g) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?_t2) sum(?_t2, ?d, ?_t3) sum(?_t3, ?f, ?_t4) sum(?_t4, ?g, ?s) -> (?k ex:skorStresPasar ?s)]
 
 # R-REG-01 | Regime Pasar | Deteksi regime: Regime_KrisisLikuiditas
-[R_REG_01: (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, 8) -> (?k ex:regimeTerdeteksi ex:Regime_KrisisLikuiditas) (ex:Regime_KrisisLikuiditas rdf:type ex:RegimeAktif)]
+[R_REG_01: (ex:Param_R_REG_BATAS3 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, ?prm1) -> (?k ex:regimeTerdeteksi ex:Regime_KrisisLikuiditas) (ex:Regime_KrisisLikuiditas rdf:type ex:RegimeAktif)]
 
 # R-REG-02 | Regime Pasar | Deteksi regime: Regime_RiskOff
-[R_REG_02: (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, 5) lessThan(?s, 8) -> (?k ex:regimeTerdeteksi ex:Regime_RiskOff) (ex:Regime_RiskOff rdf:type ex:RegimeAktif)]
+[R_REG_02: (ex:Param_R_REG_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_REG_BATAS3 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, ?prm1) lessThan(?s, ?prm2) -> (?k ex:regimeTerdeteksi ex:Regime_RiskOff) (ex:Regime_RiskOff rdf:type ex:RegimeAktif)]
 
 # R-REG-03 | Regime Pasar | Deteksi regime: Regime_Netral
-[R_REG_03: (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, 3) lessThan(?s, 5) -> (?k ex:regimeTerdeteksi ex:Regime_Netral) (ex:Regime_Netral rdf:type ex:RegimeAktif)]
+[R_REG_03: (ex:Param_R_REG_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_REG_BATAS2 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, ?prm1) lessThan(?s, ?prm2) -> (?k ex:regimeTerdeteksi ex:Regime_Netral) (ex:Regime_Netral rdf:type ex:RegimeAktif)]
 
 # R-REG-04 | Regime Pasar | Deteksi regime: Regime_RiskOn
-[R_REG_04: (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) lessThan(?s, 3) -> (?k ex:regimeTerdeteksi ex:Regime_RiskOn) (ex:Regime_RiskOn rdf:type ex:RegimeAktif)]
+[R_REG_04: (ex:Param_R_REG_BATAS1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) lessThan(?s, ?prm1) -> (?k ex:regimeTerdeteksi ex:Regime_RiskOn) (ex:Regime_RiskOn rdf:type ex:RegimeAktif)]
 
 # R-PAS-01 | Struktur Pasar | Premi risiko negara tinggi: CDS ≥ 90 bps
-[R_PAS_01: (?k rdf:type ex:KondisiPasarAktif) (?k ex:cds5YBps ?c) ge(?c, '90.0'^^xsd:double) -> (?k rdf:type ex:PremiRisikoNegaraTinggi)]
+[R_PAS_01: (ex:Param_R_PAS_01_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:cds5YBps ?c) ge(?c, ?prm1) -> (?k rdf:type ex:PremiRisikoNegaraTinggi) (?k ex:menerapkanPrinsip ex:PR_DAMODARAN_ERP)]
 
 # R-PAS-02 | Struktur Pasar | Breadth washout: < 25% saham di atas MA200
-[R_PAS_02: (?k rdf:type ex:KondisiPasarAktif) (?k ex:breadthPersenDiAtasMA200 ?b) lessThan(?b, '25.0'^^xsd:double) -> (?k rdf:type ex:BreadthWashout)]
+[R_PAS_02: (ex:Param_R_PAS_02_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:breadthPersenDiAtasMA200 ?b) lessThan(?b, ?prm1) -> (?k rdf:type ex:BreadthWashout) (?k ex:menerapkanPrinsip ex:PR_TEMPLETON_PESIMISME)]
 
 # R-PAS-03 | Struktur Pasar | Kapitulasi pasar: drawdown ≤ -40% & hari crash ≤ -10%
-[R_PAS_03: (?k rdf:type ex:KondisiPasarAktif) (?k ex:drawdownIHSGPersen ?d) le(?d, '-40.0'^^xsd:double) (?k ex:penurunanHarianTerbesarPersen ?x) le(?x, '-10.0'^^xsd:double) -> (?k rdf:type ex:KapitulasiPasar)]
+[R_PAS_03: (ex:Param_R_PAS_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_PAS_03_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:drawdownIHSGPersen ?d) le(?d, ?prm1) (?k ex:penurunanHarianTerbesarPersen ?x) le(?x, ?prm2) -> (?k rdf:type ex:KapitulasiPasar) (?k ex:menerapkanPrinsip ex:PR_TEMPLETON_PESIMISME)]
 
 # R-PAS-04 | Struktur Pasar | Zona akumulasi generasional: kapitulasi + washout + premi risiko tinggi
-[R_PAS_04: (?k rdf:type ex:KapitulasiPasar) (?k rdf:type ex:BreadthWashout) (?k rdf:type ex:PremiRisikoNegaraTinggi) -> (?k rdf:type ex:ZonaAkumulasiGenerasional)]
+[R_PAS_04: (?k rdf:type ex:KapitulasiPasar) (?k rdf:type ex:BreadthWashout) (?k rdf:type ex:PremiRisikoNegaraTinggi) -> (?k rdf:type ex:ZonaAkumulasiGenerasional) (?k ex:menerapkanPrinsip ex:PR_TEMPLETON_PESIMISME) (?k ex:menerapkanPrinsip ex:PR_LKH_KRISIS)]
 
 # R-PAS-05 | Intermarket | Dasar belum terkonfirmasi: CDS & rupiah belum membaik (memburuk atau datar)
-[R_PAS_05: (?k rdf:type ex:KondisiPasarAktif) (?k ex:trenCDS1Bulan ?c) ge(?c, 0) (?k ex:trenRupiah1Bulan ?r) ge(?r, 0) -> (?k rdf:type ex:DasarBelumTerkonfirmasi)]
+[R_PAS_05: (ex:Param_R_PAS_05_1 ex:nilaiParameter ?prm1) (ex:Param_R_PAS_05_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:trenCDS1Bulan ?c) ge(?c, ?prm1) (?k ex:trenRupiah1Bulan ?r) ge(?r, ?prm2) -> (?k rdf:type ex:DasarBelumTerkonfirmasi) (?k ex:menerapkanPrinsip ex:PR_MURPHY_INTERMARKET)]
 
 # R-PAS-06 | Intermarket | Divergensi intermarket bullish: CDS & rupiah membaik saat IHSG masih turun
-[R_PAS_06: (?k rdf:type ex:KondisiPasarAktif) (?k ex:trenCDS1Bulan ?c) le(?c, -1) (?k ex:trenRupiah1Bulan ?r) le(?r, -1) (?k ex:perubahanIHSG1BulanPersen ?m) lessThan(?m, '0.0'^^xsd:double) -> (?k rdf:type ex:DivergensiIntermarketBullish)]
+[R_PAS_06: (ex:Param_R_PAS_06_1 ex:nilaiParameter ?prm1) (ex:Param_R_PAS_06_2 ex:nilaiParameter ?prm2) (ex:Param_R_PAS_06_3 ex:nilaiParameter ?prm3) (?k rdf:type ex:KondisiPasarAktif) (?k ex:trenCDS1Bulan ?c) le(?c, ?prm1) (?k ex:trenRupiah1Bulan ?r) le(?r, ?prm2) (?k ex:perubahanIHSG1BulanPersen ?m) lessThan(?m, ?prm3) -> (?k rdf:type ex:DivergensiIntermarketBullish) (?k ex:menerapkanPrinsip ex:PR_MURPHY_INTERMARKET)]
 
 # R-PAS-07 | Struktur Pasar | Zona akumulasi tetapi dasar belum terkonfirmasi → akumulasi bertahap
-[R_PAS_07: (?k rdf:type ex:ZonaAkumulasiGenerasional) (?k rdf:type ex:DasarBelumTerkonfirmasi) -> (?k rdf:type ex:StrategiAkumulasiBertahap)]
+[R_PAS_07: (?k rdf:type ex:ZonaAkumulasiGenerasional) (?k rdf:type ex:DasarBelumTerkonfirmasi) -> (?k rdf:type ex:StrategiAkumulasiBertahap) (?k ex:menerapkanPrinsip ex:PR_LKH_KRISIS) (?k ex:menerapkanPrinsip ex:PR_ELLEN_RISIKO)]
 
 # R-PAS-08 | Struktur Pasar | Kapitulasi + divergensi intermarket → akumulasi bertahap
-[R_PAS_08: (?k rdf:type ex:KapitulasiPasar) (?k rdf:type ex:DivergensiIntermarketBullish) -> (?k rdf:type ex:StrategiAkumulasiBertahap)]
+[R_PAS_08: (?k rdf:type ex:KapitulasiPasar) (?k rdf:type ex:DivergensiIntermarketBullish) -> (?k rdf:type ex:StrategiAkumulasiBertahap) (?k ex:menerapkanPrinsip ex:PR_LKH_KRISIS) (?k ex:menerapkanPrinsip ex:PR_MURPHY_INTERMARKET)]
 
 # R-ANT-01 | Reaction Function | Rupiah ≥ 17.500 & inflasi ≥ 3% → antisipasi BI naik pre-emptif
-[R_ANT_01: (?k rdf:type ex:KondisiPasarAktif) (?k ex:kursUSDIDR ?u) ge(?u, '17500.0'^^xsd:double) (?k ex:inflasiYoY ?i) ge(?i, '3.0'^^xsd:double) -> (ex:Antisipasi_BIHikePreemptif rdf:type ex:AntisipasiTerpicu) (ex:Mv_SukuBungaBINaik rdf:type ex:PergerakanAktif)]
+[R_ANT_01: (ex:Param_R_ANT_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_ANT_01_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:kursUSDIDR ?u) ge(?u, ?prm1) (?k ex:inflasiYoY ?i) ge(?i, ?prm2) -> (ex:Antisipasi_BIHikePreemptif rdf:type ex:AntisipasiTerpicu) (ex:Mv_SukuBungaBINaik rdf:type ex:PergerakanAktif)]
 
 # R-ANT-02 | Reaction Function | Brent ≥ US$100 → antisipasi penyesuaian BBM/subsidi
-[R_ANT_02: (?k rdf:type ex:KondisiPasarAktif) (?k ex:brentUSD ?b) ge(?b, '100.0'^^xsd:double) -> (ex:Antisipasi_PenyesuaianBBM rdf:type ex:AntisipasiTerpicu) (ex:Mv_KenaikanHargaBBM rdf:type ex:PergerakanAktif)]
+[R_ANT_02: (ex:Param_R_ANT_02_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:brentUSD ?b) ge(?b, ?prm1) -> (ex:Antisipasi_PenyesuaianBBM rdf:type ex:AntisipasiTerpicu) (ex:Mv_KenaikanHargaBBM rdf:type ex:PergerakanAktif)]
 
 # R-ANT-03 | Reaction Function | Fed ≥ 4% & spread SBN-UST ≤ 225 bps → antisipasi outflow SBN
-[R_ANT_03: (?k rdf:type ex:KondisiPasarAktif) (?k ex:ffrAtasPersen ?f) ge(?f, '4.0'^^xsd:double) (?k ex:spreadSBNUSTBps ?s) le(?s, '225.0'^^xsd:double) -> (ex:Antisipasi_OutflowSBN rdf:type ex:AntisipasiTerpicu) (ex:Mv_OutflowSBN rdf:type ex:PergerakanAktif)]
+[R_ANT_03: (ex:Param_R_ANT_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_ANT_03_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:ffrAtasPersen ?f) ge(?f, ?prm1) (?k ex:spreadSBNUSTBps ?s) le(?s, ?prm2) -> (ex:Antisipasi_OutflowSBN rdf:type ex:AntisipasiTerpicu) (ex:Mv_OutflowSBN rdf:type ex:PergerakanAktif)]
 
 # R-ANT-04 | Reaction Function | Drawdown ≤ -35% → antisipasi stabilisasi pasar (buyer of last resort)
-[R_ANT_04: (?k rdf:type ex:KondisiPasarAktif) (?k ex:drawdownIHSGPersen ?d) le(?d, '-35.0'^^xsd:double) -> (ex:Antisipasi_StabilisasiPasar rdf:type ex:AntisipasiTerpicu) (ex:Mv_DukunganLikuiditasDomestik rdf:type ex:PergerakanAktif)]
+[R_ANT_04: (ex:Param_R_ANT_04_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:drawdownIHSGPersen ?d) le(?d, ?prm1) -> (ex:Antisipasi_StabilisasiPasar rdf:type ex:AntisipasiTerpicu) (ex:Mv_DukunganLikuiditasDomestik rdf:type ex:PergerakanAktif)]
 
 # R-ANT-05 | Reaction Function | CDS ≥ 90 bps → antisipasi kenaikan premi risiko negara
-[R_ANT_05: (?k rdf:type ex:KondisiPasarAktif) (?k ex:cds5YBps ?c) ge(?c, '90.0'^^xsd:double) -> (ex:Antisipasi_PremiRisikoNegara rdf:type ex:AntisipasiTerpicu) (ex:Mv_PremiRisikoNegaraNaik rdf:type ex:PergerakanAktif)]
+[R_ANT_05: (ex:Param_R_ANT_05_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:cds5YBps ?c) ge(?c, ?prm1) -> (ex:Antisipasi_PremiRisikoNegara rdf:type ex:AntisipasiTerpicu) (ex:Mv_PremiRisikoNegaraNaik rdf:type ex:PergerakanAktif)]
 
 # R-RS-01 | Refleksivitas | Kekuatan relatif = perubahan 20 hari − perubahan IHSG 1 bulan
 [R_RS_01: (?e rdf:type ex:Emiten) (?e ex:perubahanHarga20HariPersen ?c) (?k rdf:type ex:KondisiPasarAktif) (?k ex:perubahanIHSG1BulanPersen ?m) difference(?c, ?m, ?rs) -> (?e ex:kekuatanRelatifPersen ?rs)]
 
 # R-RS-02 | Refleksivitas | Mengungguli pasar ≥ +5 pp
-[R_RS_02: (?e rdf:type ex:Emiten) (?e ex:kekuatanRelatifPersen ?r) ge(?r, '5.0'^^xsd:double) -> (?e rdf:type ex:OutperformPasar)]
+[R_RS_02: (ex:Param_R_RS_02_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:kekuatanRelatifPersen ?r) ge(?r, ?prm1) -> (?e rdf:type ex:OutperformPasar) (?e ex:menerapkanPrinsip ex:PR_ONEIL_CANSLIM)]
 
 # R-RS-03 | Refleksivitas | Kalah dari pasar ≤ -5 pp
-[R_RS_03: (?e rdf:type ex:Emiten) (?e ex:kekuatanRelatifPersen ?r) le(?r, '-5.0'^^xsd:double) -> (?e rdf:type ex:UnderperformPasar)]
+[R_RS_03: (ex:Param_R_RS_03_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:kekuatanRelatifPersen ?r) le(?r, ?prm1) -> (?e rdf:type ex:UnderperformPasar) (?e ex:menerapkanPrinsip ex:PR_ONEIL_CANSLIM)]
 
 # R-REF-01 | Refleksivitas | Berita buruk priced-in: sentimen negatif, mengungguli pasar, bandar akumulasi
-[R_REF_01: (?e rdf:type ex:SentimenNegatif) (?e ex:kekuatanRelatifPersen ?r) ge(?r, '5.0'^^xsd:double) (?e ex:skorAccDistBroker ?a) ge(?a, '10.0'^^xsd:double) -> (?e rdf:type ex:SinyalKetahananBeritaBuruk)]
+[R_REF_01: (ex:Param_R_REF_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_REF_01_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:SentimenNegatif) (?e ex:kekuatanRelatifPersen ?r) ge(?r, ?prm1) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm2) -> (?e rdf:type ex:SinyalKetahananBeritaBuruk) (?e ex:menerapkanPrinsip ex:PR_SOROS_REFLEKSIVITAS)]
 
 # R-REF-02 | Refleksivitas | Sell the news: sentimen positif, kalah dari pasar, bandar distribusi
-[R_REF_02: (?e rdf:type ex:SentimenPositif) (?e ex:kekuatanRelatifPersen ?r) lessThan(?r, '0.0'^^xsd:double) (?e ex:skorAccDistBroker ?a) le(?a, '-10.0'^^xsd:double) -> (?e rdf:type ex:SellTheNews)]
+[R_REF_02: (ex:Param_R_REF_02_1 ex:nilaiParameter ?prm1) (ex:Param_R_REF_02_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:SentimenPositif) (?e ex:kekuatanRelatifPersen ?r) lessThan(?r, ?prm1) (?e ex:skorAccDistBroker ?a) le(?a, ?prm2) -> (?e rdf:type ex:SellTheNews) (?e ex:menerapkanPrinsip ex:PR_SOROS_REFLEKSIVITAS)]
 
 # R-KAP-01 | Kapitulasi | Kapitulasi emiten: volume ≥ 1,8×, RSI < 35, turun ≥ 15% sebulan
-[R_KAP_01: (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, '1.8'^^xsd:double) (?e ex:rsi14 ?r) lessThan(?r, '35.0'^^xsd:double) (?e ex:perubahanHarga20HariPersen ?c) le(?c, '-15.0'^^xsd:double) -> (?e rdf:type ex:KapitulasiEmiten)]
+[R_KAP_01: (ex:Param_R_KAP_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_KAP_01_2 ex:nilaiParameter ?prm2) (ex:Param_R_KAP_01_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:rasioVolume ?v) ge(?v, ?prm1) (?e ex:rsi14 ?r) lessThan(?r, ?prm2) (?e ex:perubahanHarga20HariPersen ?c) le(?c, ?prm3) -> (?e rdf:type ex:KapitulasiEmiten) (?e ex:menerapkanPrinsip ex:PR_WYCKOFF_KLIMAKS)]
 
 # R-KAP-02 | Kapitulasi | Akumulasi bertahap: strategi pasar bertahap + kualitas + murah + tanpa penalti + kapitulasi emiten
-[R_KAP_02: (?k rdf:type ex:StrategiAkumulasiBertahap) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e ex:penaltiRisiko ?p) equal(?p, 0) (?e rdf:type ex:KapitulasiEmiten) -> (?e rdf:type ex:KandidatAkumulasiBertahap)]
+[R_KAP_02: (ex:Param_R_KAP_02_1 ex:nilaiParameter ?prm1) (?k rdf:type ex:StrategiAkumulasiBertahap) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e ex:penaltiRisiko ?p) equal(?p, ?prm1) (?e rdf:type ex:KapitulasiEmiten) -> (?e rdf:type ex:KandidatAkumulasiBertahap) (?e ex:menerapkanPrinsip ex:PR_LKH_KRISIS)]
 
 # R-KAP-03 | Kapitulasi | Akumulasi bertahap: strategi pasar bertahap + kualitas + murah + tanpa penalti + akumulasi bandar di bawah MA200 (beaten-down quality)
-[R_KAP_03: (?k rdf:type ex:StrategiAkumulasiBertahap) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e ex:penaltiRisiko ?p) equal(?p, 0) (?e rdf:type ex:AkumulasiBandar) (?e ex:jarakMA200Persen ?m) lessThan(?m, '0.0'^^xsd:double) -> (?e rdf:type ex:KandidatAkumulasiBertahap)]
+[R_KAP_03: (ex:Param_R_KAP_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_KAP_03_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:StrategiAkumulasiBertahap) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) (?e ex:penaltiRisiko ?p) equal(?p, ?prm1) (?e rdf:type ex:AkumulasiBandar) (?e ex:jarakMA200Persen ?m) lessThan(?m, ?prm2) -> (?e rdf:type ex:KandidatAkumulasiBertahap) (?e ex:menerapkanPrinsip ex:PR_LKH_KRISIS)]
 
 # R-KAP-04 | Kapitulasi | Tangga harga tranche: T1 = harga, T2 = harga − 2×ATR, T3 = harga − 4×ATR
-[R_KAP_04: (?e rdf:type ex:KandidatAkumulasiBertahap) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, '2.0'^^xsd:double, ?a2) product(?a, '4.0'^^xsd:double, ?a4) difference(?h, ?a2, ?t2) difference(?h, ?a4, ?t3) -> (?e ex:hargaTranche1 ?h) (?e ex:hargaTranche2 ?t2) (?e ex:hargaTranche3 ?t3)]
+[R_KAP_04: (ex:Param_R_KAP_04_1 ex:nilaiParameter ?prm1) (ex:Param_R_KAP_04_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:KandidatAkumulasiBertahap) (?e ex:hargaPenutupan ?h) (?e ex:atrRupiah ?a) product(?a, ?prm1, ?a2) product(?a, ?prm2, ?a4) difference(?h, ?a2, ?t2) difference(?h, ?a4, ?t3) -> (?e ex:hargaTranche1 ?h) (?e ex:hargaTranche2 ?t2) (?e ex:hargaTranche3 ?t3)]
 
 # R-REV-01 | Ekspektasi Laba | Revisi konsensus naik ≥ 5%
-[R_REV_01: (?e rdf:type ex:Emiten) (?e ex:revisiEPS3BulanPersen ?r) ge(?r, '5.0'^^xsd:double) -> (?e rdf:type ex:RevisiLabaNaik)]
+[R_REV_01: (ex:Param_R_REV_01_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:revisiEPS3BulanPersen ?r) ge(?r, ?prm1) -> (?e rdf:type ex:RevisiLabaNaik) (?e ex:menerapkanPrinsip ex:PR_LYNCH_LABA)]
 
 # R-REV-02 | Ekspektasi Laba | Revisi konsensus turun ≥ 5%
-[R_REV_02: (?e rdf:type ex:Emiten) (?e ex:revisiEPS3BulanPersen ?r) le(?r, '-5.0'^^xsd:double) -> (?e rdf:type ex:RevisiLabaTurun)]
+[R_REV_02: (ex:Param_R_REV_02_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:revisiEPS3BulanPersen ?r) le(?r, ?prm1) -> (?e rdf:type ex:RevisiLabaTurun) (?e ex:menerapkanPrinsip ex:PR_LYNCH_LABA)]
 
 # R-REV-03 | Ekspektasi Laba | Celah ekspektasi positif: revisi naik + undervalued + teknikal belum bereaksi (≤ 4)
-[R_REV_03: (?e rdf:type ex:RevisiLabaNaik) (?e rdf:type ex:Undervalued) (?e ex:skorTeknikal ?t) le(?t, 4) -> (?e rdf:type ex:CelahEkspektasiPositif)]
+[R_REV_03: (ex:Param_R_REV_03_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:RevisiLabaNaik) (?e rdf:type ex:Undervalued) (?e ex:skorTeknikal ?t) le(?t, ?prm1) -> (?e rdf:type ex:CelahEkspektasiPositif) (?e ex:menerapkanPrinsip ex:PR_LYNCH_LABA)]
 
 # R-REV-04 | Ekspektasi Laba | Murah karena laba turun (peringatan dini value trap)
-[R_REV_04: (?e rdf:type ex:RevisiLabaTurun) (?e rdf:type ex:Undervalued) -> (?e rdf:type ex:MurahKarenaLabaTurun)]
+[R_REV_04: (?e rdf:type ex:RevisiLabaTurun) (?e rdf:type ex:Undervalued) -> (?e rdf:type ex:MurahKarenaLabaTurun) (?e ex:menerapkanPrinsip ex:PR_LYNCH_LABA)]
 
 # R-ERP-01 | Valuasi Relatif Obligasi | ERP = 100/PER − yield SBN 10Y
-[R_ERP_01: (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, '0.0'^^xsd:double) (?k rdf:type ex:KondisiPasarAktif) (?k ex:yieldSBN10Y ?y) quotient('100.0'^^xsd:double, ?p, ?ey) difference(?ey, ?y, ?erp) -> (?e ex:equityRiskPremium ?erp)]
+[R_ERP_01: (ex:Param_R_ERP_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_ERP_01_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:yieldSBN10Y ?y) quotient(?prm2, ?p, ?ey) difference(?ey, ?y, ?erp) -> (?e ex:equityRiskPremium ?erp)]
 
 # R-ERP-02 | Valuasi Relatif Obligasi | ERP ≥ 8 pp sangat menarik
-[R_ERP_02: (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) ge(?x, '8.0'^^xsd:double) -> (?e rdf:type ex:ERPSangatMenarik)]
+[R_ERP_02: (ex:Param_R_ERP_02_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) ge(?x, ?prm1) -> (?e rdf:type ex:ERPSangatMenarik) (?e ex:menerapkanPrinsip ex:PR_DAMODARAN_ERP)]
 
 # R-ERP-03 | Valuasi Relatif Obligasi | 4 ≤ ERP < 8 pp menarik
-[R_ERP_03: (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) ge(?x, '4.0'^^xsd:double) lessThan(?x, '8.0'^^xsd:double) -> (?e rdf:type ex:ERPMenarik)]
+[R_ERP_03: (ex:Param_R_ERP_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_ERP_03_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) ge(?x, ?prm1) lessThan(?x, ?prm2) -> (?e rdf:type ex:ERPMenarik) (?e ex:menerapkanPrinsip ex:PR_DAMODARAN_ERP)]
 
 # R-ERP-04 | Valuasi Relatif Obligasi | ERP < 0: SBN lebih menarik
-[R_ERP_04: (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) lessThan(?x, '0.0'^^xsd:double) -> (?e rdf:type ex:MahalVsObligasi)]
+[R_ERP_04: (ex:Param_R_ERP_04_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:equityRiskPremium ?x) lessThan(?x, ?prm1) -> (?e rdf:type ex:MahalVsObligasi) (?e ex:menerapkanPrinsip ex:PR_DAMODARAN_ERP)]
 
 # R-GOV-01 | Tata Kelola | Free float < 15% → risiko HSC/dikeluarkan indeks
-[R_GOV_01: (?e rdf:type ex:Emiten) (?e ex:freeFloatPersen ?f) lessThan(?f, '15.0'^^xsd:double) -> (?e rdf:type ex:RisikoHSC)]
+[R_GOV_01: (ex:Param_R_GOV_01_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:freeFloatPersen ?f) lessThan(?f, ?prm1) -> (?e rdf:type ex:RisikoHSC) (?e ex:menerapkanPrinsip ex:PR_BEI_FREEFLOAT)]
 
 # R-GOV-02 | Tata Kelola | Saham pengendali digadaikan ≥ 30% saat downtrend → risiko forced sell
-[R_GOV_02: (?e rdf:type ex:Emiten) (?e ex:sahamDigadaikanPersen ?g) ge(?g, '30.0'^^xsd:double) (?e rdf:type ex:TrenTurun) -> (?e rdf:type ex:RisikoForcedSellPengendali)]
+[R_GOV_02: (ex:Param_R_GOV_02_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:sahamDigadaikanPersen ?g) ge(?g, ?prm1) (?e rdf:type ex:TrenTurun) -> (?e rdf:type ex:RisikoForcedSellPengendali) (?e ex:menerapkanPrinsip ex:PR_LKH_TATAKELOLA)]
 
 # R-GOV-03 | Tata Kelola | Orang dalam membeli saat undervalued
-[R_GOV_03: (?e rdf:type ex:Emiten) (?e ex:transaksiOrangDalam ?t) ge(?t, 1) (?e rdf:type ex:Undervalued) -> (?e rdf:type ex:SinyalOrangDalam)]
+[R_GOV_03: (ex:Param_R_GOV_03_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:transaksiOrangDalam ?t) ge(?t, ?prm1) (?e rdf:type ex:Undervalued) -> (?e rdf:type ex:SinyalOrangDalam) (?e ex:menerapkanPrinsip ex:PR_LYNCH_ORANGDALAM)]
 
 # R-GOV-04 | Tata Kelola | Indikasi saham gorengan: free float < 20%, volume ≥ 3×, ARA ≥ 2 kali/5 hari, top-3 broker ≥ 60%
-[R_GOV_04: (?e rdf:type ex:Emiten) (?e ex:freeFloatPersen ?f) lessThan(?f, '20.0'^^xsd:double) (?e ex:rasioVolume ?v) ge(?v, '3.0'^^xsd:double) (?e ex:jumlahARA5Hari ?n) ge(?n, 2) (?e ex:konsentrasiBrokerTop3Persen ?c) ge(?c, '60.0'^^xsd:double) -> (?e rdf:type ex:IndikasiSahamGorengan)]
+[R_GOV_04: (ex:Param_R_GOV_04_1 ex:nilaiParameter ?prm1) (ex:Param_R_GOV_04_2 ex:nilaiParameter ?prm2) (ex:Param_R_GOV_04_3 ex:nilaiParameter ?prm3) (ex:Param_R_GOV_04_4 ex:nilaiParameter ?prm4) (?e rdf:type ex:Emiten) (?e ex:freeFloatPersen ?f) lessThan(?f, ?prm1) (?e ex:rasioVolume ?v) ge(?v, ?prm2) (?e ex:jumlahARA5Hari ?n) ge(?n, ?prm3) (?e ex:konsentrasiBrokerTop3Persen ?c) ge(?c, ?prm4) -> (?e rdf:type ex:IndikasiSahamGorengan) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-GOV-05 | Tata Kelola | Risiko pump & dump: gorengan + overvalued + RSI ≥ 80
-[R_GOV_05: (?e rdf:type ex:IndikasiSahamGorengan) (?e rdf:type ex:Overvalued) (?e ex:rsi14 ?r) ge(?r, '80.0'^^xsd:double) -> (?e rdf:type ex:RisikoPumpAndDump)]
+[R_GOV_05: (ex:Param_R_GOV_05_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:IndikasiSahamGorengan) (?e rdf:type ex:Overvalued) (?e ex:rsi14 ?r) ge(?r, ?prm1) -> (?e rdf:type ex:RisikoPumpAndDump) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-GOV-06 | Tata Kelola | Rencana BEI keluarkan HSC aktif → emiten free float rendah tertekan
 [R_GOV_06: (?e rdf:type ex:RisikoHSC) (ex:Ev_RencanaBEI_KeluarkanHSC rdf:type ex:PeristiwaAktif) -> (?e ex:ditekanOleh ex:Mv_PenghapusanHSC)]
 
 # R-GOV-07 | Tata Kelola | Pump & dump → hindari
-[R_GOV_07: (?e rdf:type ex:RisikoPumpAndDump) -> (?e rdf:type ex:SinyalHindari)]
+[R_GOV_07: (?e rdf:type ex:RisikoPumpAndDump) -> (?e rdf:type ex:SinyalHindari) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-GOV-08 | Tata Kelola | Forced sell pengendali → hindari
-[R_GOV_08: (?e rdf:type ex:RisikoForcedSellPengendali) -> (?e rdf:type ex:SinyalHindari)]
+[R_GOV_08: (?e rdf:type ex:RisikoForcedSellPengendali) -> (?e rdf:type ex:SinyalHindari) (?e ex:menerapkanPrinsip ex:PR_LKH_TATAKELOLA)]
 
 # R-ROB-01 | Robustness Skenario | Skor ekspektasi probabilistik = Σ p(skenario) × skor outlook; upside = Bull − Base; downside = Base − Bear
 [R_ROB_01: (?s rdf:type ex:Sektor) (?a1 rdf:type ex:PenilaianSektor) (?a1 ex:menilaiSektor ?s) (?a1 ex:dibawahSkenario ex:Skenario_Base_2027_2028) (?a1 ex:skorOutlook ?o1) (?a2 rdf:type ex:PenilaianSektor) (?a2 ex:menilaiSektor ?s) (?a2 ex:dibawahSkenario ex:Skenario_Bull_Pemulihan) (?a2 ex:skorOutlook ?o2) (?a3 rdf:type ex:PenilaianSektor) (?a3 ex:menilaiSektor ?s) (?a3 ex:dibawahSkenario ex:Skenario_Bear_Stagflasi) (?a3 ex:skorOutlook ?o3) (ex:Skenario_Base_2027_2028 ex:probabilitasSkenario ?p1) (ex:Skenario_Bull_Pemulihan ex:probabilitasSkenario ?p2) (ex:Skenario_Bear_Stagflasi ex:probabilitasSkenario ?p3) product(?p1, ?o1, ?x1) product(?p2, ?o2, ?x2) product(?p3, ?o3, ?x3) sum(?x1, ?x2, ?_t1) sum(?_t1, ?x3, ?ev) difference(?o2, ?o1, ?up) difference(?o1, ?o3, ?dn) -> (?s ex:skorEkspektasiProbabilistik ?ev) (?s ex:skorOutlookBase ?o1) (?s ex:skorOutlookBull ?o2) (?s ex:skorOutlookBear ?o3) (?s ex:upsideSkenario ?up) (?s ex:downsideSkenario ?dn)]
 
 # R-ROB-02 | Robustness Skenario | Robust: Base ≥ 7, Bull ≥ 7, Bear ≥ 2
-[R_ROB_02: (?s rdf:type ex:Sektor) (?s ex:skorOutlookBase ?a) ge(?a, 7) (?s ex:skorOutlookBull ?b) ge(?b, 7) (?s ex:skorOutlookBear ?c) ge(?c, 2) -> (?s rdf:type ex:SektorRobustLintasSkenario)]
+[R_ROB_02: (ex:Param_R_ROB_02_1 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_02_2 ex:nilaiParameter ?prm2) (ex:Param_R_ROB_02_3 ex:nilaiParameter ?prm3) (?s rdf:type ex:Sektor) (?s ex:skorOutlookBase ?a) ge(?a, ?prm1) (?s ex:skorOutlookBull ?b) ge(?b, ?prm2) (?s ex:skorOutlookBear ?c) ge(?c, ?prm3) -> (?s rdf:type ex:SektorRobustLintasSkenario) (?s ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-ROB-03 | Robustness Skenario | Asimetri positif: upside ≥ 1,5 × downside & ekspektasi ≥ 2
-[R_ROB_03: (?s rdf:type ex:Sektor) (?s ex:upsideSkenario ?u) (?s ex:downsideSkenario ?d) ge(?d, 0) product(?d, '1.5'^^xsd:double, ?d15) ge(?u, ?d15) (?s ex:skorEkspektasiProbabilistik ?e) ge(?e, '2.0'^^xsd:double) -> (?s rdf:type ex:SektorAsimetriPositif)]
+[R_ROB_03: (ex:Param_R_ROB_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_03_2 ex:nilaiParameter ?prm2) (ex:Param_R_ROB_03_3 ex:nilaiParameter ?prm3) (?s rdf:type ex:Sektor) (?s ex:upsideSkenario ?u) (?s ex:downsideSkenario ?d) ge(?d, ?prm1) product(?d, ?prm2, ?d15) ge(?u, ?d15) (?s ex:skorEkspektasiProbabilistik ?e) ge(?e, ?prm3) -> (?s rdf:type ex:SektorAsimetriPositif) (?s ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-ROB-04 | Konstruksi Portofolio | Sektor inti (core): bullish di skenario aktif & robust lintas skenario
-[R_ROB_04: (?s rdf:type ex:SektorBullish) (?s rdf:type ex:SektorRobustLintasSkenario) -> (?s rdf:type ex:SektorPilihanInti)]
+[R_ROB_04: (?s rdf:type ex:SektorBullish) (?s rdf:type ex:SektorRobustLintasSkenario) -> (?s rdf:type ex:SektorPilihanInti) (?s ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-ROB-05 | Konstruksi Portofolio | Sektor satelit: asimetri positif + peluang kontrarian
-[R_ROB_05: (?s rdf:type ex:SektorAsimetriPositif) (?s rdf:type ex:SektorPeluangKontrarian) -> (?s rdf:type ex:SektorPilihanSatelit)]
+[R_ROB_05: (?s rdf:type ex:SektorAsimetriPositif) (?s rdf:type ex:SektorPeluangKontrarian) -> (?s rdf:type ex:SektorPilihanSatelit) (?s ex:menerapkanPrinsip ex:PR_MARKS_SIKLUS)]
 
 # R-ROB-06a | Robustness Skenario | Kontribusi sektor berbasis ekspektasi probabilistik = 4
-[R_ROB_06a: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, '10.0'^^xsd:double) -> (?e ex:skorKontribusiSektorEV 4)]
+[R_ROB_06a: (ex:Param_R_ROB_06_BATAS3 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_06a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, ?prm1) -> (?e ex:skorKontribusiSektorEV ?prm2)]
 
 # R-ROB-06b | Robustness Skenario | Kontribusi sektor berbasis ekspektasi probabilistik = 2
-[R_ROB_06b: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, '6.0'^^xsd:double) lessThan(?v, '10.0'^^xsd:double) -> (?e ex:skorKontribusiSektorEV 2)]
+[R_ROB_06b: (ex:Param_R_ROB_06_BATAS2 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_06_BATAS3 ex:nilaiParameter ?prm2) (ex:Param_R_ROB_06b_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorKontribusiSektorEV ?prm3)]
 
 # R-ROB-06c | Robustness Skenario | Kontribusi sektor berbasis ekspektasi probabilistik = 0
-[R_ROB_06c: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, '2.0'^^xsd:double) lessThan(?v, '6.0'^^xsd:double) -> (?e ex:skorKontribusiSektorEV 0)]
+[R_ROB_06c: (ex:Param_R_ROB_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_06_BATAS2 ex:nilaiParameter ?prm2) (ex:Param_R_ROB_06c_1 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) ge(?v, ?prm1) lessThan(?v, ?prm2) -> (?e ex:skorKontribusiSektorEV ?prm3)]
 
 # R-ROB-06d | Robustness Skenario | Kontribusi sektor berbasis ekspektasi probabilistik = -3
-[R_ROB_06d: (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) lessThan(?v, '2.0'^^xsd:double) -> (?e ex:skorKontribusiSektorEV -3)]
+[R_ROB_06d: (ex:Param_R_ROB_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_ROB_06d_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:termasukSektor ?s) (?s ex:skorEkspektasiProbabilistik ?v) lessThan(?v, ?prm1) -> (?e ex:skorKontribusiSektorEV ?prm2)]
 
 # R-ADP-01a | Adaptif Regime | Poin smart money 2: akumulasi ≥ 20 & mengungguli pasar ≥ 5
-[R_ADP_01a: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '20.0'^^xsd:double) (?e ex:kekuatanRelatifPersen ?r) ge(?r, '5.0'^^xsd:double) -> (?e ex:poinSmartMoney 2)]
+[R_ADP_01a: (ex:Param_R_ADP_01a_1 ex:nilaiParameter ?prm1) (ex:Param_R_ADP_01a_2 ex:nilaiParameter ?prm2) (ex:Param_R_ADP_01a_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) (?e ex:kekuatanRelatifPersen ?r) ge(?r, ?prm2) -> (?e ex:poinSmartMoney ?prm3)]
 
 # R-ADP-01b | Adaptif Regime | Poin smart money 1: akumulasi ≥ 20 tetapi belum mengungguli pasar
-[R_ADP_01b: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, '20.0'^^xsd:double) (?e ex:kekuatanRelatifPersen ?r) lessThan(?r, '5.0'^^xsd:double) -> (?e ex:poinSmartMoney 1)]
+[R_ADP_01b: (ex:Param_R_ADP_01b_1 ex:nilaiParameter ?prm1) (ex:Param_R_ADP_01b_2 ex:nilaiParameter ?prm2) (ex:Param_R_ADP_01b_3 ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) ge(?a, ?prm1) (?e ex:kekuatanRelatifPersen ?r) lessThan(?r, ?prm2) -> (?e ex:poinSmartMoney ?prm3)]
 
 # R-ADP-01c | Adaptif Regime | Poin smart money 0: akumulasi < 20
-[R_ADP_01c: (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) lessThan(?a, '20.0'^^xsd:double) -> (?e ex:poinSmartMoney 0)]
+[R_ADP_01c: (ex:Param_R_ADP_01c_1 ex:nilaiParameter ?prm1) (ex:Param_R_ADP_01c_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorAccDistBroker ?a) lessThan(?a, ?prm1) -> (?e ex:poinSmartMoney ?prm2)]
 
 # R-ADP-02 | Adaptif Regime | SKOR ADAPTIF = Σ bobot(regime aktif) × pilar (9 pilar)
 [R_ADP_02: (?e rdf:type ex:Emiten) (?r rdf:type ex:RegimeAktif) (?r ex:bobotFundamental ?w1) (?r ex:bobotValuasi ?w2) (?r ex:bobotTeknikal ?w3) (?r ex:bobotBandar ?w4) (?r ex:bobotSentimen ?w5) (?r ex:bobotSektor ?w6) (?r ex:bobotRisiko ?w7) (?r ex:bobotLikuiditas ?w8) (?r ex:bobotSmartMoney ?w9) (?e ex:skorFundamental ?v1) (?e ex:skorValuasi ?v2) (?e ex:skorTeknikal ?v3) (?e ex:skorBandar ?v4) (?e ex:skorSentimen ?v5) (?e ex:skorKontribusiSektorEV ?v6) (?e ex:penaltiRisiko ?v7) (?e ex:poinLikuiditas ?v8) (?e ex:poinSmartMoney ?v9) product(?w1, ?v1, ?m1) product(?w2, ?v2, ?m2) product(?w3, ?v3, ?m3) product(?w4, ?v4, ?m4) product(?w5, ?v5, ?m5) product(?w6, ?v6, ?m6) product(?w7, ?v7, ?m7) product(?w8, ?v8, ?m8) product(?w9, ?v9, ?m9) sum(?m1, ?m2, ?_t1) sum(?_t1, ?m3, ?_t2) sum(?_t2, ?m4, ?_t3) sum(?_t3, ?m5, ?_t4) sum(?_t4, ?m6, ?_t5) sum(?_t5, ?m7, ?_t6) sum(?_t6, ?m8, ?_t7) sum(?_t7, ?m9, ?s) -> (?e ex:skorAdaptifRegime ?s)]
 
 # R-ADP-03 | Adaptif Regime | Top pick adaptif: skor adaptif ≥ ambang regime, sektor ekspektasi ≥ 2, penalti ≥ -1
-[R_ADP_03: (?e rdf:type ex:Emiten) (?r rdf:type ex:RegimeAktif) (?r ex:ambangTopPickAdaptif ?t) (?e ex:skorAdaptifRegime ?s) ge(?s, ?t) (?e ex:skorKontribusiSektorEV ?c) ge(?c, 0) (?e ex:penaltiRisiko ?p) ge(?p, -1) (?e ex:termasukSektor ?sk) -> (?e rdf:type ex:KandidatTopPickAdaptif) (?sk ex:topPickAdaptifSektor ?e)]
+[R_ADP_03: (ex:Param_R_ADP_03_1 ex:nilaiParameter ?prm1) (ex:Param_R_ADP_03_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?r rdf:type ex:RegimeAktif) (?r ex:ambangTopPickAdaptif ?t) (?e ex:skorAdaptifRegime ?s) ge(?s, ?t) (?e ex:skorKontribusiSektorEV ?c) ge(?c, ?prm1) (?e ex:penaltiRisiko ?p) ge(?p, ?prm2) (?e ex:termasukSektor ?sk) -> (?e rdf:type ex:KandidatTopPickAdaptif) (?sk ex:topPickAdaptifSektor ?e) (?e ex:menerapkanPrinsip ex:PR_DALIO_REGIME)]
 
-# R-KON-01a | Konfluensi | Bendera pilar skorFundamental ≥ 7: skorFundamental ∈ [7, +inf) → flagFundamental 1
-[R_KON_01a: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, 7) -> (?e ex:flagFundamental 1)]
+# R-KON-01a | Konfluensi | Bendera pilar skorFundamental ≥ 7: skorFundamental ∈ [R_KON_01_BATAS1, +inf) → flagFundamental 1
+[R_KON_01a: (ex:Param_R_KON_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_01a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) ge(?v, ?prm1) -> (?e ex:flagFundamental ?prm2)]
 
-# R-KON-01b | Konfluensi | Bendera pilar skorFundamental ≥ 7: skorFundamental ∈ [-inf, 7) → flagFundamental 0
-[R_KON_01b: (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) lessThan(?v, 7) -> (?e ex:flagFundamental 0)]
+# R-KON-01b | Konfluensi | Bendera pilar skorFundamental ≥ 7: skorFundamental ∈ [-inf, R_KON_01_BATAS1) → flagFundamental 0
+[R_KON_01b: (ex:Param_R_KON_01_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_01b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?v) lessThan(?v, ?prm1) -> (?e ex:flagFundamental ?prm2)]
 
-# R-KON-02a | Konfluensi | Bendera pilar skorValuasi ≥ 2: skorValuasi ∈ [2, +inf) → flagValuasi 1
-[R_KON_02a: (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) ge(?v, 2) -> (?e ex:flagValuasi 1)]
+# R-KON-02a | Konfluensi | Bendera pilar skorValuasi ≥ 2: skorValuasi ∈ [R_KON_02_BATAS1, +inf) → flagValuasi 1
+[R_KON_02a: (ex:Param_R_KON_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_02a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) ge(?v, ?prm1) -> (?e ex:flagValuasi ?prm2)]
 
-# R-KON-02b | Konfluensi | Bendera pilar skorValuasi ≥ 2: skorValuasi ∈ [-inf, 2) → flagValuasi 0
-[R_KON_02b: (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) lessThan(?v, 2) -> (?e ex:flagValuasi 0)]
+# R-KON-02b | Konfluensi | Bendera pilar skorValuasi ≥ 2: skorValuasi ∈ [-inf, R_KON_02_BATAS1) → flagValuasi 0
+[R_KON_02b: (ex:Param_R_KON_02_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_02b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) lessThan(?v, ?prm1) -> (?e ex:flagValuasi ?prm2)]
 
-# R-KON-03a | Konfluensi | Bendera pilar skorTeknikal ≥ 5: skorTeknikal ∈ [5, +inf) → flagTeknikal 1
-[R_KON_03a: (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?v) ge(?v, 5) -> (?e ex:flagTeknikal 1)]
+# R-KON-03a | Konfluensi | Bendera pilar skorTeknikal ≥ 5: skorTeknikal ∈ [R_KON_03_BATAS1, +inf) → flagTeknikal 1
+[R_KON_03a: (ex:Param_R_KON_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_03a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?v) ge(?v, ?prm1) -> (?e ex:flagTeknikal ?prm2)]
 
-# R-KON-03b | Konfluensi | Bendera pilar skorTeknikal ≥ 5: skorTeknikal ∈ [-inf, 5) → flagTeknikal 0
-[R_KON_03b: (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?v) lessThan(?v, 5) -> (?e ex:flagTeknikal 0)]
+# R-KON-03b | Konfluensi | Bendera pilar skorTeknikal ≥ 5: skorTeknikal ∈ [-inf, R_KON_03_BATAS1) → flagTeknikal 0
+[R_KON_03b: (ex:Param_R_KON_03_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_03b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?v) lessThan(?v, ?prm1) -> (?e ex:flagTeknikal ?prm2)]
 
-# R-KON-04a | Konfluensi | Bendera pilar skorBandar ≥ 3: skorBandar ∈ [3, +inf) → flagBandar 1
-[R_KON_04a: (?e rdf:type ex:Emiten) (?e ex:skorBandar ?v) ge(?v, 3) -> (?e ex:flagBandar 1)]
+# R-KON-04a | Konfluensi | Bendera pilar skorBandar ≥ 3: skorBandar ∈ [R_KON_04_BATAS1, +inf) → flagBandar 1
+[R_KON_04a: (ex:Param_R_KON_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_04a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorBandar ?v) ge(?v, ?prm1) -> (?e ex:flagBandar ?prm2)]
 
-# R-KON-04b | Konfluensi | Bendera pilar skorBandar ≥ 3: skorBandar ∈ [-inf, 3) → flagBandar 0
-[R_KON_04b: (?e rdf:type ex:Emiten) (?e ex:skorBandar ?v) lessThan(?v, 3) -> (?e ex:flagBandar 0)]
+# R-KON-04b | Konfluensi | Bendera pilar skorBandar ≥ 3: skorBandar ∈ [-inf, R_KON_04_BATAS1) → flagBandar 0
+[R_KON_04b: (ex:Param_R_KON_04_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_04b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorBandar ?v) lessThan(?v, ?prm1) -> (?e ex:flagBandar ?prm2)]
 
-# R-KON-05a | Konfluensi | Bendera pilar skorSentimen ≥ 1: skorSentimen ∈ [1, +inf) → flagSentimen 1
-[R_KON_05a: (?e rdf:type ex:Emiten) (?e ex:skorSentimen ?v) ge(?v, 1) -> (?e ex:flagSentimen 1)]
+# R-KON-05a | Konfluensi | Bendera pilar skorSentimen ≥ 1: skorSentimen ∈ [R_KON_05_BATAS1, +inf) → flagSentimen 1
+[R_KON_05a: (ex:Param_R_KON_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_05a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorSentimen ?v) ge(?v, ?prm1) -> (?e ex:flagSentimen ?prm2)]
 
-# R-KON-05b | Konfluensi | Bendera pilar skorSentimen ≥ 1: skorSentimen ∈ [-inf, 1) → flagSentimen 0
-[R_KON_05b: (?e rdf:type ex:Emiten) (?e ex:skorSentimen ?v) lessThan(?v, 1) -> (?e ex:flagSentimen 0)]
+# R-KON-05b | Konfluensi | Bendera pilar skorSentimen ≥ 1: skorSentimen ∈ [-inf, R_KON_05_BATAS1) → flagSentimen 0
+[R_KON_05b: (ex:Param_R_KON_05_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_05b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorSentimen ?v) lessThan(?v, ?prm1) -> (?e ex:flagSentimen ?prm2)]
 
-# R-KON-06a | Konfluensi | Bendera pilar skorKontribusiSektorEV ≥ 2: skorKontribusiSektorEV ∈ [2, +inf) → flagMakroSektor 1
-[R_KON_06a: (?e rdf:type ex:Emiten) (?e ex:skorKontribusiSektorEV ?v) ge(?v, 2) -> (?e ex:flagMakroSektor 1)]
+# R-KON-06a | Konfluensi | Bendera pilar skorKontribusiSektorEV ≥ 2: skorKontribusiSektorEV ∈ [R_KON_06_BATAS1, +inf) → flagMakroSektor 1
+[R_KON_06a: (ex:Param_R_KON_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_06a_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorKontribusiSektorEV ?v) ge(?v, ?prm1) -> (?e ex:flagMakroSektor ?prm2)]
 
-# R-KON-06b | Konfluensi | Bendera pilar skorKontribusiSektorEV ≥ 2: skorKontribusiSektorEV ∈ [-inf, 2) → flagMakroSektor 0
-[R_KON_06b: (?e rdf:type ex:Emiten) (?e ex:skorKontribusiSektorEV ?v) lessThan(?v, 2) -> (?e ex:flagMakroSektor 0)]
+# R-KON-06b | Konfluensi | Bendera pilar skorKontribusiSektorEV ≥ 2: skorKontribusiSektorEV ∈ [-inf, R_KON_06_BATAS1) → flagMakroSektor 0
+[R_KON_06b: (ex:Param_R_KON_06_BATAS1 ex:nilaiParameter ?prm1) (ex:Param_R_KON_06b_1 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorKontribusiSektorEV ?v) lessThan(?v, ?prm1) -> (?e ex:flagMakroSektor ?prm2)]
 
 # R-KON-07 | Konfluensi | Skor konfluensi = jumlah pilar bullish (0-6)
 [R_KON_07: (?e rdf:type ex:Emiten) (?e ex:flagFundamental ?a) (?e ex:flagValuasi ?b) (?e ex:flagTeknikal ?c) (?e ex:flagBandar ?d) (?e ex:flagSentimen ?f) (?e ex:flagMakroSektor ?g) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?_t2) sum(?_t2, ?d, ?_t3) sum(?_t3, ?f, ?_t4) sum(?_t4, ?g, ?s) -> (?e ex:skorKonfluensi ?s)]
 
 # R-KON-08 | Konfluensi | Konfluensi tinggi ≥ 5
-[R_KON_08: (?e rdf:type ex:Emiten) (?e ex:skorKonfluensi ?s) ge(?s, 5) -> (?e rdf:type ex:KonfluensiTinggi)]
+[R_KON_08: (ex:Param_R_KON_08_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorKonfluensi ?s) ge(?s, ?prm1) -> (?e rdf:type ex:KonfluensiTinggi) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-KON-09 | Konfluensi | Konfluensi rendah ≤ 2
-[R_KON_09: (?e rdf:type ex:Emiten) (?e ex:skorKonfluensi ?s) le(?s, 2) -> (?e rdf:type ex:KonfluensiRendah)]
+[R_KON_09: (ex:Param_R_KON_09_1 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorKonfluensi ?s) le(?s, ?prm1) -> (?e rdf:type ex:KonfluensiRendah) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
 
 # R-KON-10 | Konflik Sinyal | Fundamental kuat tetapi bandar distribusi
-[R_KON_10: (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:DistribusiBandar) -> (?e rdf:type ex:KonflikFundamentalVsBandar) (?e rdf:type ex:TungguKonfirmasi)]
+[R_KON_10: (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:DistribusiBandar) -> (?e rdf:type ex:KonflikFundamentalVsBandar) (?e rdf:type ex:TungguKonfirmasi) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-KON-11 | Konflik Sinyal | Tren naik tanpa fundamental
-[R_KON_11: (?e rdf:type ex:TrenNaik) (?e rdf:type ex:FundamentalLemah) -> (?e rdf:type ex:MomentumTanpaFundamental) (?e rdf:type ex:TungguKonfirmasi)]
+[R_KON_11: (?e rdf:type ex:TrenNaik) (?e rdf:type ex:FundamentalLemah) -> (?e rdf:type ex:MomentumTanpaFundamental) (?e rdf:type ex:TungguKonfirmasi) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-KON-12 | Konflik Sinyal | Sentimen positif tetapi bandar distribusi
-[R_KON_12: (?e rdf:type ex:SentimenPositif) (?e rdf:type ex:DistribusiBandar) -> (?e rdf:type ex:DistribusiSaatEuforia) (?e rdf:type ex:TungguKonfirmasi)]
+[R_KON_12: (?e rdf:type ex:SentimenPositif) (?e rdf:type ex:DistribusiBandar) -> (?e rdf:type ex:DistribusiSaatEuforia) (?e rdf:type ex:TungguKonfirmasi) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
 
 # R-KON-13 | Konflik Sinyal | Murah karena laba turun → tunggu
-[R_KON_13: (?e rdf:type ex:MurahKarenaLabaTurun) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:TungguKonfirmasi)]
+[R_KON_13: (?e rdf:type ex:MurahKarenaLabaTurun) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:TungguKonfirmasi) (?e ex:menerapkanPrinsip ex:PR_LYNCH_LABA)]
 
 # R-POS-01 | Manajemen Posisi | Ukuran posisi maks (% modal) = risiko per transaksi (regime) / (2 × ATR%) × 100
-[R_POS_01: (?e rdf:type ex:Emiten) (?r rdf:type ex:RegimeAktif) (?r ex:risikoPerTransaksiPersen ?x) (?e ex:atrPersen ?a) product(?a, '2.0'^^xsd:double, ?d) quotient(?x, ?d, ?q) product(?q, '100.0'^^xsd:double, ?u) -> (?e ex:ukuranPosisiMaksPersen ?u)]
+[R_POS_01: (ex:Param_R_POS_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_POS_01_2 ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?r rdf:type ex:RegimeAktif) (?r ex:risikoPerTransaksiPersen ?x) (?e ex:atrPersen ?a) product(?a, ?prm1, ?d) quotient(?x, ?d, ?q) product(?q, ?prm2, ?u) -> (?e ex:ukuranPosisiMaksPersen ?u)]
 
 # R-POS-02 | Manajemen Posisi | Konsentrasi tema: dua top pick adaptif berbagi komoditas pendapatan
-[R_POS_02: (?a rdf:type ex:KandidatTopPickAdaptif) (?b rdf:type ex:KandidatTopPickAdaptif) (?a ex:eksposurKomoditasPendapatan ?k) (?b ex:eksposurKomoditasPendapatan ?k) (?a ex:kodeSaham ?x) (?b ex:kodeSaham ?y) notEqual(?x, ?y) -> (?a ex:terkonsentrasiDengan ?b) (?a rdf:type ex:RisikoKonsentrasiTema)]
+[R_POS_02: (?a rdf:type ex:KandidatTopPickAdaptif) (?b rdf:type ex:KandidatTopPickAdaptif) (?a ex:eksposurKomoditasPendapatan ?k) (?b ex:eksposurKomoditasPendapatan ?k) (?a ex:kodeSaham ?x) (?b ex:kodeSaham ?y) notEqual(?x, ?y) -> (?a ex:terkonsentrasiDengan ?b) (?a rdf:type ex:RisikoKonsentrasiTema) (?a ex:menerapkanPrinsip ex:PR_DALIO_DIVERSIFIKASI)]
 
 # R-KAT-01 | Katalis | Katalis dekat: 0-45 hari ke depan
-[R_KAT_01: (?k rdf:type ex:Katalis) (?k ex:hariMenujuKatalis ?d) ge(?d, 0) le(?d, 45) -> (?k rdf:type ex:KatalisDekat)]
+[R_KAT_01: (ex:Param_R_KAT_01_1 ex:nilaiParameter ?prm1) (ex:Param_R_KAT_01_2 ex:nilaiParameter ?prm2) (?k rdf:type ex:Katalis) (?k ex:hariMenujuKatalis ?d) ge(?d, ?prm1) le(?d, ?prm2) -> (?k rdf:type ex:KatalisDekat) (?k ex:menerapkanPrinsip ex:PR_GREENBLATT_KATALIS)]
 
 # R-KAT-02 | Katalis | Sektor dengan katalis dekat
-[R_KAT_02: (?k rdf:type ex:KatalisDekat) (?k ex:katalisSektor ?s) -> (?s ex:sektorMemilikiKatalis ?k) (?s rdf:type ex:SektorKatalisDekat)]
+[R_KAT_02: (?k rdf:type ex:KatalisDekat) (?k ex:katalisSektor ?s) -> (?s ex:sektorMemilikiKatalis ?k) (?s rdf:type ex:SektorKatalisDekat) (?s ex:menerapkanPrinsip ex:PR_GREENBLATT_KATALIS)]
 
 # R-KAT-03 | Katalis | Routing katalis sektor ke emiten
 [R_KAT_03: (?k rdf:type ex:KatalisDekat) (?k ex:katalisSektor ?s) (?e ex:termasukSektor ?s) -> (?e ex:memilikiKatalisDekat ?k)]
@@ -877,44 +877,272 @@
 [R_KAT_04: (?k rdf:type ex:KatalisDekat) (?k ex:katalisIndeks ?i) (?e ex:anggotaIndeks ?i) -> (?e ex:memilikiKatalisDekat ?k)]
 
 # R-KAT-05 | Katalis | Top pick adaptif + katalis biner dekat → masuk bertahap
-[R_KAT_05: (?e ex:memilikiKatalisDekat ?k) (?k rdf:type ex:KatalisBiner) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:StrategiTrancheKatalisBiner)]
+[R_KAT_05: (?e ex:memilikiKatalisDekat ?k) (?k rdf:type ex:KatalisBiner) (?e rdf:type ex:KandidatTopPickAdaptif) -> (?e rdf:type ex:StrategiTrancheKatalisBiner) (?e ex:menerapkanPrinsip ex:PR_GREENBLATT_KATALIS)]
 
 # R-KAT-06 | Katalis | Kandidat akumulasi + katalis biner dekat → masuk bertahap
-[R_KAT_06: (?e ex:memilikiKatalisDekat ?k) (?k rdf:type ex:KatalisBiner) (?e rdf:type ex:KandidatAkumulasiBertahap) -> (?e rdf:type ex:StrategiTrancheKatalisBiner)]
+[R_KAT_06: (?e ex:memilikiKatalisDekat ?k) (?k rdf:type ex:KatalisBiner) (?e rdf:type ex:KandidatAkumulasiBertahap) -> (?e rdf:type ex:StrategiTrancheKatalisBiner) (?e ex:menerapkanPrinsip ex:PR_GREENBLATT_KATALIS)]
 
 # R-TES-01 | Tesis & Invalidasi | Tesis gugur: indikator di bawah ambang invalidasi bawah
-[R_TES_01: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) lessThan(?v, ?b) -> (?t rdf:type ex:TesisGugur)]
+[R_TES_01: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) lessThan(?v, ?b) -> (?t rdf:type ex:TesisGugur) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-02 | Tesis & Invalidasi | Tesis gugur: indikator di atas ambang invalidasi atas
-[R_TES_02: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiAtas ?a) greaterThan(?v, ?a) -> (?t rdf:type ex:TesisGugur)]
+[R_TES_02: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiAtas ?a) greaterThan(?v, ?a) -> (?t rdf:type ex:TesisGugur) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-03 | Tesis & Invalidasi | Tesis valid: indikator di dalam rentang
-[R_TES_03: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) ge(?v, ?b) (?t ex:ambangInvalidasiAtas ?a) le(?v, ?a) -> (?t rdf:type ex:TesisValid)]
+[R_TES_03: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) ge(?v, ?b) (?t ex:ambangInvalidasiAtas ?a) le(?v, ?a) -> (?t rdf:type ex:TesisValid) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-04 | Tesis & Invalidasi | Buffer ke batas bawah (%)
-[R_TES_04: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) greaterThan(?b, '0.0'^^xsd:double) difference(?v, ?b, ?d) quotient(?d, ?v, ?q) product(?q, '100.0'^^xsd:double, ?p) -> (?t ex:bufferBawahPersen ?p)]
+[R_TES_04: (ex:Param_R_TES_04_1 ex:nilaiParameter ?prm1) (ex:Param_R_TES_04_2 ex:nilaiParameter ?prm2) (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiBawah ?b) greaterThan(?b, ?prm1) difference(?v, ?b, ?d) quotient(?d, ?v, ?q) product(?q, ?prm2, ?p) -> (?t ex:bufferBawahPersen ?p)]
 
 # R-TES-05 | Tesis & Invalidasi | Buffer ke batas atas (%)
-[R_TES_05: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiAtas ?a) lessThan(?a, '100000000.0'^^xsd:double) difference(?a, ?v, ?d) quotient(?d, ?v, ?q) product(?q, '100.0'^^xsd:double, ?p) -> (?t ex:bufferAtasPersen ?p)]
+[R_TES_05: (ex:Param_R_TES_05_1 ex:nilaiParameter ?prm1) (ex:Param_R_TES_05_2 ex:nilaiParameter ?prm2) (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangInvalidasiAtas ?a) lessThan(?a, ?prm1) difference(?a, ?v, ?d) quotient(?d, ?v, ?q) product(?q, ?prm2, ?p) -> (?t ex:bufferAtasPersen ?p)]
 
 # R-TES-06 | Tesis & Invalidasi | Tesis rapuh: buffer bawah < 10%
-[R_TES_06: (?t rdf:type ex:TesisInvestasi) (?t ex:bufferBawahPersen ?p) lessThan(?p, '10.0'^^xsd:double) -> (?t rdf:type ex:TesisRapuh)]
+[R_TES_06: (ex:Param_R_TES_06_1 ex:nilaiParameter ?prm1) (?t rdf:type ex:TesisInvestasi) (?t ex:bufferBawahPersen ?p) lessThan(?p, ?prm1) -> (?t rdf:type ex:TesisRapuh) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-07 | Tesis & Invalidasi | Tesis rapuh: buffer atas < 10%
-[R_TES_07: (?t rdf:type ex:TesisInvestasi) (?t ex:bufferAtasPersen ?p) lessThan(?p, '10.0'^^xsd:double) -> (?t rdf:type ex:TesisRapuh)]
+[R_TES_07: (ex:Param_R_TES_07_1 ex:nilaiParameter ?prm1) (?t rdf:type ex:TesisInvestasi) (?t ex:bufferAtasPersen ?p) lessThan(?p, ?prm1) -> (?t rdf:type ex:TesisRapuh) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-08 | Tesis & Invalidasi | Tesis kontrarian terpicu: indikator di bawah ambang pemicu
-[R_TES_08: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangPemicuBawah ?x) lessThan(?v, ?x) -> (?t rdf:type ex:TesisTerpicu)]
+[R_TES_08: (?t rdf:type ex:TesisInvestasi) (?t ex:indikatorKunciTesis ?i) (?i ex:nilaiIndikator ?v) (?t ex:ambangPemicuBawah ?x) lessThan(?v, ?x) -> (?t rdf:type ex:TesisTerpicu) (?t ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-09 | Tesis & Invalidasi | Tesis gugur → sektor dipantau ketat
-[R_TES_09: (?t rdf:type ex:TesisGugur) (?t ex:tesisUntukSektor ?s) -> (?s rdf:type ex:SektorPerluPemantauanKetat)]
+[R_TES_09: (?t rdf:type ex:TesisGugur) (?t ex:tesisUntukSektor ?s) -> (?s rdf:type ex:SektorPerluPemantauanKetat) (?s ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-TES-10 | Tesis & Invalidasi | Tesis rapuh → sektor dipantau ketat
-[R_TES_10: (?t rdf:type ex:TesisRapuh) (?t ex:tesisUntukSektor ?s) -> (?s rdf:type ex:SektorPerluPemantauanKetat)]
+[R_TES_10: (?t rdf:type ex:TesisRapuh) (?t ex:tesisUntukSektor ?s) -> (?s rdf:type ex:SektorPerluPemantauanKetat) (?s ex:menerapkanPrinsip ex:PR_SOROS_TESIS)]
 
 # R-PRF-08 | Stakeholder | Persona moderat: top pick adaptif tanpa konflik
 [R_PRF_08: (?i rdf:type ex:InvestorRitel) (?i ex:memilikiProfilRisiko ex:ProfilModerat) (?e rdf:type ex:KandidatTopPickAdaptif) (?e rdf:type ex:KonfluensiTinggi) -> (?e ex:direkomendasikanUntuk ?i)]
 
 # R-PRF-09 | Stakeholder | Persona konservatif: akumulasi bertahap pada emiten berdividen
 [R_PRF_09: (?i rdf:type ex:InvestorRitel) (?i ex:memilikiProfilRisiko ex:ProfilKonservatif) (?e rdf:type ex:KandidatAkumulasiBertahap) (?e rdf:type ex:DividenAndalan) -> (?e ex:direkomendasikanUntuk ?i)]
+
+# R-LKH-01 | Pakar: Lo Kheng Hong | Mercy harga Bajaj: laba positif, PER ≤ batas LKH, PBV ≤ batas LKH
+[R_LKH_01: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_LKH_PER_MAKS ex:nilaiParameter ?prm2) (ex:Param_LKH_PBV_MAKS ex:nilaiParameter ?prm3) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) le(?p, ?prm2) (?e ex:pbv ?b) le(?b, ?prm3) -> (?e rdf:type ex:MercyHargaBajajLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
+
+# R-LKH-02 | Pakar: Lo Kheng Hong | Perusahaan sangat bagus boleh 'lewat sedikit' dari batas PER/PBV
+[R_LKH_02: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_LKH_PER_MAKS ex:nilaiParameter ?prm2) (ex:Param_LKH_TOLERANSI ex:nilaiParameter ?prm3) (ex:Param_LKH_PBV_MAKS ex:nilaiParameter ?prm4) (?e rdf:type ex:FundamentalKuat) (?e ex:per ?p) greaterThan(?p, ?prm1) product(?prm2, ?prm3, ?bp) le(?p, ?bp) (?e ex:pbv ?b) product(?prm4, ?prm3, ?bb) le(?b, ?bb) -> (?e rdf:type ex:MercyHargaBajajLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
+
+# R-LKH-03 | Pakar: Lo Kheng Hong | Tata kelola nomor satu: tanpa indikasi manipulasi laba & free float memenuhi ketentuan
+[R_LKH_03: (ex:Param_BENEISH_AMBANG ex:nilaiParameter ?prm1) (ex:Param_BEI_FREEFLOAT_MIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:beneishM ?m) le(?m, ?prm1) (?e ex:freeFloatPersen ?f) ge(?f, ?prm2) -> (?e rdf:type ex:TataKelolaBaikLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_TATAKELOLA) (?e ex:menerapkanPrinsip ex:PR_BENEISH_M) (?e ex:menerapkanPrinsip ex:PR_BEI_FREEFLOAT)]
+
+# R-LKH-04 | Pakar: Lo Kheng Hong | Laba besar: laba bersih (kapitalisasi ÷ PER) ≥ batas
+[R_LKH_04: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_LKH_LABA_MIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) (?e ex:kapitalisasiPasarT ?c) quotient(?c, ?p, ?l) ge(?l, ?prm2) -> (?e ex:labaBersihEstimasiT ?l) (?e rdf:type ex:LabaBesarLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_LABA)]
+
+# R-LKH-05 | Pakar: Lo Kheng Hong | Kandidat value LKH: murah + tata kelola baik + laba besar
+[R_LKH_05: (?e rdf:type ex:MercyHargaBajajLKH) (?e rdf:type ex:TataKelolaBaikLKH) (?e rdf:type ex:LabaBesarLKH) -> (?e rdf:type ex:KandidatValueLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
+
+# R-LKH-06 | Pakar: Lo Kheng Hong | Krisis adalah berkah: kandidat value LKH saat skor stres pasar ≥ batas regime krisis (parameter yang sama dengan R-REG)
+[R_LKH_06: (ex:Param_R_REG_BATAS3 ex:nilaiParameter ?prm1) (?e rdf:type ex:KandidatValueLKH) (?k rdf:type ex:KondisiPasarAktif) (?k ex:skorStresPasar ?s) ge(?s, ?prm1) -> (?e rdf:type ex:PeluangKrisisLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_KRISIS)]
+
+# R-LKH-07 | Pakar: Lo Kheng Hong | Bank incaran LKH: bank berlaba dengan PBV di bawah batas
+[R_LKH_07: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_LKH_PBV_BANK ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:per ?p) greaterThan(?p, ?prm1) (?e ex:pbv ?b) lessThan(?b, ?prm2) -> (?e rdf:type ex:BankMurahLKH) (?e ex:menerapkanPrinsip ex:PR_LKH_BANK)]
+
+# R-LKH-08a | Pakar: Lo Kheng Hong | Poin LKH = 1 bila PER & PBV memenuhi rumus 9 × 1
+[R_LKH_08a: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_LKH_PER_MAKS ex:nilaiParameter ?prm2) (ex:Param_LKH_PBV_MAKS ex:nilaiParameter ?prm3) (ex:Param_SATU ex:nilaiParameter ?prm4) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) le(?p, ?prm2) (?e ex:pbv ?b) le(?b, ?prm3) -> (?e ex:poinLKH ?prm4)]
+
+# R-LKH-08b | Pakar: Lo Kheng Hong | Poin LKH = 0 bila PER > batas
+[R_LKH_08b: (ex:Param_LKH_PER_MAKS ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) -> (?e ex:poinLKH ?prm2)]
+
+# R-LKH-08c | Pakar: Lo Kheng Hong | Poin LKH = 0 bila PBV > batas
+[R_LKH_08c: (ex:Param_LKH_PBV_MAKS ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pbv ?b) greaterThan(?b, ?prm1) -> (?e ex:poinLKH ?prm2)]
+
+# R-LKH-08d | Pakar: Lo Kheng Hong | Poin LKH = 0 bila merugi
+[R_LKH_08d: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) le(?p, ?prm1) -> (?e ex:poinLKH ?prm2)]
+
+# R-GRA-01 | Pakar: Benjamin Graham | PER × PBV
+[R_GRA_01: (ex:Param_NOL ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) (?e ex:pbv ?b) product(?p, ?b, ?x) -> (?e ex:perKaliPBV ?x)]
+
+# R-GRA-02 | Pakar: Benjamin Graham | Lolos Graham number: PER × PBV ≤ batas → poin 1
+[R_GRA_02: (ex:Param_GRAHAM_PERxPBV ex:nilaiParameter ?prm1) (ex:Param_SATU ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:perKaliPBV ?x) le(?x, ?prm1) -> (?e rdf:type ex:LolosGrahamNumber) (?e ex:poinGraham ?prm2) (?e ex:menerapkanPrinsip ex:PR_GRAHAM_DEFENSIF)]
+
+# R-GRA-03 | Pakar: Benjamin Graham | PER × PBV > batas → poin 0
+[R_GRA_03: (ex:Param_GRAHAM_PERxPBV ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:perKaliPBV ?x) greaterThan(?x, ?prm1) -> (?e ex:poinGraham ?prm2)]
+
+# R-GRA-04 | Pakar: Benjamin Graham | Merugi → poin 0
+[R_GRA_04: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) le(?p, ?prm1) -> (?e ex:poinGraham ?prm2)]
+
+# R-LYN-01 | Pakar: Peter Lynch | PEG = PER ÷ pertumbuhan EPS (%)
+[R_LYN_01: (ex:Param_NOL ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:per ?p) greaterThan(?p, ?prm1) (?e ex:pertumbuhanEPS ?g) greaterThan(?g, ?prm1) quotient(?p, ?g, ?r) -> (?e ex:pegRatio ?r)]
+
+# R-LYN-02 | Pakar: Peter Lynch | PEG ≤ batas menarik → poin 1
+[R_LYN_02: (ex:Param_LYNCH_PEG_MENARIK ex:nilaiParameter ?prm1) (ex:Param_SATU ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pegRatio ?r) le(?r, ?prm1) -> (?e rdf:type ex:PEGMenarik) (?e ex:poinLynch ?prm2) (?e ex:menerapkanPrinsip ex:PR_LYNCH_PEG)]
+
+# R-LYN-03 | Pakar: Peter Lynch | PEG > batas menarik → poin 0
+[R_LYN_03: (ex:Param_LYNCH_PEG_MENARIK ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pegRatio ?r) greaterThan(?r, ?prm1) -> (?e ex:poinLynch ?prm2)]
+
+# R-LYN-04 | Pakar: Peter Lynch | PEG ≥ batas mahal
+[R_LYN_04: (ex:Param_LYNCH_PEG_MAHAL ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:pegRatio ?r) ge(?r, ?prm1) -> (?e rdf:type ex:PEGMahal) (?e ex:menerapkanPrinsip ex:PR_LYNCH_PEG)]
+
+# R-LYN-05 | Pakar: Peter Lynch | Laba tidak tumbuh → poin 0
+[R_LYN_05: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?g) le(?g, ?prm1) -> (?e ex:poinLynch ?prm2)]
+
+# R-LYN-06 | Pakar: Peter Lynch | Merugi → poin 0
+[R_LYN_06: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:per ?p) le(?p, ?prm1) -> (?e ex:poinLynch ?prm2)]
+
+# R-LYN-07 | Pakar: Peter Lynch | BEDA DARI UMUM: mahal menurut PER band, tetapi wajar menurut pertumbuhan (PEG)
+[R_LYN_07: (?e rdf:type ex:Overvalued) (?e rdf:type ex:PEGMenarik) -> (?e rdf:type ex:PertumbuhanWajarLynch) (?e ex:menerapkanPrinsip ex:PR_LYNCH_PEG)]
+
+# R-BUF-01 | Pakar: Warren Buffett | Bisnis berkualitas (non-bank): ROE tinggi, utang kecil, margin tinggi
+[R_BUF_01: (ex:Param_BUF_ROE_MIN ex:nilaiParameter ?prm1) (ex:Param_BUF_DER_MAKS ex:nilaiParameter ?prm2) (ex:Param_BUF_NPM_MIN ex:nilaiParameter ?prm3) (?e rdf:type ex:EmitenNonKeuangan) (?e ex:roe ?r) ge(?r, ?prm1) (?e ex:der ?d) le(?d, ?prm2) (?e ex:npm ?n) ge(?n, ?prm3) -> (?e rdf:type ex:BisnisBerkualitasBuffett) (?e ex:menerapkanPrinsip ex:PR_BUFFETT_KUALITAS)]
+
+# R-BUF-02 | Pakar: Warren Buffett | Bank berkualitas: ROE tinggi & kredit macet rendah
+[R_BUF_02: (ex:Param_BUF_ROE_MIN ex:nilaiParameter ?prm1) (ex:Param_BUF_NPL_MAKS ex:nilaiParameter ?prm2) (?e rdf:type ex:EmitenPerbankan) (?e ex:roe ?r) ge(?r, ?prm1) (?e ex:npl ?n) le(?n, ?prm2) -> (?e rdf:type ex:BisnisBerkualitasBuffett) (?e ex:menerapkanPrinsip ex:PR_BUFFETT_KUALITAS)]
+
+# R-BUF-03 | Pakar: Warren Buffett | Greedy when others are fearful: bisnis berkualitas yang diberitakan negatif
+[R_BUF_03: (?e rdf:type ex:BisnisBerkualitasBuffett) (?e rdf:type ex:SentimenNegatif) -> (?e rdf:type ex:PeluangKontrarianBuffett) (?e ex:menerapkanPrinsip ex:PR_BUFFETT_KONTRARIAN)]
+
+# R-BUF-04 | Pakar: Warren Buffett | Greedy when others are fearful: bisnis berkualitas & murah saat pesimisme media pasar tinggi
+[R_BUF_04: (?e rdf:type ex:BisnisBerkualitasBuffett) (?e rdf:type ex:Undervalued) (?k rdf:type ex:TekananPesimismeMedia) -> (?e rdf:type ex:PeluangKontrarianBuffett) (?e ex:menerapkanPrinsip ex:PR_BUFFETT_KONTRARIAN) (?e ex:menerapkanPrinsip ex:PR_TETLOCK_MEDIA)]
+
+# R-ONL-01 | Pakar: William O'Neil | Poin CAN SLIM = 1 bila pertumbuhan EPS ≥ batas
+[R_ONL_01: (ex:Param_ONEIL_EPS_MIN ex:nilaiParameter ?prm1) (ex:Param_SATU ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?g) ge(?g, ?prm1) -> (?e ex:poinCANSLIM ?prm2)]
+
+# R-ONL-02 | Pakar: William O'Neil | Poin CAN SLIM = 0 bila pertumbuhan EPS < batas
+[R_ONL_02: (ex:Param_ONEIL_EPS_MIN ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?g) lessThan(?g, ?prm1) -> (?e ex:poinCANSLIM ?prm2)]
+
+# R-ONL-03 | Pakar: William O'Neil | Kandidat CAN SLIM: EPS tumbuh tinggi + volume breakout + tren naik + mengungguli pasar
+[R_ONL_03: (ex:Param_ONEIL_EPS_MIN ex:nilaiParameter ?prm1) (ex:Param_ONEIL_VOL_MIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:pertumbuhanEPS ?g) ge(?g, ?prm1) (?e ex:rasioVolume ?v) ge(?v, ?prm2) (?e rdf:type ex:TrenNaik) (?e rdf:type ex:OutperformPasar) -> (?e rdf:type ex:KandidatCANSLIM) (?e ex:menerapkanPrinsip ex:PR_ONEIL_CANSLIM)]
+
+# R-ONL-04 | Pakar: William O'Neil | Batas cut loss O'Neil = harga × (1 − batas %)
+[R_ONL_04: (ex:Param_SERATUS ex:nilaiParameter ?prm1) (ex:Param_ONEIL_CUTLOSS ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?h) difference(?prm1, ?prm2, ?q) product(?h, ?q, ?x) quotient(?x, ?prm1, ?c) -> (?e ex:hargaCutLossONeil ?c)]
+
+# R-MIN-01 | Pakar: Mark Minervini | Trend template: tren naik + dekat puncak 52 minggu + jauh dari dasar 52 minggu
+[R_MIN_01: (ex:Param_MIN_JARAK_HIGH ex:nilaiParameter ?prm1) (ex:Param_MIN_JARAK_LOW ex:nilaiParameter ?prm2) (?e rdf:type ex:TrenNaik) (?e ex:jarakHigh52wPersen ?h) ge(?h, ?prm1) (?e ex:jarakLow52wPersen ?l) ge(?l, ?prm2) -> (?e rdf:type ex:TrendTemplateMinervini) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
+
+# R-MIN-02 | Pakar: Mark Minervini | Fallen angel: harga jauh di bawah puncak 52 minggu → dihindari trader momentum
+[R_MIN_02: (ex:Param_MIN_JARAK_HIGH ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:jarakHigh52wPersen ?h) lessThan(?h, ?prm1) -> (?e rdf:type ex:FallenAngelMinervini) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
+
+# R-MIN-03 | Pakar: Minervini vs Lo Kheng Hong | KONFLIK ANTAR-PAKAR: murah bagi value investor, berbahaya bagi momentum trader
+[R_MIN_03: (?e rdf:type ex:FallenAngelMinervini) (?e rdf:type ex:KandidatValueLKH) -> (?e rdf:type ex:KonflikAntarPakar) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI)]
+
+# R-AND-01 | Pakar: Andy Senjaya | Breakout valid: pola bullish + volume konfirmasi + tren naik
+[R_AND_01: (ex:Param_ANDY_VOL_KONFIRMASI ex:nilaiParameter ?prm1) (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBullish) (?e ex:rasioVolume ?v) ge(?v, ?prm1) (?e rdf:type ex:TrenNaik) -> (?e rdf:type ex:BreakoutValidAndy) (?e ex:menerapkanPrinsip ex:PR_ANDY_TEKNIKAL)]
+
+# R-AND-02 | Pakar: Andy Senjaya | POLA BERBAHAYA: pola bullish tanpa volume = false breakout
+[R_AND_02: (ex:Param_ANDY_VOL_LEMAH ex:nilaiParameter ?prm1) (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBullish) (?e ex:rasioVolume ?v) lessThan(?v, ?prm1) -> (?e rdf:type ex:FalseBreakoutBahaya) (?e ex:menerapkanPrinsip ex:PR_ANDY_TEKNIKAL)]
+
+# R-HRT-01 | Pakar: William Hartanto | POLA BERBAHAYA: pola bullish saat bandar distribusi = bull trap
+[R_HRT_01: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBullish) (?e rdf:type ex:DistribusiBandar) -> (?e rdf:type ex:BullTrapBahaya) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
+
+# R-HRT-02 | Pakar: William Hartanto | BEDA DARI UMUM: pola bearish saat bandar akumulasi = bear trap (peluang)
+[R_HRT_02: (?e ex:terdeteksiPola ?p) (?p rdf:type ex:PolaBearish) (?e rdf:type ex:AkumulasiBandar) -> (?e rdf:type ex:BearTrapPeluang) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
+
+# R-HRT-03 | Pakar: William Hartanto | Bull trap → hindari
+[R_HRT_03: (?e rdf:type ex:BullTrapBahaya) -> (?e rdf:type ex:SinyalHindari) (?e ex:menerapkanPrinsip ex:PR_HARTANTO_BANDARTEKNIKAL)]
+
+# R-ELM-01 | Pakar: Ellen May | Jangan panic sell: blue chip berfundamental kuat yang sedang turun
+[R_ELM_01: (ex:Param_ELLEN_BLUECHIP_MCAP ex:nilaiParameter ?prm1) (ex:Param_ELLEN_TURUN ex:nilaiParameter ?prm2) (?e rdf:type ex:FundamentalKuat) (?e ex:kapitalisasiPasarT ?c) ge(?c, ?prm1) (?e ex:perubahanHarga20HariPersen ?d) le(?d, ?prm2) -> (?e rdf:type ex:JanganPanicSellEllenMay) (?e ex:menerapkanPrinsip ex:PR_ELLEN_BLUECHIP)]
+
+# R-ELM-02 | Pakar: Ellen May | Start small: ukuran posisi pemula = ukuran maksimum × porsi pemula
+[R_ELM_02: (ex:Param_ELLEN_START_SMALL ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:ukuranPosisiMaksPersen ?u) product(?u, ?prm1, ?x) -> (?e ex:ukuranPosisiPemulaPersen ?x)]
+
+# R-TIM-01 | Pakar: Timothy Ronald | Margin of safety: fundamental kuat dengan upside ke nilai wajar ≥ batas
+[R_TIM_01: (ex:Param_TIM_MOS_MIN ex:nilaiParameter ?prm1) (?e rdf:type ex:FundamentalKuat) (?e ex:potensiUpsidePersen ?u) ge(?u, ?prm1) -> (?e rdf:type ex:MarginOfSafetyTimothy) (?e ex:menerapkanPrinsip ex:PR_TIMOTHY_MOS)]
+
+# R-LUK-01 | Pakar: Lukas Setia Atmaja | Dividen mengalahkan SBN & berkelanjutan → poin 1
+[R_LUK_01: (ex:Param_LUKAS_DPR_MAKS ex:nilaiParameter ?prm1) (ex:Param_SATU ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:dividendYield ?y) (?k rdf:type ex:KondisiPasarAktif) (?k ex:yieldSBN10Y ?s) ge(?y, ?s) (?e ex:dpr ?d) le(?d, ?prm1) -> (?e rdf:type ex:DividenMengalahkanSBN) (?e ex:poinDividenLukas ?prm2) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
+
+# R-LUK-02 | Pakar: Lukas Setia Atmaja | Dividen di bawah yield SBN → poin 0
+[R_LUK_02: (ex:Param_NOLPOIN ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:dividendYield ?y) (?k rdf:type ex:KondisiPasarAktif) (?k ex:yieldSBN10Y ?s) lessThan(?y, ?s) -> (?e ex:poinDividenLukas ?prm1)]
+
+# R-LUK-03 | Pakar: Lukas Setia Atmaja | Payout terlalu tinggi → dividen tidak berkelanjutan, poin 0
+[R_LUK_03: (ex:Param_LUKAS_DPR_MAKS ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:dpr ?d) greaterThan(?d, ?prm1) -> (?e rdf:type ex:DividenTidakBerkelanjutan) (?e ex:poinDividenLukas ?prm2) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
+
+# R-AST-01a | Pakar: Gema Goeyardi (Astronacci) | Level retracement FIB_382: tertinggi − rasio × (tertinggi − terendah)
+[R_AST_01a: (ex:Param_FIB_382 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaSwingTinggi ?h) (?e ex:hargaSwingRendah ?l) difference(?h, ?l, ?r) product(?r, ?prm1, ?x) difference(?h, ?x, ?f) -> (?e ex:hargaFib382 ?f)]
+
+# R-AST-01b | Pakar: Gema Goeyardi (Astronacci) | Level retracement FIB_500: tertinggi − rasio × (tertinggi − terendah)
+[R_AST_01b: (ex:Param_FIB_500 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaSwingTinggi ?h) (?e ex:hargaSwingRendah ?l) difference(?h, ?l, ?r) product(?r, ?prm1, ?x) difference(?h, ?x, ?f) -> (?e ex:hargaFib500 ?f)]
+
+# R-AST-01c | Pakar: Gema Goeyardi (Astronacci) | Level retracement FIB_618: tertinggi − rasio × (tertinggi − terendah)
+[R_AST_01c: (ex:Param_FIB_618 ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaSwingTinggi ?h) (?e ex:hargaSwingRendah ?l) difference(?h, ?l, ?r) product(?r, ?prm1, ?x) difference(?h, ?x, ?f) -> (?e ex:hargaFib618 ?f)]
+
+# R-AST-02 | Pakar: Gema Goeyardi (Astronacci) | Jarak harga ke level 61,8% (%)
+[R_AST_02: (ex:Param_SERATUS ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:hargaPenutupan ?c) (?e ex:hargaFib618 ?f) difference(?c, ?f, ?d) quotient(?d, ?f, ?q) product(?q, ?prm1, ?p) -> (?e ex:jarakFib618Persen ?p)]
+
+# R-AST-03 | Pakar: Gema Goeyardi (Astronacci) | Zona harga Fibonacci beli: dekat 61,8% dan masih di atas MA200
+[R_AST_03: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_AST_TOL_HARGA ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:jarakFib618Persen ?p) difference(?prm1, ?prm2, ?lo) ge(?p, ?lo) le(?p, ?prm2) (?e ex:jarakMA200Persen ?m) ge(?m, ?prm1) -> (?e rdf:type ex:ZonaFibonacciBeli) (?e ex:menerapkanPrinsip ex:PR_GEMA_ASTRONACCI)]
+
+# R-AST-04 | Pakar: Gema Goeyardi (Astronacci) | Zona waktu pembalikan: tanggal siklus Astronacci dalam toleransi hari
+[R_AST_04: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_AST_TOL_HARI ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:hariMenujuPembalikanAstronacci ?d) difference(?prm1, ?prm2, ?lo) ge(?d, ?lo) le(?d, ?prm2) -> (?k rdf:type ex:ZonaWaktuPembalikan) (?k ex:menerapkanPrinsip ex:PR_GEMA_ASTRONACCI)]
+
+# R-AST-05 | Pakar: Gema Goeyardi (Astronacci) | Sinyal Astronacci: zona harga Fibonacci bertemu zona waktu
+[R_AST_05: (?e rdf:type ex:ZonaFibonacciBeli) (?k rdf:type ex:ZonaWaktuPembalikan) -> (?e rdf:type ex:SinyalReversalAstronacci) (?e ex:menerapkanPrinsip ex:PR_GEMA_ASTRONACCI)]
+
+# R-AST-06 | Pakar: Gema Goeyardi (4 dimensi) | Konfluensi 4 dimensi: waktu + teknikal + fundamental + makro-sektor
+[R_AST_06: (?e rdf:type ex:SinyalReversalAstronacci) (?e rdf:type ex:FundamentalKuat) (?e ex:termasukSektor ?s) (?s rdf:type ex:SektorBullish) -> (?e rdf:type ex:Konfluensi4DimensiGema) (?e ex:menerapkanPrinsip ex:PR_GEMA_4DIMENSI)]
+
+# R-GPR-01 | Pakar: Caldara & Iacoviello | GPR global tinggi → risk-off global & permintaan safe haven emas aktif
+[R_GPR_01: (ex:Param_CI_GPR_TINGGI ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:gprGlobal ?g) ge(?g, ?prm1) -> (?k rdf:type ex:RisikoGeopolitikTinggi) (ex:Mv_RiskOffGlobal rdf:type ex:PergerakanAktif) (ex:Mv_SafeHavenEmas rdf:type ex:PergerakanAktif) (?k ex:menerapkanPrinsip ex:PR_CI_GPR)]
+
+# R-GPR-02 | Pakar: Caldara & Iacoviello | GPR global ekstrem → premi risiko minyak aktif
+[R_GPR_02: (ex:Param_CI_GPR_EKSTREM ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:gprGlobal ?g) ge(?g, ?prm1) -> (?k rdf:type ex:RisikoGeopolitikEkstrem) (ex:Mv_HargaMinyakNaik rdf:type ex:PergerakanAktif) (?k ex:menerapkanPrinsip ex:PR_CI_GPR)]
+
+# R-GPR-03 | Pakar: Caldara & Iacoviello | Subindeks ancaman tinggi: dampak terjadi sebelum perang (threats)
+[R_GPR_03: (ex:Param_CI_GPR_ANCAMAN ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:gprAncaman ?g) ge(?g, ?prm1) -> (?k rdf:type ex:AncamanGeopolitikTinggi) (ex:Mv_RiskOffGlobal rdf:type ex:PergerakanAktif) (?k ex:menerapkanPrinsip ex:PR_CI_GPR)]
+
+# R-GLB-01 | Pakar: Robert Whaley | VIX tinggi = ketakutan global → risk-off global aktif
+[R_GLB_01: (ex:Param_WHALEY_VIX_TAKUT ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:vixLevel ?v) ge(?v, ?prm1) -> (?k rdf:type ex:PasarGlobalTakut) (ex:Mv_RiskOffGlobal rdf:type ex:PergerakanAktif) (?k ex:menerapkanPrinsip ex:PR_WHALEY_VIX)]
+
+# R-GLB-02 | Pakar: John Murphy (intermarket) | MSCI EM turun tajam → arus dana asing keluar dari emerging market
+[R_GLB_02: (ex:Param_MURPHY_EM_TURUN ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:perubahanMSCIEM1BulanPersen ?c) le(?c, ?prm1) -> (ex:Mv_AliranAsingKeluarEM rdf:type ex:PergerakanAktif)]
+
+# R-GLB-03 | Pakar: John Murphy (intermarket) | Indeks dolar AS kuat → tekanan pada rupiah & emerging market
+[R_GLB_03: (ex:Param_MURPHY_DXY_KUAT ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:dxyLevel ?d) ge(?d, ?prm1) -> (ex:Mv_DolarMenguat rdf:type ex:PergerakanAktif)]
+
+# R-GLB-04 | Pakar: John Murphy (intermarket) | Harga tembaga anjlok → logam industri melemah (sinyal perlambatan)
+[R_GLB_04: (ex:Param_MURPHY_TEMBAGA_TURUN ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:perubahanTembaga1BulanPersen ?c) le(?c, ?prm1) -> (ex:Mv_HargaLogamIndustriTurun rdf:type ex:PergerakanAktif)]
+
+# R-GLB-05 | Pakar: John Murphy (intermarket) | NASDAQ terkoreksi dalam → risk-off global
+[R_GLB_05: (ex:Param_MURPHY_NASDAQ_TURUN ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:perubahanNasdaq1BulanPersen ?c) le(?c, ?prm1) -> (ex:Mv_RiskOffGlobal rdf:type ex:PergerakanAktif)]
+
+# R-ACL-01 | Pakar: ACLED | Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif
+[R_ACL_01: (ex:Param_ACLED_LONJAKAN ex:nilaiParameter ?prm1) (?ev rdf:type ex:PeristiwaGeopolitik) (?ev ex:jumlahKejadianACLED30Hari ?n) (?ev ex:rataKejadianACLED30Hari ?b) product(?b, ?prm1, ?t) ge(?n, ?t) -> (?ev rdf:type ex:EskalasiKonflikTerukur) (?ev rdf:type ex:PeristiwaAktif) (?ev ex:menerapkanPrinsip ex:PR_ACLED_KONFLIK)]
+
+# R-ACL-02 | Pakar: ACLED | Konflik mereda: kejadian 30 hari ≤ kelipatan rata-rata
+[R_ACL_02: (ex:Param_ACLED_REDA ex:nilaiParameter ?prm1) (?ev rdf:type ex:PeristiwaGeopolitik) (?ev ex:jumlahKejadianACLED30Hari ?n) (?ev ex:rataKejadianACLED30Hari ?b) product(?b, ?prm1, ?t) le(?n, ?t) -> (?ev rdf:type ex:KonflikMereda) (?ev ex:menerapkanPrinsip ex:PR_ACLED_KONFLIK)]
+
+# R-TET-01 | Pakar: Paul Tetlock | Pesimisme media pasar tinggi (porsi berita negatif 30 hari)
+[R_TET_01: (ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:pesimismeMediaPersen ?p) ge(?p, ?prm1) -> (?k rdf:type ex:TekananPesimismeMedia) (?k ex:menerapkanPrinsip ex:PR_TETLOCK_MEDIA)]
+
+# R-TET-02 | Pakar: Paul Tetlock | Reversi ke fundamental: tekanan media pada emiten berkualitas & murah = peluang jangka pendek
+[R_TET_02: (?k rdf:type ex:TekananPesimismeMedia) (?e rdf:type ex:FundamentalKuat) (?e rdf:type ex:Undervalued) -> (?e rdf:type ex:PeluangReversiTetlock) (?e ex:menerapkanPrinsip ex:PR_TETLOCK_MEDIA)]
+
+# R-HOR-00 | Rekomendasi Horizon | Poin pakar nilai = poin LKH + poin Graham + poin Lynch
+[R_HOR_00: (?e rdf:type ex:Emiten) (?e ex:poinLKH ?a) (?e ex:poinGraham ?b) (?e ex:poinLynch ?c) sum(?a, ?b, ?_t1) sum(?_t1, ?c, ?s) -> (?e ex:poinPakarNilai ?s)]
+
+# R-HOR-K0a | Rekomendasi Horizon | Poin pasar pesimis = 1 bila porsi berita negatif ≥ batas Tetlock
+[R_HOR_K0a: (ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?prm1) (ex:Param_SATU ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:pesimismeMediaPersen ?p) ge(?p, ?prm1) -> (?k ex:poinPasarPesimis ?prm2)]
+
+# R-HOR-K0b | Rekomendasi Horizon | Poin pasar pesimis = 0 bila di bawah batas
+[R_HOR_K0b: (ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:pesimismeMediaPersen ?p) lessThan(?p, ?prm1) -> (?k ex:poinPasarPesimis ?prm2)]
+
+# R-HOR-K1 | Rekomendasi Horizon | Poin kontrarian emiten = poin pasar pesimis bila fundamental kuat & murah
+[R_HOR_K1: (ex:Param_KON_FUND_MIN ex:nilaiParameter ?prm1) (ex:Param_KON_VAL_MIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?f) ge(?f, ?prm1) (?e ex:skorValuasi ?v) ge(?v, ?prm2) (?k rdf:type ex:KondisiPasarAktif) (?k ex:poinPasarPesimis ?x) -> (?e ex:poinKontrarian ?x)]
+
+# R-HOR-K2 | Rekomendasi Horizon | Poin kontrarian = 0 bila fundamental di bawah batas
+[R_HOR_K2: (ex:Param_KON_FUND_MIN ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?f) lessThan(?f, ?prm1) -> (?e ex:poinKontrarian ?prm2)]
+
+# R-HOR-K3 | Rekomendasi Horizon | Poin kontrarian = 0 bila valuasi di bawah batas
+[R_HOR_K3: (ex:Param_KON_VAL_MIN ex:nilaiParameter ?prm1) (ex:Param_NOLPOIN ex:nilaiParameter ?prm2) (?e rdf:type ex:Emiten) (?e ex:skorValuasi ?v) lessThan(?v, ?prm1) -> (?e ex:poinKontrarian ?prm2)]
+
+# R-HOR-S1 | Rekomendasi Horizon | Skor SEKARANG = Σ bobot × (teknikal, bandar, sentimen, likuiditas, risiko, kontrarian)
+[R_HOR_S1: (ex:Param_W_S_TEK ex:nilaiParameter ?prm1) (ex:Param_W_S_BDR ex:nilaiParameter ?prm2) (ex:Param_W_S_SEN ex:nilaiParameter ?prm3) (ex:Param_W_S_LIK ex:nilaiParameter ?prm4) (ex:Param_W_S_RISK ex:nilaiParameter ?prm5) (ex:Param_W_S_KON ex:nilaiParameter ?prm6) (?e rdf:type ex:Emiten) (?e ex:skorTeknikal ?a) (?e ex:skorBandar ?b) (?e ex:skorSentimen ?c) (?e ex:poinLikuiditas ?d) (?e ex:penaltiRisiko ?f) (?e ex:poinKontrarian ?g) product(?a, ?prm1, ?x1) product(?b, ?prm2, ?x2) product(?c, ?prm3, ?x3) product(?d, ?prm4, ?x4) product(?f, ?prm5, ?x5) product(?g, ?prm6, ?x6) sum(?x1, ?x2, ?_t1) sum(?_t1, ?x3, ?_t2) sum(?_t2, ?x4, ?_t3) sum(?_t3, ?x5, ?_t4) sum(?_t4, ?x6, ?s) -> (?e ex:skorHorizonSekarang ?s)]
+
+# R-HOR-S2 | Rekomendasi Horizon | Masuk rekomendasi SEKARANG bila skor ≥ ambang
+[R_HOR_S2: (ex:Param_AMBANG_SEKARANG ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorHorizonSekarang ?s) ge(?s, ?prm1) -> (?e rdf:type ex:RekomendasiSekarang) (?e ex:menerapkanPrinsip ex:PR_ANDY_TEKNIKAL) (?e ex:menerapkanPrinsip ex:PR_FILBERT_BROKER) (?e ex:menerapkanPrinsip ex:PR_ELLEN_RISIKO)]
+
+# R-HOR-B1 | Rekomendasi Horizon | Skor BULANAN = Σ bobot × (fundamental, teknikal, bandar, sentimen, sektor EV, risiko, CAN SLIM)
+[R_HOR_B1: (ex:Param_W_B_FUN ex:nilaiParameter ?prm1) (ex:Param_W_B_TEK ex:nilaiParameter ?prm2) (ex:Param_W_B_BDR ex:nilaiParameter ?prm3) (ex:Param_W_B_SEN ex:nilaiParameter ?prm4) (ex:Param_W_B_SEK ex:nilaiParameter ?prm5) (ex:Param_W_B_RISK ex:nilaiParameter ?prm6) (ex:Param_W_B_CAN ex:nilaiParameter ?prm7) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?a) (?e ex:skorTeknikal ?b) (?e ex:skorBandar ?c) (?e ex:skorSentimen ?d) (?e ex:skorKontribusiSektorEV ?f) (?e ex:penaltiRisiko ?g) (?e ex:poinCANSLIM ?h) product(?a, ?prm1, ?x1) product(?b, ?prm2, ?x2) product(?c, ?prm3, ?x3) product(?d, ?prm4, ?x4) product(?f, ?prm5, ?x5) product(?g, ?prm6, ?x6) product(?h, ?prm7, ?x7) sum(?x1, ?x2, ?_t1) sum(?_t1, ?x3, ?_t2) sum(?_t2, ?x4, ?_t3) sum(?_t3, ?x5, ?_t4) sum(?_t4, ?x6, ?_t5) sum(?_t5, ?x7, ?s) -> (?e ex:skorHorizonBulanan ?s)]
+
+# R-HOR-B2 | Rekomendasi Horizon | Masuk rekomendasi BULANAN bila skor ≥ ambang
+[R_HOR_B2: (ex:Param_AMBANG_BULANAN ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorHorizonBulanan ?s) ge(?s, ?prm1) -> (?e rdf:type ex:RekomendasiBulanan) (?e ex:menerapkanPrinsip ex:PR_ONEIL_CANSLIM) (?e ex:menerapkanPrinsip ex:PR_MINERVINI_TREND)]
+
+# R-HOR-T1 | Rekomendasi Horizon | Skor TAHUNAN = Σ bobot × (fundamental, valuasi, sektor EV, risiko, dividen, poin pakar nilai)
+[R_HOR_T1: (ex:Param_W_T_FUN ex:nilaiParameter ?prm1) (ex:Param_W_T_VAL ex:nilaiParameter ?prm2) (ex:Param_W_T_SEK ex:nilaiParameter ?prm3) (ex:Param_W_T_RISK ex:nilaiParameter ?prm4) (ex:Param_W_T_DIV ex:nilaiParameter ?prm5) (ex:Param_W_T_PKR ex:nilaiParameter ?prm6) (ex:Param_W_T_KON ex:nilaiParameter ?prm7) (?e rdf:type ex:Emiten) (?e ex:skorFundamental ?a) (?e ex:skorValuasi ?b) (?e ex:skorKontribusiSektorEV ?c) (?e ex:penaltiRisiko ?d) (?e ex:poinDividenLukas ?f) (?e ex:poinPakarNilai ?g) (?e ex:poinKontrarian ?h) product(?a, ?prm1, ?x1) product(?b, ?prm2, ?x2) product(?c, ?prm3, ?x3) product(?d, ?prm4, ?x4) product(?f, ?prm5, ?x5) product(?g, ?prm6, ?x6) product(?h, ?prm7, ?x7) sum(?x1, ?x2, ?_t1) sum(?_t1, ?x3, ?_t2) sum(?_t2, ?x4, ?_t3) sum(?_t3, ?x5, ?_t4) sum(?_t4, ?x6, ?_t5) sum(?_t5, ?x7, ?s) -> (?e ex:skorHorizonTahunan ?s)]
+
+# R-HOR-T2 | Rekomendasi Horizon | Masuk rekomendasi TAHUNAN bila skor ≥ ambang
+[R_HOR_T2: (ex:Param_AMBANG_TAHUNAN ex:nilaiParameter ?prm1) (?e rdf:type ex:Emiten) (?e ex:skorHorizonTahunan ?s) ge(?s, ?prm1) -> (?e rdf:type ex:RekomendasiTahunan) (?e ex:menerapkanPrinsip ex:PR_LKH_VALUASI) (?e ex:menerapkanPrinsip ex:PR_BUFFETT_KUALITAS) (?e ex:menerapkanPrinsip ex:PR_LUKAS_DIVIDEN)]
 

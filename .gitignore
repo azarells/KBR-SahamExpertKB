@@ -6,3 +6,8 @@ package.json
 package-lock.json
 output/fuseki/fuseki.log
 output/fuseki/config_saham.ttl
+
+# v3: data hasil pengambilan real-time & kunci API (dibuat ulang otomatis; jangan di-commit)
+data/live/*
+!data/live/.gitkeep
+!data/live/kunci_api.env.contoh
