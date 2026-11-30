@@ -55,14 +55,14 @@ def seri(simbol, rentang="2y"):
 MATA_UANG = {"Kurs": "IDR", "Komoditas": "USD", "Yield": "%"}
 
 
-def _dari_yfinance(simbol, rentang):
+def _dari_yfinance(simbol, rentang, paralel=True):
     """Unduh massal lewat yfinance → {simbol: (o, h, l, c, v, meta)}. Simbol yang gagal tidak dimasukkan."""
     if yf is None or not simbol:
         return {}
     print(f"  yfinance: mengunduh {len(simbol)} simbol sekaligus ({rentang}) ...", flush=True)
     try:
         df = yf.download(simbol, period=rentang, interval="1d", group_by="ticker", auto_adjust=False,
-                         progress=False, threads=True)
+                         progress=False, threads=paralel)
     except Exception as e:
         print(f"  yfinance gagal: {e}", flush=True)
         return {}
@@ -89,6 +89,10 @@ def unduh_semua(simbol, rentang):
     """yfinance dulu; sisanya lewat chart API. Begitu chart API kena 429, sisa simbol dilewati (tidak menunggu lama)."""
     data = _dari_yfinance(simbol, rentang)
     sisa = [s for s in simbol if s not in data]
+    if sisa and yf is not None and data:  # mis. "database is locked" pada cache yfinance → ulang tanpa paralel
+        time.sleep(1)
+        data.update(_dari_yfinance(sisa, rentang, paralel=False))
+        sisa = [s for s in simbol if s not in data]
     gagal = {}
     if sisa:
         print(f"  chart API: {len(sisa)} simbol tersisa ...", flush=True)
