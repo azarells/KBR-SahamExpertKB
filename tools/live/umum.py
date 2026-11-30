@@ -46,7 +46,11 @@ def ambil(url, params=None, headers=None, data=None, timeout=25, ulang=2, jeda=1
                     raw = gzip.decompress(raw)
                 return raw
         except urllib.error.HTTPError as e:
-            err = e
+            try:
+                isi = e.read().decode("utf-8", "replace").strip().replace("\n", " ")[:300]
+            except Exception:
+                isi = ""
+            err = f"HTTP {e.code} {e.reason}" + (f" — {isi}" if isi else "")
             if e.code in (400, 401, 403, 404):
                 break
         except Exception as e:  # jaringan putus, timeout

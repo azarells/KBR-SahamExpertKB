@@ -12,7 +12,7 @@ Untuk tiap peristiwa di data/peta_acled.csv dihitung:
 Keluaran: data/live/acled_live.csv → dipakai aturan R-ACL-01/02 (lonjakan = eskalasi terukur).
 Catatan: tingkat akses akun ACLED tertentu hanya membuka data dengan jeda waktu; status dicatat di status_live.json.
 """
-import datetime, json, os, sys, time
+import datetime, json, os, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from umum import DATA, LIVE, ambil, baca_csv, catat_status, kunci, sekarang, tulis_csv
 
@@ -51,7 +51,7 @@ def simpan_token(r):
 
 def tanggal_kejadian(tok, negara, mulai, akhir, maks_halaman=40):
     tgl, hal = [], 1
-    q = ":OR:".join(f"country={n}" for n in negara)
+    q = ":OR:".join("country=" + urllib.parse.quote(n) for n in negara)
     while hal <= maks_halaman:
         url = f"{READ_URL}?_format=json&{q}&event_date={mulai}|{akhir}&event_date_where=BETWEEN&fields=event_date&limit=5000&page={hal}"
         j = json.loads(ambil(url, headers={"Authorization": f"Bearer {tok}"}, timeout=90))
