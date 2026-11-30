@@ -392,8 +392,13 @@ def overlay_live(rows):
         fb = fund.get(d["kode"])
         if fb:
             for k in ("per", "pbv", "roe", "f2", "f3", "epsg", "dy", "dpr", "mcap"):
-                if _num(fb.get(k)) is not None:
-                    d[k] = _num(fb[k])
+                v = _num(fb.get(k))
+                if v is None or (k == "dy" and not 0 <= v <= 50):  # nilai tidak wajar dari sumber → pakai data acuan
+                    continue
+                d[k] = v
+            if d["per"] > 0 and d["per5"] <= 0:
+                # Emiten berbalik laba (turnaround): belum ada PER historis positif untuk dibandingkan → netral (PER/PER5 = 1)
+                d["per5"] = d["per"]
             if _num(fb.get("harga_acuan")):
                 acuan = _num(fb["harga_acuan"])
             d["live"]["sumber_fundamental"] = fb.get("waktu", "")

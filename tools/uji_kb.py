@@ -650,7 +650,7 @@ WHATIF = [
      "Individu `ANTM`: `skorAccDistBroker` 45 → −30. Synchronize. Tipe ANTM: `BullTrapBahaya`, `SinyalHindari`.",
      {"ANTM": ("skorAccDistBroker", -30.0)}, "bulltrap"),
     ("W10", "What-if input teknikal", "Jika harga ANTM tepat di retracement Fibonacci 61,8% dan tanggal pembalikan Astronacci tinggal 1 hari, apakah sinyal Astronacci 4 dimensi muncul?",
-     "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga. `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
+     "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga, dan `jarakMA200Persen` = 5 (di atas MA200). `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
      {"Pasar_ID_Okt2026": ("hariMenujuPembalikanAstronacci", 1.0)}, "astro"),
 ]
 
@@ -668,6 +668,7 @@ for ind, perub in ubah.items():
         setattr(ns[ind], prop, [nilai])
 if mode == "astro":
     h = ns.ANTM.hargaPenutupan[0]; H = round(h * 1.3, 2); ns.ANTM.hargaSwingTinggi = [H]; ns.ANTM.hargaSwingRendah = [round(H - (H - h) / 0.618, 2)]
+    ns.ANTM.jarakMA200Persen = [5.0]  # syarat Gema: zona beli Fibonacci hanya berlaku saat harga di atas MA200
 base = {}
 if mode == "lkh":
     w0 = World(); o0 = w0.get_ontology(sys.argv[1] + "/output/SahamExpertKB_v2_inferred.owl").load()

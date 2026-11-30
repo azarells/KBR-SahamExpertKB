@@ -20,6 +20,17 @@ def pctv(x):
     return x * 100 if abs(x) <= 1.5 else x
 
 
+def yield_dividen(i, harga):
+    """Dividend yield dalam persen. Sejak yfinance 0.2.5x, `dividendYield` sudah berupa persen (0,66 = 0,66%),
+    jadi tidak boleh dikali 100 lagi. Urutan: dividendRate/harga → trailingAnnualDividendYield (pecahan) → dividendYield (persen)."""
+    rate = i.get("dividendRate") or i.get("trailingAnnualDividendRate")
+    if rate and harga:
+        return float(rate) / float(harga) * 100
+    if i.get("trailingAnnualDividendYield") is not None:
+        return float(i["trailingAnnualDividendYield"]) * 100
+    return None if i.get("dividendYield") is None else float(i["dividendYield"])
+
+
 def main():
     try:
         import yfinance as yf
@@ -31,9 +42,10 @@ def main():
         try:
             i = yf.Ticker(r["kode"] + ".JK").info
             bank = r.get("bank") == "1"
-            d = dict(kode=r["kode"], harga_acuan=i.get("currentPrice") or i.get("regularMarketPrice"),
+            harga = i.get("currentPrice") or i.get("regularMarketPrice")
+            d = dict(kode=r["kode"], harga_acuan=harga,
                      per=i.get("trailingPE"), pbv=i.get("priceToBook"), roe=pctv(i.get("returnOnEquity")),
-                     epsg=pctv(i.get("earningsGrowth")), dy=pctv(i.get("dividendYield")), dpr=pctv(i.get("payoutRatio")),
+                     epsg=pctv(i.get("earningsGrowth")), dy=yield_dividen(i, harga), dpr=pctv(i.get("payoutRatio")),
                      mcap=(i.get("marketCap") or 0) / 1e12 or None, waktu=sekarang().strftime("%Y-%m-%d"))
             if not bank:
                 de = i.get("debtToEquity")
