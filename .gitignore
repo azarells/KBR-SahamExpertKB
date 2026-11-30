@@ -14,3 +14,4 @@ data/live/*
 
 # logo hasil unduhan tools/unduh_logo.py (merek dagang milik masing-masing perusahaan; tidak ikut di-commit)
 dashboard/logo/
+dashboard/pakar/

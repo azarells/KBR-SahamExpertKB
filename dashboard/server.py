@@ -18,6 +18,7 @@ Pakai:
     python3 dashboard/server.py --interval 15 --no-browser
     python3 dashboard/server.py --interval 0            # tanpa pembaruan otomatis
 """
+import urllib.parse
 import argparse, csv, http.server, json, os, socketserver, subprocess, sys, threading, time, urllib.error, urllib.request, webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -144,6 +145,19 @@ def buat_handler(fuseki):
                 return self._proxy()
             if self.path.startswith("/api/perbarui"):
                 return self._json({"dimulai": jalankan_pembaruan(fuseki)})
+            if self.path.startswith("/api/foto"):
+                # unggah foto pakar milik pengguna sendiri → dashboard/pakar/<ID>.jpg (hanya berkas gambar, maks 5 MB)
+                import re as _re
+                pid = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("id", [""])[0]
+                n = int(self.headers.get("Content-Length") or 0)
+                if not _re.fullmatch(r"Pakar_\w+", pid) or not 0 < n <= 5_000_000:
+                    return self._json({"ok": False, "galat": "id atau ukuran berkas tidak valid"}, 400)
+                data = self.rfile.read(n)
+                if not (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[8:12] == b"WEBP"):
+                    return self._json({"ok": False, "galat": "berkas harus JPG, PNG, atau WEBP"}, 400)
+                os.makedirs(os.path.join(HERE, "pakar"), exist_ok=True)
+                open(os.path.join(HERE, "pakar", pid + ".jpg"), "wb").write(data)
+                return self._json({"ok": True})
             if self.path.startswith("/api/reset"):
                 try:
                     return self._json({"ok": True, "status": reset_fuseki(fuseki)})

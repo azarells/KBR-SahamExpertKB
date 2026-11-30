@@ -589,7 +589,15 @@ async function terapkanParameter() {
 // ------------------------------------------------------------------ biodata pakar
 let BIO_PILIH = null, BIO_KEL = "Semua", PK_PILIH = null;
 const inisial = n => n.replace(/^(Dr\.|Prof\.|Prof\. Dr\.)\s*/g, "").split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("");
-const avatar = (id, nm, besar = false) => `<span class="avatar ${besar ? "besar" : ""}">${inisial(nm)}${ASET.pakar.has(id + ".jpg") ? `<img alt="" src="pakar/${id}.jpg" onerror="this.remove()">` : ""}</span>`;
+async function unggahFoto(id, input) {
+  const f = input.files[0]; if (!f) return;
+  const r = await fetch("/api/foto?id=" + encodeURIComponent(id), { method: "POST", body: f });
+  const j = await r.json(); if (!j.ok) { input.closest(".foto-u").querySelector("small").textContent = j.galat; return; }
+  ASET.pakar.add(id + ".jpg"); FOTO_V = Date.now(); buka("biodata");
+}
+let FOTO_V = 0;
+const tombolFoto = id => `<label class="foto-u" onclick="event.stopPropagation()"><input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="unggahFoto('${id}', this)"><span class="tag">⤒ ${ASET.pakar.has(id + ".jpg") ? "Ganti" : "Unggah"} foto</span><small class="catatan"></small></label>`;
+const avatar = (id, nm, besar = false) => `<span class="avatar ${besar ? "besar" : ""}">${inisial(nm)}${ASET.pakar.has(id + ".jpg") ? `<img alt="" src="pakar/${id}.jpg?v=${FOTO_V}" onerror="this.remove()">` : ""}</span>`;
 async function tugasBiodata() {
   const P = await q(`SELECT ?pk (SAMPLE(?l) AS ?nama) (SAMPLE(?a) AS ?area) (SAMPLE(?k) AS ?kel) (SAMPLE(?c) AS ?cat) (SAMPLE(?u) AS ?url) (COUNT(DISTINCT ?pr) AS ?nPr) (COUNT(DISTINCT ?x) AS ?nPar) WHERE {
   ?pk a ex:Pakar ; rdfs:label ?l ; ex:areaKeahlian ?a ; ex:kelompokPakar ?k . OPTIONAL { ?pk rdfs:comment ?c } OPTIONAL { ?pk ex:urlSumber ?u }
@@ -617,8 +625,8 @@ async function tugasBiodata() {
   <div class="pakar-grid">${tampilP.map(p => `<div class="p-card" onclick="BIO_PILIH='${id(p)}';buka('biodata');scrollTo(0,0)">
     <div class="p-atas">${avatar(id(p), p.nama)}<div><b>${esc(p.nama)}</b><small>${esc(p.kel)}</small></div></div>
     <div class="p-isi">${esc(p.area)}</div>
-    <div class="p-stat"><span class="tag">${p.nPr} prinsip</span><span class="tag">${nAt[p.nama]?.size || 0} aturan</span><span class="tag">${p.nPar} angka acuan</span></div></div>`).join("")}</div>
-  <p class="catatan">Foto tidak disertakan. Bila ingin menampilkan foto, simpan sendiri berkas <code>dashboard/pakar/&lt;ID&gt;.jpg</code> (mis. <code>Pakar_LoKhengHong.jpg</code>); tanpa foto, inisial yang ditampilkan.</p>`);
+    <div class="p-stat"><span class="tag">${p.nPr} prinsip</span><span class="tag">${nAt[p.nama]?.size || 0} aturan</span><span class="tag">${p.nPar} angka acuan</span>${tombolFoto(id(p))}</div></div>`).join("")}</div>
+  <p class="catatan">Foto tidak disertakan sistem. Anda bisa memasang foto sendiri lewat tombol <b>Unggah foto</b> di tiap kartu (tersimpan di <code>dashboard/pakar/&lt;ID&gt;.jpg</code>, tidak ikut di-commit); tanpa foto, inisial yang ditampilkan.</p>`);
 }
 
 // ------------------------------------------------------------------ aturan SWRL
