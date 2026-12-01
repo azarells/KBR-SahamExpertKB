@@ -162,3 +162,5 @@ textarea.sparql{width:100%;min-height:210px;font:12.5px/1.5 ui-monospace,SFMono-
 .sl-atas,.sl-bawah{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.sl-nilai{font-weight:700;font-size:16px;color:var(--utama);font-variant-numeric:tabular-nums}
 .sl input[type=range]{width:100%;padding:0;border:0;accent-color:var(--utama);min-width:0}
 .kamus .km dt{margin-top:12px}
+.sk-ik{width:34px;height:34px;border-radius:9px;background:var(--aksen-bg);color:var(--utama);display:flex;align-items:center;justify-content:center;margin-bottom:4px}.sk-ik svg{width:19px;height:19px}
+.sk.on .sk-ik{background:var(--utama);color:#fff}

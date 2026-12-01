@@ -149,8 +149,8 @@ async function tugasDashboard() {
   tampil(`<div class="kepala"><div><h1>Dashboard</h1><p class="sub">Ringkasan pasar & rekomendasi pakar hari ini. Klik kartu atau saham untuk jawaban lengkap.</p></div></div>
   <div class="kpi">
     <div onclick="buka('pasar')"><small>${logoPasar("^JKSE", 20)} IHSG</small><b>${f(ih, 0)}</b><span class="kecil">${pct(ih1, 2)} hari ini · ${pct(ubah("^JKSE", 21), 1)} 1 bln</span></div>
-    <div onclick="buka('pasar')"><small>◎ Regime pasar</small><b class="${warnaStres}" style="font-size:18px;line-height:1.35">${esc(reg[0]?.label || "-")}</b><span class="kecil">Skor stres ${f(stres, 0)} / 12</span></div>
-    <div onclick="buka('geo')"><small>⊕ Risiko geopolitik (GPR)</small><b>${f(k.gprGlobal, 0)}</b><span class="kecil">ancaman ${f(k.gprAncaman, 0)} · normal = 100</span></div>
+    <div onclick="buka('pasar')"><small>Regime pasar</small><b class="${warnaStres}" style="font-size:18px;line-height:1.35">${esc(reg[0]?.label || "-")}</b><span class="kecil">Skor stres ${f(stres, 0)} / 12</span></div>
+    <div onclick="buka('geo')"><small>Risiko geopolitik (GPR)</small><b>${f(k.gprGlobal, 0)}</b><span class="kecil">ancaman ${f(k.gprAncaman, 0)} · normal = 100</span></div>
     <div onclick="buka('pasar')"><small>${logoPasar("IDR=X", 20)} USD/IDR</small><b>${f(k.kursUSDIDR, 0)}</b><span class="kecil">${pct(ubah("IDR=X", 1), 2)} hari ini</span></div>
     <div onclick="buka('pasar')"><small>${logoPasar("GC=F", 20)} Emas (US$/oz)</small><b>${f(k.emasUSD, 0)}</b><span class="kecil">${pct(ubah("GC=F", 21), 1)} 1 bln</span></div>
   </div>
@@ -164,10 +164,10 @@ async function tugasDashboard() {
       <button class="ghost" style="width:100%;margin-top:10px" onclick="buka('profil')">＋ Sesuaikan dengan profil risiko saya</button></div>
   </div>
   <div class="kpi">
-    <div onclick="buka('sekarang')"><small>⚡ Layak dibeli hari ini</small><b class="naik">${n.s}</b><span class="kecil">saham lolos ambang jangka pendek</span></div>
-    <div onclick="buka('bulanan')"><small>◷ Layak 1 bulan</small><b class="naik">${n.b}</b><span class="kecil">CAN SLIM, tren, bandar</span></div>
-    <div onclick="buka('tahunan')"><small>▣ Layak disimpan 1 tahun</small><b class="naik">${n.t}</b><span class="kecil">value investing & dividen</span></div>
-    <div onclick="buka('hindari')"><small>⚠ Sebaiknya dihindari</small><b class="turun">${n.h}</b><span class="kecil">pola bahaya & risiko fundamental</span></div>
+    <div onclick="buka('sekarang')"><small>Layak dibeli hari ini</small><b class="naik">${n.s}</b><span class="kecil">saham lolos ambang jangka pendek</span></div>
+    <div onclick="buka('bulanan')"><small>Layak 1 bulan</small><b class="naik">${n.b}</b><span class="kecil">CAN SLIM, tren, bandar</span></div>
+    <div onclick="buka('tahunan')"><small>Layak disimpan 1 tahun</small><b class="naik">${n.t}</b><span class="kecil">value investing & dividen</span></div>
+    <div onclick="buka('hindari')"><small>Sebaiknya dihindari</small><b class="turun">${n.h}</b><span class="kecil">pola bahaya & risiko fundamental</span></div>
   </div>
   <div class="dash-grid2">
     <div class="kartu"><div class="kepala"><h3>Pergerakan saham</h3></div>
@@ -531,13 +531,13 @@ function banding(a, b) {
   ${Object.keys(a.n).map(c => `<tr><td>${c}</td><td class="n">${a.n[c]} saham</td><td>${b.n[c]} saham ${a.n[c] !== b.n[c] ? `<span class="tag info">${num(b.n[c]) - num(a.n[c]) > 0 ? "+" : ""}${num(b.n[c]) - num(a.n[c])}</span>` : ""}</td></tr>`).join("")}</table></div>`;
 }
 const SKENARIO = [
-  { ik: "🌍", judul: "Perang besar pecah", ket: "Konflik bersenjata antarnegara meluas, berita perang mendominasi.", ubah: { gprGlobal: () => 230, gprAncaman: () => 260 } },
-  { ik: "😱", judul: "Pasar global panik", ket: "Investor dunia ketakutan dan menjual saham (indeks VIX melonjak).", ubah: { vixLevel: () => 40 } },
-  { ik: "📰", judul: "Berita buruk mendominasi", ket: "Tiga dari empat berita pasar bernada negatif.", ubah: { pesimismeMediaPersen: () => 75 } },
-  { ik: "💸", judul: "Rupiah melemah tajam", ket: "Dolar AS naik 10% dan risiko utang Indonesia naik.", ubah: { kursUSDIDR: v => Math.round(v * 1.1), cds5YBps: v => Math.max(180, Math.round(v * 1.6)) } },
-  { ik: "🛢️", judul: "Harga minyak melonjak", ket: "Harga minyak Brent naik 30%, misalnya karena jalur pasokan terganggu.", ubah: { brentUSD: v => +(v * 1.3).toFixed(1) } },
-  { ik: "🪙", judul: "Harga emas jatuh", ket: "Harga emas turun 15%, menguji saham tambang emas.", ubah: { emasUSD: v => Math.round(v * 0.85) } },
-  { ik: "☀️", judul: "Kondisi kembali tenang", ket: "Geopolitik reda, pasar global tenang, berita lebih positif.", ubah: { gprGlobal: () => 90, gprAncaman: () => 90, vixLevel: () => 14, pesimismeMediaPersen: () => 30 } },
+  { ik: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', judul: "Eskalasi konflik bersenjata", ket: "Konflik antarnegara meluas; indeks risiko geopolitik naik ke tingkat ekstrem.", ubah: { gprGlobal: () => 230, gprAncaman: () => 260 } },
+  { ik: '<path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/>', judul: "Kepanikan pasar global", ket: "Investor global melepas saham secara serentak; indeks VIX melonjak ke 40.", ubah: { vixLevel: () => 40 } },
+  { ik: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>', judul: "Sentimen berita negatif", ket: "Tiga dari empat berita pasar dalam 30 hari terakhir bernada negatif.", ubah: { pesimismeMediaPersen: () => 75 } },
+  { ik: '<path d="M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>', judul: "Pelemahan tajam rupiah", ket: "Dolar AS naik 10% dan risiko utang Indonesia naik.", ubah: { kursUSDIDR: v => Math.round(v * 1.1), cds5YBps: v => Math.max(180, Math.round(v * 1.6)) } },
+  { ik: '<ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>', judul: "Lonjakan harga minyak", ket: "Harga minyak Brent naik 30%, misalnya karena jalur pasokan terganggu.", ubah: { brentUSD: v => +(v * 1.3).toFixed(1) } },
+  { ik: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 13l3 3 3-3"/>', judul: "Penurunan harga emas", ket: "Harga emas turun 15%; berdampak pada emiten tambang emas.", ubah: { emasUSD: v => Math.round(v * 0.85) } },
+  { ik: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', judul: "Kondisi kembali normal", ket: "Ketegangan geopolitik mereda, pasar global stabil, pemberitaan lebih positif.", ubah: { gprGlobal: () => 90, gprAncaman: () => 90, vixLevel: () => 14, pesimismeMediaPersen: () => 30 } },
 ];
 // rentang slider & cara membaca angka dalam bahasa sehari-hari
 const SLIDER = {
@@ -566,7 +566,7 @@ async function tugasSimulasi() {
   tampil(`<h1>Simulasi: bagaimana jika terjadi…?</h1>
   <p class="sub">Coba bayangkan sebuah kejadian, lalu lihat bagaimana rekomendasi para pakar berubah. Ini hanya simulasi: data asli tidak berubah.</p>
   <h3>1. Pilih kejadian</h3>
-  <div class="skenario">${SKENARIO.map((x, i) => `<button class="sk" id="sk-${i}" onclick="pilihSkenario(${i})"><span class="sk-ik">${x.ik}</span><b>${x.judul}</b><small>${x.ket}</small></button>`).join("")}</div>
+  <div class="skenario">${SKENARIO.map((x, i) => `<button class="sk" id="sk-${i}" onclick="pilihSkenario(${i})"><span class="sk-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${x.ik}</svg></span><b>${x.judul}</b><small>${x.ket}</small></button>`).join("")}</div>
   <h3 style="margin-top:18px">2. Atur sendiri <small>geser kalau ingin lebih tepat; angka "sekarang" = kondisi nyata hari ini</small></h3>
   <div class="kartu"><div class="sl-grid">${slider}</div>
     <details class="dasar"><summary>Pengaturan lanjutan (Astronacci)</summary><div class="input" style="margin-top:8px"><label>Hari menuju tanggal siklus Astronacci (Gema Goeyardi)<input id="sim-hariMenujuPembalikanAstronacci" type="number" min="0" step="1" value="${isNaN(num(k.hariMenujuPembalikanAstronacci)) ? "" : num(k.hariMenujuPembalikanAstronacci)}" placeholder="kosong = tidak ada siklus dekat"></label></div></details>
