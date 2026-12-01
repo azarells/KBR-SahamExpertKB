@@ -148,3 +148,17 @@ textarea.sparql{width:100%;min-height:210px;font:12.5px/1.5 ui-monospace,SFMono-
 .dash-grid .kartu,.dash-grid2 .kartu{margin-bottom:0}
 @media(max-width:1100px){.dash-grid,.dash-grid2{grid-template-columns:1fr}}
 .ring .nama{max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dua-tombol button{font-size:13px;padding:7px 8px}
+
+/* ---------- muat ulang tugas yang sama: isi lama diredupkan, nilai input tetap ---------- */
+#isi.memuat{opacity:.55;pointer-events:none;transition:opacity .15s}
+.brand img{object-fit:contain}
+/* ---------- simulasi ramah pemula ---------- */
+.skenario{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sk{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;color:var(--teks);border:1px solid var(--garis);border-radius:12px;padding:14px;font-weight:400;box-shadow:var(--bayang)}
+.sk:hover{background:#fff;border-color:var(--aksen)}.sk.on{border:2px solid var(--utama);background:var(--aksen-bg);padding:13px}
+.sk b{font-size:14.5px;color:var(--utama)}.sk small{color:var(--redup);font-size:12.5px;line-height:1.4}.sk-ik{font-size:24px;line-height:1}
+.sl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px 22px}
+.sl{border:1px solid var(--garis);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.sl.berubah{border-color:var(--aksen);background:#fbfdff}
+.sl-atas,.sl-bawah{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.sl-nilai{font-weight:700;font-size:16px;color:var(--utama);font-variant-numeric:tabular-nums}
+.sl input[type=range]{width:100%;padding:0;border:0;accent-color:var(--utama);min-width:0}
+.kamus .km dt{margin-top:12px}

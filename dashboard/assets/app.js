@@ -3,7 +3,7 @@
 const NS = "http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#";
 const PFX = `PREFIX ex: <${NS}>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n`;
 const PELLET = "saham-pellet", LIVE = "saham";
-let LOG = [], EMITEN = [], TUGAS = "dashboard", PASAR_DATA = [], SERI = {}, CEK_KODE = "ANTM";
+let SEBELUM = null, LOG = [], EMITEN = [], TUGAS = "dashboard", PASAR_DATA = [], SERI = {}, CEK_KODE = "ANTM";
 
 // ------------------------------------------------------------------ utilitas
 async function q(query, ds = PELLET) {
@@ -34,7 +34,7 @@ function dasar(teks = "") {
 }
 function galat(e) { $("#isi").innerHTML += `<p class="galat">Gagal menanyai knowledge base: ${esc(e.message)}<br>Pastikan Fuseki sudah menyala (./dashboard/start_demo.sh).</p>`; }
 function pilihEmiten(id, nilai = "ANTM") {
-  return `<label>Kode saham<select id="${id}">${EMITEN.map(e => `<option value="${e.kode}" ${e.kode === nilai ? "selected" : ""}>${e.kode} — ${esc(nama(e.label))}</option>`).join("")}</select></label>`;
+  return `<label>Kode saham<select id="${id}">${EMITEN.map(e => `<option value="${e.kode}" ${e.kode === nilai ? "selected" : ""}>${e.kode} (${esc(nama(e.label))})</option>`).join("")}</select></label>`;
 }
 
 // ------------------------------------------------------------------ riwayat harga, logo, running ticker
@@ -496,7 +496,7 @@ async function tugasPakar() {
   const em = await q(`SELECT (SAMPLE(?cl) AS ?kesimpulan) (GROUP_CONCAT(DISTINCT ?kode; separator=", ") AS ?emiten) WHERE { ?c ex:prinsipPenentu ?p ; rdfs:label ?cl ; ex:sifatKesimpulan ?sf . ?p ex:dikemukakanOleh ex:${id} .
   ?e a ?c ; ex:kodeSaham ?kode . FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?c`);
   tampil(`<h1>Apa kata para pakar?</h1><p class="sub">${daftarP.length} pakar dimodelkan. Setiap aturan SWRL berasal dari prinsip seorang pakar; angka acuannya bisa dilihat dan diubah.</p>
-  <div class="input"><label>Pakar<select id="pk" onchange="buka('pakar')">${daftarP.map(p => `<option value="${p.pk}" ${p.pk === pilih ? "selected" : ""}>${esc(p.nama)} — ${esc(p.area)}</option>`).join("")}</select></label></div>
+  <div class="input"><label>Pakar<select id="pk" onchange="buka('pakar')">${daftarP.map(p => `<option value="${p.pk}" ${p.pk === pilih ? "selected" : ""}>${esc(p.nama)} (${esc(p.area)})</option>`).join("")}</select></label></div>
   <h3>Prinsip</h3>${pr.map(p => `<div class="kartu">${esc(p.prinsip)}<div class="pakar">Beda dari pengetahuan umum: ${esc(p.beda)}<br>Sumber: ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.sumber || p.url)}</a>` : esc(p.sumber || "-")} · ${esc(p.p.replace(NS, ""))}</div></div>`).join("")}
   ${par.length ? `<h3>Angka acuan pakar (bisa diubah di "Ubah angka acuan pakar")</h3><div class="kartu"><table><tr><th>Parameter</th><th>Arti</th><th class="n">Nilai</th><th>Status</th></tr>
   ${par.map(p => `<tr><td class="kode">${esc(p.param)}</td><td>${esc(p.label.split(" = ")[0])}</td><td class="n">${f(p.v, 3)}</td><td class="pakar">${esc(p.status || "")}</td></tr>`).join("")}</table></div>` : ""}
@@ -530,33 +530,104 @@ function banding(a, b) {
   ${Object.keys(HORIZON).map(h => baris("Rekomendasi " + h, a.top[h], b.top[h])).join("")}
   ${Object.keys(a.n).map(c => `<tr><td>${c}</td><td class="n">${a.n[c]} saham</td><td>${b.n[c]} saham ${a.n[c] !== b.n[c] ? `<span class="tag info">${num(b.n[c]) - num(a.n[c]) > 0 ? "+" : ""}${num(b.n[c]) - num(a.n[c])}</span>` : ""}</td></tr>`).join("")}</table></div>`;
 }
+const SKENARIO = [
+  { ik: "🌍", judul: "Perang besar pecah", ket: "Konflik bersenjata antarnegara meluas, berita perang mendominasi.", ubah: { gprGlobal: () => 230, gprAncaman: () => 260 } },
+  { ik: "😱", judul: "Pasar global panik", ket: "Investor dunia ketakutan dan menjual saham (indeks VIX melonjak).", ubah: { vixLevel: () => 40 } },
+  { ik: "📰", judul: "Berita buruk mendominasi", ket: "Tiga dari empat berita pasar bernada negatif.", ubah: { pesimismeMediaPersen: () => 75 } },
+  { ik: "💸", judul: "Rupiah melemah tajam", ket: "Dolar AS naik 10% dan risiko utang Indonesia naik.", ubah: { kursUSDIDR: v => Math.round(v * 1.1), cds5YBps: v => Math.max(180, Math.round(v * 1.6)) } },
+  { ik: "🛢️", judul: "Harga minyak melonjak", ket: "Harga minyak Brent naik 30%, misalnya karena jalur pasokan terganggu.", ubah: { brentUSD: v => +(v * 1.3).toFixed(1) } },
+  { ik: "🪙", judul: "Harga emas jatuh", ket: "Harga emas turun 15%, menguji saham tambang emas.", ubah: { emasUSD: v => Math.round(v * 0.85) } },
+  { ik: "☀️", judul: "Kondisi kembali tenang", ket: "Geopolitik reda, pasar global tenang, berita lebih positif.", ubah: { gprGlobal: () => 90, gprAncaman: () => 90, vixLevel: () => 14, pesimismeMediaPersen: () => 30 } },
+];
+// rentang slider & cara membaca angka dalam bahasa sehari-hari
+const SLIDER = {
+  gprGlobal: { judul: "Ketegangan geopolitik dunia", sat: "", min: 50, maks: 400, langkah: 1, baca: (v, P) => v >= P.CI_GPR_EKSTREM ? ["Ekstrem: setara perang besar", "neg"] : v >= P.CI_GPR_TINGGI ? ["Tinggi: banyak berita konflik", "info"] : ["Normal", "pos"], info: "Indeks GPR (Caldara & Iacoviello). Rata-rata sejarah = 100." },
+  gprAncaman: { judul: "Ancaman perang", sat: "", min: 50, maks: 400, langkah: 1, baca: (v, P) => v >= P.CI_GPR_ANCAMAN ? ["Tinggi: ancaman serangan meningkat", "neg"] : ["Normal", "pos"], info: "Bagian GPR yang mengukur ancaman (belum tentu sudah terjadi)." },
+  vixLevel: { judul: "Ketakutan investor global", sat: "", min: 10, maks: 80, langkah: 0.5, baca: (v, P) => v >= P.WHALEY_VIX_TAKUT ? ["Panik", "neg"] : v >= 20 ? ["Waspada", "info"] : ["Tenang", "pos"], info: "Indeks VIX. Di atas 30 = pasar global sedang takut (Robert Whaley)." },
+  pesimismeMediaPersen: { judul: "Porsi berita negatif", sat: "%", min: 0, maks: 100, langkah: 1, baca: (v, P) => v >= P.TETLOCK_PESIMIS ? ["Media sangat pesimis", "neg"] : ["Wajar", "pos"], info: "Persentase berita 30 hari terakhir yang bernada negatif (Paul Tetlock)." },
+  kursUSDIDR: { judul: "Kurs dolar AS (Rp)", sat: "", rel: [0.85, 1.25], langkah: 10, info: "Rupiah melemah = angka naik. Berdampak ke emiten pengimpor bahan baku." },
+  cds5YBps: { judul: "Risiko utang Indonesia (CDS)", sat: " bps", min: 40, maks: 400, langkah: 1, baca: v => v >= 200 ? ["Tinggi", "neg"] : v >= 130 ? ["Waspada", "info"] : ["Normal", "pos"], info: "Makin tinggi, makin mahal investor asing mengasuransikan utang Indonesia." },
+  emasUSD: { judul: "Harga emas (US$/ons)", sat: "", rel: [0.6, 1.4], langkah: 5, info: "Penting untuk saham tambang emas seperti ANTM, MDKA, BRMS." },
+  brentUSD: { judul: "Harga minyak Brent (US$/barel)", sat: "", rel: [0.5, 2], langkah: 0.5, info: "Penting untuk saham energi dan biaya transportasi." },
+};
+let SIM_AWAL = {}, SIM_P = {};
 async function tugasSimulasi() {
+  if (SIM_DIUBAH) { await fetch("/api/reset", { method: "POST" }); SIM_DIUBAH = false; }
   const k = await kondisi(LIVE);
-  tampil(`<h1>Simulasi: bagaimana jika terjadi…?</h1><p class="sub">Ubah input awal (geopolitik, sentimen, makro). Knowledge base menalar ulang dengan aturan pakar yang sama di server Jena, lalu menunjukkan apa yang berubah. Data asli tidak tersentuh; klik "Kembalikan" untuk mengulang.</p>
-  <div class="kartu"><div class="angka">${SIM.map(([p, l]) => `<div><small>${l}</small><input id="sim-${p}" type="number" step="any" value="${isNaN(num(k[p])) ? "" : num(k[p])}" placeholder="kosong"></div>`).join("")}</div>
-  <p style="margin:14px 0 0"><button onclick="jalankanSimulasi()">Jalankan simulasi</button> <button class="ghost" onclick="kembalikan()">Kembalikan ke data asli</button></p></div>
-  <p class="catatan">Contoh: GPR 220 (perang terbuka), VIX 40, berita negatif 75%, emas turun ke 3.500 (kill switch tesis emas), atau tanggal siklus Astronacci = 1.</p><div id="hasil-sim"></div>`);
+  SIM_P = Object.fromEntries((await q(`SELECT ?n ?v WHERE { VALUES ?n { "CI_GPR_TINGGI" "CI_GPR_EKSTREM" "CI_GPR_ANCAMAN" "WHALEY_VIX_TAKUT" "TETLOCK_PESIMIS" } BIND(IRI(CONCAT(STR(ex:), "Param_", ?n)) AS ?p) ?p ex:nilaiParameter ?v }`, LIVE)).map(r => [r.n, num(r.v)]));
+  SIM_AWAL = Object.fromEntries(SIM.map(([p]) => [p, num(k[p])]));
+  const kosong = new Set(Object.keys(SLIDER).filter(p => isNaN(SIM_AWAL[p]) && !SLIDER[p].rel));
+  const slider = Object.entries(SLIDER).filter(([p]) => !isNaN(SIM_AWAL[p]) || kosong.has(p)).map(([p, c]) => {
+    const v = kosong.has(p) ? c.min : SIM_AWAL[p], min = c.rel ? +(v * c.rel[0]).toFixed(1) : c.min, maks = c.rel ? +(v * c.rel[1]).toFixed(1) : Math.max(c.maks, v);
+    return `<div class="sl"><div class="sl-atas"><b>${c.judul}</b><span id="slv-${p}" class="sl-nilai"></span></div>
+      <input type="range" id="sim-${p}" min="${min}" max="${maks}" step="any" value="${v}" oninput="bacaSlider('${p}')">
+      <div class="sl-bawah"><span>${kosong.has(p) ? "Sekarang: <b>belum ada data</b>" : `Sekarang: <b>${f(v, v < 100 ? 2 : 0)}${c.sat}</b>`}</span><span id="slb-${p}"></span></div><small class="catatan">${c.info}</small></div>`;
+  }).join("");
+  tampil(`<h1>Simulasi: bagaimana jika terjadi…?</h1>
+  <p class="sub">Coba bayangkan sebuah kejadian, lalu lihat bagaimana rekomendasi para pakar berubah. Ini hanya simulasi: data asli tidak berubah.</p>
+  <h3>1. Pilih kejadian</h3>
+  <div class="skenario">${SKENARIO.map((x, i) => `<button class="sk" id="sk-${i}" onclick="pilihSkenario(${i})"><span class="sk-ik">${x.ik}</span><b>${x.judul}</b><small>${x.ket}</small></button>`).join("")}</div>
+  <h3 style="margin-top:18px">2. Atur sendiri <small>geser kalau ingin lebih tepat; angka "sekarang" = kondisi nyata hari ini</small></h3>
+  <div class="kartu"><div class="sl-grid">${slider}</div>
+    <details class="dasar"><summary>Pengaturan lanjutan (Astronacci)</summary><div class="input" style="margin-top:8px"><label>Hari menuju tanggal siklus Astronacci (Gema Goeyardi)<input id="sim-hariMenujuPembalikanAstronacci" type="number" min="0" step="1" value="${isNaN(num(k.hariMenujuPembalikanAstronacci)) ? "" : num(k.hariMenujuPembalikanAstronacci)}" placeholder="kosong = tidak ada siklus dekat"></label></div></details>
+    <p style="margin:14px 0 0"><button onclick="jalankanSimulasi()">▶ Lihat dampaknya</button> <button class="ghost" onclick="kembalikan()">↺ Kembalikan ke kondisi nyata</button></p></div>
+  <div id="hasil-sim"></div>`);
+  Object.keys(SLIDER).forEach(p => $("#sim-" + p) && bacaSlider(p));
 }
+function bacaSlider(p) {
+  const c = SLIDER[p], el = $("#sim-" + p), v = num(el.value), awal = isNaN(SIM_AWAL[p]) ? num(el.min) : SIM_AWAL[p];
+  $("#slv-" + p).textContent = f(v, v < 100 ? 2 : 0) + c.sat;
+  let teks = "", kls = "";
+  if (c.baca) [teks, kls] = c.baca(v, SIM_P);
+  else { const d = (v / awal - 1) * 100; teks = Math.abs(d) < 0.5 ? "Sama seperti sekarang" : `${d > 0 ? "Naik" : "Turun"} ${f(Math.abs(d), 0)}% dari sekarang`; kls = Math.abs(d) < 0.5 ? "pos" : "info"; }
+  $("#slb-" + p).innerHTML = `<span class="tag ${kls}">${teks}</span>`;
+  el.closest(".sl").classList.toggle("berubah", Math.abs(v - awal) > 1e-9);
+}
+function pilihSkenario(i) {
+  document.querySelectorAll(".sk").forEach((b, j) => b.classList.toggle("on", j === i));
+  Object.keys(SLIDER).forEach(p => { const el = $("#sim-" + p); if (el) { el.value = isNaN(SIM_AWAL[p]) ? el.min : SIM_AWAL[p]; } });
+  Object.entries(SKENARIO[i].ubah).forEach(([p, fn]) => { const el = $("#sim-" + p); if (el) el.value = fn(SIM_AWAL[p]); });
+  Object.keys(SLIDER).forEach(p => $("#sim-" + p) && bacaSlider(p));
+  jalankanSimulasi();
+}
+function ringkasDampak(a, b) {
+  const kalimat = (judul, x, y) => { const masuk = y.filter(k => !x.includes(k)), keluar = x.filter(k => !y.includes(k));
+    return `<div class="kartu rapat"><b>${judul}</b><div style="margin-top:6px">${!masuk.length && !keluar.length ? '<span class="catatan">Tidak berubah.</span>' :
+      (masuk.length ? `<div>Saham yang <b class="naik">masuk</b>: ${masuk.map(k => `<span class="tag pos">${k}</span>`).join("")}</div>` : "") + (keluar.length ? `<div>Saham yang <b class="turun">keluar</b>: ${keluar.map(k => `<span class="tag neg">${k}</span>`).join("")}</div>` : "")}</div></div>`; };
+  const nama = { sekarang: "Rekomendasi hari ini", bulanan: "Rekomendasi 1 bulan", tahunan: "Rekomendasi 1 tahun" };
+  const bp = b.pasar.filter(x => !a.pasar.includes(x));
+  return `<div class="vonis ${a.reg !== b.reg || bp.length ? "neg" : "info"}"><b>${a.reg !== b.reg ? `Kondisi pasar berubah: ${esc(a.reg)} → ${esc(b.reg)}` : `Kondisi pasar tetap: ${esc(b.reg)}`}</b>
+    ${bp.length ? "Peringatan pakar baru: " + bp.map(x => `<span class="tag neg">${esc(x)}</span>`).join("") : "Tidak ada peringatan pakar baru tentang pasar."}</div>
+  <div class="grid3">${Object.keys(HORIZON).map(h => kalimat(nama[h] || h, a.top[h], b.top[h])).join("")}</div>
+  ${(() => { const lbl = { KandidatValueLKH: "Saham murah ala Lo Kheng Hong", BisnisBerkualitasBuffett: "Bisnis berkualitas (Buffett)", PeluangKontrarianBuffett: "Peluang kontrarian (beli saat orang takut)", KandidatCANSLIM: "Saham bertumbuh CAN SLIM (O'Neil)", PeluangReversiTetlock: "Peluang pantulan setelah berita buruk (Tetlock)", SinyalReversalAstronacci: "Sinyal pembalikan Astronacci", SinyalHindari: "Saham yang sebaiknya dihindari" };
+     const beda = Object.keys(a.n).filter(c => num(a.n[c]) !== num(b.n[c]));
+     return beda.length ? `<div class="kartu rapat"><b>Kesimpulan pakar lain yang ikut berubah</b><div style="margin-top:6px">${beda.map(c => { const d = num(b.n[c]) - num(a.n[c]); return `<div>${lbl[c] || c}: ${a.n[c]} → <b>${b.n[c]}</b> saham <span class="tag ${(c === "SinyalHindari") === (d > 0) ? "neg" : "pos"}">${d > 0 ? "+" : ""}${d}</span></div>`; }).join("")}</div></div>`
+       : '<p class="catatan">Daftar 10 saham teratas tetap sama: kejadian ini menggeser skor, tetapi belum cukup untuk mengubah urutan teratas.</p>'; })()}
+  <details class="dasar"><summary>Lihat tabel lengkap sebelum vs sesudah</summary>${banding(a, b)}</details>`;
+}
+let SIM_DIUBAH = true;  // true di awal: dataset live mungkin masih berisi simulasi sesi sebelumnya → kembalikan dulu
 async function jalankanSimulasi() {
-  $("#hasil-sim").innerHTML = '<div class="muat">Menalar ulang… (beberapa detik)</div>';
+  $("#hasil-sim").innerHTML = '<div class="muat">Para pakar sedang menalar ulang… (beberapa detik)</div>';
   try {
+    if (SIM_DIUBAH && TUGAS === "simulasi") { await fetch("/api/reset", { method: "POST" }); SIM_DIUBAH = false; }  // tiap skenario dihitung dari kondisi nyata
     const sebelum = await ringkasHasil(LIVE), k = await kondisi(LIVE);
     const pasarIRI = (await q(`SELECT ?k WHERE { ?k a ex:KondisiPasarAktif } LIMIT 1`, LIVE))[0].k;
     let u = [];
     for (const [p, , makro] of SIM) {
-      const v = $(`#sim-${p}`).value; if (v === "" || num(v) === num(k[p])) continue;
+      const el = $(`#sim-${p}`), v = el?.value ?? ""; if (v === "") continue;
+      if (isNaN(num(k[p])) ? el.type === "range" && Math.abs(num(v) - num(el.min)) < 1e-9 : Math.abs(num(v) - num(k[p])) < 1e-9) continue;
       u.push(`DELETE { <${pasarIRI}> ex:${p} ?o } WHERE { <${pasarIRI}> ex:${p} ?o } ;\nINSERT DATA { <${pasarIRI}> ex:${p} "${num(v)}"^^xsd:double }`);
       if (makro) u.push(`DELETE { ex:${makro} ex:nilaiIndikator ?o } WHERE { ex:${makro} ex:nilaiIndikator ?o } ;\nINSERT DATA { ex:${makro} ex:nilaiIndikator "${num(v)}"^^xsd:double }`);
     }
-    if (!u.length) { $("#hasil-sim").innerHTML = '<p class="catatan">Tidak ada input yang diubah.</p>'; return; }
-    await upd(u.join(" ;\n"));
+    if (!u.length) { $("#hasil-sim").innerHTML = '<p class="catatan" style="margin-top:14px">Belum ada yang diubah. Pilih salah satu kejadian atau geser pengaturannya dulu.</p>'; return; }
+    await upd(u.join(" ;\n")); SIM_DIUBAH = true;
     const sesudah = await ringkasHasil(LIVE);
-    $("#hasil-sim").innerHTML = `<h3>Apa yang berubah</h3>${banding(sebelum, sesudah)}` + dasar();
+    $("#hasil-sim").innerHTML = `<h3 style="margin-top:18px">3. Dampaknya pada rekomendasi pakar</h3>${TUGAS === "simulasi" ? ringkasDampak(sebelum, sesudah) : banding(sebelum, sesudah)}` + dasar();
   } catch (e) { $("#hasil-sim").innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
 }
 async function kembalikan() {
   $("#hasil-sim") && ($("#hasil-sim").innerHTML = '<div class="muat">Mengembalikan data asli…</div>');
-  await fetch("/api/reset", { method: "POST" }); buka(TUGAS);
+  await fetch("/api/reset", { method: "POST" }); SIM_DIUBAH = false; buka(TUGAS);
 }
 
 // ------------------------------------------------------------------ tugas: ubah parameter pakar
@@ -672,7 +743,7 @@ async function tugasQuery() {
   LOG = [];
   const awal = $("#oq-teks")?.value || CONTOH_QUERY["Rekomendasi hari ini + skor"];
   tampil(`<h1>Open query (SPARQL)</h1><p class="sub">Tanyakan apa saja langsung ke knowledge base. Prefix <code>ex:</code>, <code>rdfs:</code>, <code>xsd:</code> sudah otomatis. Dataset <b>/saham-pellet</b> = hasil penalaran Pellet; <b>/saham</b> = penalaran aturan Jena (ikut berubah saat simulasi).</p>
-  <div class="kartu"><div class="input"><label>Contoh query<select id="oq-contoh" onchange="$('#oq-teks').value=CONTOH_QUERY[this.value]"><option value="">— pilih contoh —</option>${Object.keys(CONTOH_QUERY).map(k => `<option>${esc(k)}</option>`).join("")}</select></label>
+  <div class="kartu"><div class="input"><label>Contoh query<select id="oq-contoh" onchange="$('#oq-teks').value=CONTOH_QUERY[this.value]"><option value="">Pilih contoh…</option>${Object.keys(CONTOH_QUERY).map(k => `<option>${esc(k)}</option>`).join("")}</select></label>
     <label>Dataset<select id="oq-ds"><option value="saham-pellet">/saham-pellet (Pellet)</option><option value="saham">/saham (Jena, live)</option></select></label></div>
   <textarea class="sparql" id="oq-teks" spellcheck="false" onkeydown="if((event.metaKey||event.ctrlKey)&&event.key==='Enter')jalankanQuery()">${esc(awal)}</textarea>
   <p style="margin:10px 0 0"><button onclick="jalankanQuery()">▶ Jalankan (Ctrl/⌘+Enter)</button> <button class="ghost" onclick="unduhCSV()">⬇ Unduh CSV</button> <span class="catatan" id="oq-info"></span></p></div>
@@ -759,11 +830,14 @@ const KAMUS = [
 ];
 function tugasKamus() {
   LOG = [];
-  const c = ($("#km-cari")?.value || "").toLowerCase();
-  const isi = KAMUS.filter(([a, b]) => !c || (a + b).toLowerCase().includes(c));
   tampil(`<h1>Kamus istilah untuk pemula</h1><p class="sub">Istilah yang muncul di dashboard, dijelaskan singkat beserta pakar yang memakainya.</p>
-  <div class="input"><label>Cari istilah<input id="km-cari" value="${esc(c)}" oninput="clearTimeout(window._km);window._km=setTimeout(()=>{buka('kamus');setTimeout(()=>{const i=$('#km-cari');i.focus();i.setSelectionRange(i.value.length,i.value.length)},0)},250)"></label></div>
-  <div class="kartu"><dl class="kamus">${isi.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("") || "<dd>Tidak ditemukan.</dd>"}</dl></div>`);
+  <div class="input"><label>Cari istilah<input id="km-cari" placeholder="mis. PER, cut loss, bandar" oninput="saringKamus(this.value)"></label><span class="catatan" id="km-n">${KAMUS.length} istilah</span></div>
+  <div class="kartu"><dl class="kamus">${KAMUS.map(([a, b]) => `<div class="km"><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><p class="catatan" id="km-kosong" style="display:none">Istilah tidak ditemukan.</p></div>`);
+}
+function saringKamus(c) {
+  c = c.trim().toLowerCase(); let n = 0;
+  document.querySelectorAll(".kamus .km").forEach(el => { const ok = !c || el.textContent.toLowerCase().includes(c); el.style.display = ok ? "" : "none"; n += ok; });
+  $("#km-n").textContent = n + " istilah"; $("#km-kosong").style.display = n ? "none" : "";
 }
 
 // ------------------------------------------------------------------ navigasi
@@ -777,8 +851,11 @@ async function buka(t) {
   document.querySelectorAll("#tugas a").forEach(a => a.classList.toggle("aktif", a.dataset.t === t));
   document.querySelectorAll("#tugas .grup").forEach(g => { const ada = !!g.querySelector(`a[data-t="${t}"]`); g.classList.toggle("aktif", ada); if (ada) g.classList.add("buka"); });
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
-  $("#isi").innerHTML = '<div class="muat">Menanyai knowledge base…</div>';
-  try { await PETA[t](); } catch (e) { galat(e); }
+  // tugas yang sama dimuat ulang (mis. ganti pilihan) → isi lama dibiarkan agar nilai input terbaca; tugas lain → kosongkan
+  if (t === SEBELUM && $("#isi").children.length) $("#isi").classList.add("memuat");
+  else $("#isi").innerHTML = '<div class="muat">Menanyai knowledge base…</div>';
+  SEBELUM = t;
+  try { await PETA[t](); } catch (e) { galat(e); } finally { $("#isi").classList.remove("memuat"); }
 }
 document.querySelectorAll("#tugas a").forEach(a => a.onclick = () => buka(a.dataset.t));
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t !== TUGAS) buka(t); });
@@ -790,7 +867,7 @@ window.addEventListener("hashchange", () => { const t = location.hash.slice(1); 
   await muatSeri(); try { PASAR_DATA = (await (await fetch("/api/pasar")).json()).data || []; } catch (e) {} pasangTicker(PASAR_DATA);
   try { EMITEN = await q(`SELECT ?kode (SAMPLE(?l) AS ?label) WHERE { ?e a ex:Emiten ; ex:kodeSaham ?kode ; rdfs:label ?l FILTER NOT EXISTS { ?e a ex:EmitenUji } } GROUP BY ?kode ORDER BY ?kode`); }
   catch (e) { return galat(e); }
-  $("#daftar-emiten").innerHTML = EMITEN.map(e => `<option value="${e.kode} — ${esc(nama(e.label))}">`).join("");
+  $("#daftar-emiten").innerHTML = EMITEN.map(e => `<option value="${e.kode} (${esc(nama(e.label))})">`).join("");
   document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cari-emiten").focus(); } });
   buka(location.hash.slice(1));
 })();
