@@ -15,3 +15,5 @@ emasUSD,3745.56,emas spot (US$/oz)
 trenCDS1Bulan,0,"1 = CDS naik sebulan, 0 = datar, -1 = turun"
 trenRupiah1Bulan,1,"1 = rupiah melemah, 0 = datar, -1 = menguat"
 trenYieldSBN1Bulan,1,"1 = yield naik, 0, -1"
+gprGlobal,137.13,"Geopolitical Risk Index global Caldara-Iacoviello, Okt 2026 (rata-rata 1985-2019 = 100). Sumber: matteoiacoviello.com/gpr.htm via MacroMicro. Diperbarui otomatis oleh tools/live/ambil_data.py"
+gprAncaman,183.07,"GPR subindeks Threats, Okt 2026. Sumber sama dengan gprGlobal"

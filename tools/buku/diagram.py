@@ -370,8 +370,8 @@ def d_dua_dataset():
 # =================================================================== D14 arsitektur dashboard
 def d_dashboard():
     b = title(20, 26, "Dashboard live: tiga program yang saling bicara")
-    b += box(20, 60, 190, 110, "Browser", ["localhost:8080", "", "index.html", "(HTML + JavaScript)"], GREEN_S, GREEN, 13, 10.5)
-    b += box(285, 60, 190, 110, "dashboard/server.py", ["Python, port 8080", "", "menyajikan halaman", "+ meneruskan /fuseki/…"], BLUE_S, BLUE, 12.5, 10.5)
+    b += box(20, 60, 190, 110, "Browser", ["localhost:8765", "", "index.html", "(HTML + JavaScript)"], GREEN_S, GREEN, 13, 10.5)
+    b += box(285, 60, 190, 110, "dashboard/server.py", ["Python, port 8765", "", "menyajikan halaman", "+ meneruskan /fuseki/…"], BLUE_S, BLUE, 12.5, 10.5)
     b += box(550, 60, 190, 110, "Fuseki", ["port 3030", "", "/saham", "/saham-pellet"], ORANGE_S, ORANGE, 13, 10.5)
     b += arrow(210, 95, 285, 95, "SPARQL", lx=225, ly=88)
     b += arrow(285, 135, 210, 135, "JSON", color=GREEN, marker="ahg", lx=230, ly=152)
@@ -379,7 +379,7 @@ def d_dashboard():
     b += arrow(550, 135, 475, 135, None, GREEN, marker="ahg")
     b += f'<rect x="20" y="195" width="720" height="78" rx="8" fill="#fff" stroke="{LINE}" stroke-dasharray="3 3"/>'
     b += text(34, 216, "Kenapa perlu server.py di tengah?", 11.5, INK, 700)
-    b += text(34, 235, "Browser melarang halaman di port 8080 meminta data ke port 3030 (aturan keamanan CORS).", 10.5, MUTED)
+    b += text(34, 235, "Browser melarang halaman di port 8765 meminta data ke port 3030 (aturan keamanan CORS).", 10.5, MUTED)
     b += text(34, 252, "server.py membuat keduanya tampak satu alamat: halaman meminta /fuseki/saham/query ke server.py,", 10.5, MUTED)
     b += text(34, 268, "lalu server.py meneruskannya ke http://localhost:3030/saham/query dan mengembalikan jawabannya.", 10.5, MUTED)
     return svg(760, 285, b, "Arsitektur dashboard")

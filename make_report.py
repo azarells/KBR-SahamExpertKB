@@ -45,7 +45,7 @@ L = []; w = L.append
 w("# Laporan Hasil Inferensi v2 — Sistem Pakar Prediksi Sektor Saham BEI (1–3 Tahun)\n")
 w("Kelompok 9 KBR · Jonnathan Azarel Gunawan (L0224005) · Gloria Dana Praysilia (L0224043)  ")
 w(f"Tanggal acuan: **{TGL}** · Skenario aktif: **{SKN['Skenario_Base_2027_2028']}** · Regime terdeteksi: **{regime['label']}** · Reasoner: Pellet (OWLAPI) — konsisten ✅\n")
-w("> **Disclaimer:** Keluaran penalaran sistem pakar untuk keperluan akademik/edukasi, bukan nasihat investasi. Data makro & berita bersumber dari pemberitaan s.d. {TGL} (anotasi `sumberReferensi`). "
+w(f"> **Disclaimer:** Keluaran penalaran sistem pakar untuk keperluan akademik/edukasi, bukan nasihat investasi. Data makro & berita bersumber dari pemberitaan s.d. {TGL} (anotasi `sumberReferensi`). "
   "**Rasio, teknikal, bandarmology, revisi konsensus per emiten adalah snapshot indikatif** dan ditandai `DataIndikatif`; sistem sendiri menandai rekomendasinya `PerluVerifikasiData`.\n")
 
 # ---------------------------------------------------------------- 0
@@ -62,27 +62,34 @@ w("3. **Sektor inti (core, robust lintas skenario):** " + ", ".join(f"**{s['labe
 w("4. **Sektor satelit (asimetris-kontrarian):** " + (", ".join(f"**{s['label'].replace('Sektor ', '')}** (Base {s['skorOutlookBase']} → Bull {s['skorOutlookBull']})" for s in satelit) or "-")
   + f"; pemicu tesis: yield SBN < {F(tes['Tesis_Infrastruktur_DataCenter']['pemicu'],2)}%. **Keuangan** dipantau sebagai kontrarian (pemicu CDS < {F(tes['Tesis_Keuangan_Kontrarian']['pemicu'],0)} bps, kini {F(P['cds5YBps'],2)}).")
 w("5. **Top pick adaptif-regime:** " + ", ".join(f"{e['kode']} ({F(e['skorAdaptifRegime'])})" for e in adapt) + ".")
-w("6. **Akumulasi bertahap (kualitas yang terpukul):** " + ", ".join(e["kode"] for e in akum) + ".")
+w("6. **Akumulasi bertahap (kualitas yang terpukul):** " + (", ".join(e["kode"] for e in akum) or "tidak ada kandidat saat ini") + ".")
 kd = [k for k in V["katalis"] if k["dekat"]]
 w("7. **Katalis ≤45 hari:** " + "; ".join(f"{k['label']} (H-{k['hari']})" for k in sorted(kd, key=lambda x: x['hari'])) + " → kandidat dengan katalis biner dekat diberi strategi tranche.")
-rapuh = [t for t in V["tesis"] if "TesisRapuh" in t["kelas"]]
-w("8. **Kill switch:** semua tesis masih valid; " + (", ".join(f"{t['label']} **rapuh**" for t in rapuh) or "tidak ada yang rapuh") +
+rapuh = [t for t in V["tesis"] if "TesisRapuh" in t["kelas"] and "TesisGugur" not in t["kelas"]]
+gugur = [t for t in V["tesis"] if "TesisGugur" in t["kelas"]]
+w("8. **Kill switch:** " + ("tesis GUGUR: " + ", ".join(f"**{t['label']}**" for t in gugur) + "; " if gugur else "semua tesis masih valid; ") + (", ".join(f"{t['label']} **rapuh**" for t in rapuh) or "tidak ada yang rapuh") +
   f". {len(V['dataKedaluwarsa'])} indikator makro harian sudah kedaluwarsa → perlu pembaruan sebelum eksekusi.\n")
 
 # ---------------------------------------------------------------- 1
-w("## 1. Konteks Pasar (state vector `Pasar_ID_Okt2026`)\n")
+w("## 1. Konteks Pasar (state vector kondisi pasar aktif)\n")
 w("| Indikator | Nilai | Catatan / sumber |\n|---|---|---|")
-for a, b, c in [("Drawdown IHSG vs akhir 2025", f"{F(P['drawdownIHSGPersen'],2)}%", "IHSG 4.996,61 (19 Okt) vs 8.646"),
-                ("Perubahan IHSG ±1 bulan", f"{F(P['perubahanIHSG1BulanPersen'],2)}%", "30 Sep 6.095,86 → 19 Okt"),
-                ("Hari crash terbesar", f"{F(P['penurunanHarianTerbesarPersen'],2)}%", "16 Okt 2026, setelah MSCI umumkan konsultasi standalone (15 Okt)"),
-                ("Net asing YTD", f"Rp{F(P['netAsingYTDT'],2)} T", "s.d. 16 Okt"),
-                ("CDS Indonesia 5Y", f"{F(P['cds5YBps'],2)} bps", "21 Okt; naik dari 92,40"),
-                ("Yield SBN 10Y / spread vs UST", f"{F(P['yieldSBN10Y'],2)}% / {F(P['spreadSBNUSTBps'],0)} bps", "17 Sep (kedaluwarsa)"),
-                ("USD/IDR", F(P['kursUSDIDR'],0), "awal Okt"),
-                ("Fed Funds (batas atas)", f"{F(P['ffrAtasPersen'],2)}%", "FOMC 16 Sep naik 25 bps; median akhir 2026 4,1%"),
-                ("Inflasi Indonesia", f"{F(P['inflasiYoY'],2)}%", "Sep 2026"),
-                ("Brent", f"US${F(P['brentUSD'],2)}", "12 Okt; serangan Houthi"),
-                ("Emas", f"US${F(P['emasUSD'],2)}", "18 Sep; turun dari puncak"),
+import csv as _csv, kb_v2 as _V2
+_KET = {r["variabel"]: r.get("keterangan", "") for r in _csv.DictReader(open(os.path.join(HERE, "data", "kondisi_pasar.csv"), encoding="utf-8-sig"))}
+def _cat(v):
+    if v in _V2.KONDISI_LIVE:
+        return f"LIVE: {_V2.KONDISI_LIVE[v][0]} ({_V2.KONDISI_LIVE[v][1]} WIB)"
+    return (_KET.get(v, "") or "data/kondisi_pasar.csv")[:110]
+for a, b, c in [("Drawdown IHSG vs akhir 2025", f"{F(P['drawdownIHSGPersen'],2)}%", _cat("drawdownIHSGPersen")),
+                ("Perubahan IHSG ±1 bulan", f"{F(P['perubahanIHSG1BulanPersen'],2)}%", _cat("perubahanIHSG1BulanPersen")),
+                ("Hari crash terbesar", f"{F(P['penurunanHarianTerbesarPersen'],2)}%", _cat("penurunanHarianTerbesarPersen")),
+                ("Net asing YTD", f"Rp{F(P['netAsingYTDT'],2)} T", _cat("netAsingYTDT")),
+                ("CDS Indonesia 5Y", f"{F(P['cds5YBps'],2)} bps", _cat("cds5YBps")),
+                ("Yield SBN 10Y / spread vs UST", f"{F(P['yieldSBN10Y'],2)}% / {F(P['spreadSBNUSTBps'],0)} bps", _cat("yieldSBN10Y")),
+                ("USD/IDR", F(P['kursUSDIDR'],0), _cat("kursUSDIDR")),
+                ("Fed Funds (batas atas)", f"{F(P['ffrAtasPersen'],2)}%", _cat("ffrAtasPersen")),
+                ("Inflasi Indonesia", f"{F(P['inflasiYoY'],2)}%", _cat("inflasiYoY")),
+                ("Brent", f"US${F(P['brentUSD'],2)}", _cat("brentUSD")),
+                ("Emas", f"US${F(P['emasUSD'],2)}", _cat("emasUSD")),
                 ("Breadth (% saham > MA200)", f"{F(P['breadthPersenDiAtasMA200'],2)}%", "dihitung dari universe 64 emiten")]:
     w(f"| {a} | {b} | {c} |")
 w("\nKatalis struktural terbesar: **konsultasi MSCI reklasifikasi ke Standalone** — masukan s.d. 30 Apr 2027, keputusan final paling lambat akhir Juni 2027; estimasi outflow pasif USD3–6 miliar.\n")

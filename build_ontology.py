@@ -45,6 +45,13 @@ with onto:
     class pilarAnalisis(AnnotationProperty): pass
     class lapisanPengetahuan(AnnotationProperty): pass
     class catatanData(AnnotationProperty): pass
+    class dirumuskanOlehPakar(AnnotationProperty): pass
+    class prinsipPakar(AnnotationProperty): pass
+    class jenisPengetahuan(AnnotationProperty): pass
+    class kelompokInput(AnnotationProperty): pass
+    class statusValidasi(AnnotationProperty): pass
+    class prinsipPenentu(AnnotationProperty): pass
+    class sifatKesimpulan(AnnotationProperty): pass
 
     onto.metadata.comment = [L(
         "Knowledge Base Sistem Pakar Prediksi Sektor Saham Unggulan & Kesehatan Fundamental Emiten BEI (horizon 1-3 tahun). "
@@ -75,7 +82,14 @@ with onto:
         c = types.new_class(name, (par,))
         c.label = [L(label)]; c.comment = [L(comment)]
         CLS[name] = c
-    for group in DISJOINT + [["RegimeAktif", "KondisiPasar"], ["TesisValid", "TesisGugur"], ["KatalisBiner", "KatalisMusiman", "KatalisTerjadwal"]]:
+    import rules_pakar as RP
+    for line in RP.TAXONOMY_PAKAR.strip().splitlines():
+        name, parent, label, comment = [x.strip() for x in line.split("|", 3)]
+        c = types.new_class(name, (Thing if parent == "Thing" else CLS[parent],))
+        c.label = [L(label)]; c.comment = [L(comment)]
+        CLS[name] = c
+    CLS["SumberPengetahuanPakar"].lapisanPengetahuan = ["Expert Layer: sumber pengetahuan pakar (90% aturan)"]
+    for group in DISJOINT + [["PrinsipKeahlianPakar", "PrinsipTeknikalBaku", "PrinsipRegulasi", "PrinsipSistem"], ["RegimeAktif", "KondisiPasar"], ["TesisValid", "TesisGugur"], ["KatalisBiner", "KatalisMusiman", "KatalisTerjadwal"]]:
         AllDisjoint([CLS[g] for g in group])
     # lapisan pengetahuan
     for n in ["PengetahuanDasarSaham", "AnalisisFundamental", "AnalisisTeknikal"]:
@@ -292,6 +306,39 @@ with onto:
     for n in ["skorOutlookBase", "skorOutlookBull", "skorOutlookBear", "upsideSkenario", "downsideSkenario"]:
         dp(n, "Sektor", int, n, "INFERENSI SWRL")
 
+    # ------------------------------------------------------------ PROPERTIES v3 (pakar, parameter, input)
+    op("menerapkanPrinsip", None, "PrinsipPakar", "menerapkan prinsip pakar",
+       "INFERENSI: individu ini dikenai kesimpulan dari aturan yang dirumuskan dari prinsip pakar tersebut.")
+    op("dikemukakanOleh", "PrinsipPakar", "Pakar", "dikemukakan oleh")
+    op("parameterDariPrinsip", "ParameterPakar", "PrinsipPakar", "parameter dari prinsip")
+    dp("nilaiParameter", "ParameterPakar", float, "nilai parameter", "Angka yang dibaca aturan SWRL. Ubah nilai ini untuk what-if; aturannya tidak berisi angka.")
+    for n, l in [("areaKeahlian", "area keahlian"), ("kelompokPakar", "kelompok pakar")]:
+        dp(n, "Pakar", str, l)
+    for n, l in [("ringkasanPrinsip", "ringkasan prinsip"), ("bedaDariPengetahuanUmum", "beda dari pengetahuan umum"), ("areaPrinsip", "area prinsip")]:
+        dp(n, "PrinsipPakar", str, l)
+    for n, dom, l, kel in RP.DP_INPUT:
+        dp(n, dom, float, l, "INPUT (" + kel + ")"); DP[n].kelompokInput = [kel]
+    for n in RP.DP_INFER_FLOAT:
+        dp(n, "Emiten", float, n, "INFERENSI SWRL (aturan pakar)")
+    for n in RP.DP_INFER_INT:
+        dp(n, "Emiten", int, n, "INFERENSI SWRL (aturan pakar)")
+    for n in RP.DP_INFER_INT_PASAR:
+        dp(n, "KondisiPasar", int, n, "INFERENSI SWRL (aturan pakar)")
+    _KEL = {"InputFundamental": ["kapitalisasiPasarT", "freeFloatPersen", "per", "per5Tahun", "pbv", "roe", "der", "npm", "pertumbuhanEPS",
+                                 "cfoPerLabaBersih", "npl", "nim", "car", "dividendYield", "dpr", "altmanZ", "beneishM", "revisiEPS3BulanPersen",
+                                 "sahamDigadaikanPersen", "transaksiOrangDalam"],
+            "InputTeknikal": ["hargaPenutupan", "likuiditasHarianM", "jarakMA50Persen", "jarakMA200Persen", "selisihMA50MA200Persen", "rsi14",
+                              "histogramMACD", "rasioVolume", "atrPersen", "skorAccDistBroker", "netAsing20HariM", "netRitel20HariM",
+                              "perubahanHarga20HariPersen", "jarakVWAPPersen", "rasioBidOffer", "konsentrasiBrokerTop3Persen", "jumlahARA5Hari"],
+            "InputSentimen": ["skorSentimenEmiten", "skorSentimenBerita", "kredibilitasSumber", "umurHari", "skorSentimenSektor"],
+            "InputMakro": ["drawdownIHSGPersen", "perubahanIHSG1BulanPersen", "penurunanHarianTerbesarPersen", "netAsingYTDT", "cds5YBps",
+                           "yieldSBN10Y", "spreadSBNUSTBps", "kursUSDIDR", "inflasiYoY", "biRatePersen", "ffrAtasPersen", "brentUSD", "emasUSD",
+                           "trenCDS1Bulan", "trenRupiah1Bulan", "nilaiIndikator"],
+            "InputGeopolitik": ["statusKebijakanBerjalan"]}
+    for kel, names in _KEL.items():
+        for n in names:
+            if n in DP: DP[n].kelompokInput = [kel]
+
     # ------------------------------------------------------------ INDIVIDU: KONSEP DASAR
     IND = {}
     def ind(name, cls, label=None, comment=None):
@@ -388,6 +435,11 @@ with onto:
         e.skorAccDistBroker = [r["acc"]]; e.netAsing20HariM = [r["for20"]]; e.netRitel20HariM = [r["ret20"]]
         e.perubahanHarga20HariPersen = [r["chg20"]]; e.jarakVWAPPersen = [r["vwap"]]; e.rasioBidOffer = [r["bo"]]
         e.skorSentimenEmiten = [float(emi_sent.get(r["kode"], 0.0))]; e.jumlahBeritaRelevan = [emi_cnt.get(r["kode"], 0)]
+        for _k in M.LIVE_EXTRA:                       # v3: input pakar dari stream harga (tools/live/ambil_pasar.py)
+            if _k in r.get("live", {}):
+                setattr(e, _k, [float(r["live"][_k])])
+        if r.get("live", {}).get("waktu_harga"):
+            e.catatanData = ["Harga & teknikal LIVE (Yahoo Finance) per " + r["live"]["waktu_harga"] + " WIB."]
         if r["kode"] in V2.EKSTRA_UJI:
             rv, gd, od, kb, ara = V2.EKSTRA_UJI[r["kode"]]
         else:
@@ -435,6 +487,12 @@ with onto:
         if oleh: i.diputuskanOleh = [IND[oleh]]
         i.statusKebijakanBerjalan = [berjalan]
         i.berdampakPadaIndeks = [IND[x] for x in idx]
+    # v3: data konflik ACLED (tools/live/ambil_acled.py) → input geopolitik terukur
+    for _r in M._baca_live_rows("acled_live.csv"):
+        if _r.get("peristiwa") in IND and _r.get("jumlah30") not in (None, ""):
+            IND[_r["peristiwa"]].jumlahKejadianACLED30Hari = [float(_r["jumlah30"])]
+            IND[_r["peristiwa"]].rataKejadianACLED30Hari = [float(_r["rata30"])]
+            IND[_r["peristiwa"]].is_a.append(CLS["InputGeopolitik"])
 
     # ------------------------------------------------------------ BERITA
     nmap = {n["id"]: n for n in news}
@@ -498,6 +556,11 @@ with onto:
         if key in ("nama", "label"): continue
         setattr(i, key, [int(val)] if key.startswith("tren") else [float(val)])
     i.breadthPersenDiAtasMA200 = [breadth]; i.statusAktifKondisi = [1]
+    # v3: pesimisme media (Tetlock) = porsi berita bernada negatif dalam 30 hari terakhir (agregasi di luar SWRL)
+    _baru = [n for n in news if n["umur"] <= 30]
+    if _baru:
+        i.pesimismeMediaPersen = [round(100.0 * sum(1 for n in _baru if n["tone"] < 0) / len(_baru), 2)]
+    i.is_a.append(CLS["InputMakro"])
     for (n, l, d, w, risk, tr) in V2.REGIME:
         i = ind(n, "RegimePasar", l, d)
         for prop, val in zip(["bobotFundamental", "bobotValuasi", "bobotTeknikal", "bobotBandar", "bobotSentimen", "bobotSektor", "bobotRisiko", "bobotLikuiditas", "bobotSmartMoney"], w):
@@ -548,8 +611,62 @@ with onto:
     CLS["TesisInvestasi"].is_a.append(OP["indikatorKunciTesis"].exactly(1, CLS["IndikatorMakro"]))
     # I (peran invers) dan (D) (tipe data) sudah ada: anggotaIndeks ⇄ memilikiKonstituen, 220 data property ber-range xsd.
 
+    # ------------------------------------------------------------ v3: PAKAR, PRINSIP, PARAMETER (expert knowledge input)
+    import kb_pakar as KPK
+    from rules_swrl import define_rules
+    define_rules(M.FAKTOR)                 # mendaftarkan semua parameter yang dipakai aturan
+    PARAM_ROWS = KPK.finalize_params()     # sinkron dengan data/parameter_pakar.csv
+    for pid, r in KPK.PAKAR.items():
+        i = ind(pid, "Pakar", r["nama"], r["catatan"] or None)
+        i.areaKeahlian = [r["area"]]; i.kelompokPakar = [r["kelompok"]]
+        if r["url_profil"]: i.urlSumber = [r["url_profil"]]
+    _JENIS = {"Pakar": "PrinsipKeahlianPakar", "TeknikalBaku": "PrinsipTeknikalBaku", "Regulasi": "PrinsipRegulasi", "Sistem": "PrinsipSistem"}
+    for pid, r in KPK.PRINSIP.items():
+        nama = KPK.PAKAR[r["pakar"]]["nama"]
+        i = ind(pid, _JENIS[r["jenis"]], f"{nama} — {r['area']}", r["prinsip"])
+        i.dikemukakanOleh = [IND[r["pakar"]]]
+        i.ringkasanPrinsip = [r["prinsip"]]; i.bedaDariPengetahuanUmum = [r["beda_dari_umum"]]; i.areaPrinsip = [r["area"]]
+        i.sumberReferensi = [r["sumber"]]
+        if r["url"]: i.urlSumber = [r["url"]]
+    for r in PARAM_ROWS:
+        i = ind(r["id"], "ParameterPakar", f"{r['deskripsi']} = {r['nilai']}", f"Dipakai aturan {r['aturan']}. Pakar: {r['pakar']}.")
+        i.nilaiParameter = [r["_nilai"]]
+        i.parameterDariPrinsip = [IND[x] for x in r["prinsip"].split(";") if x]
+        i.statusValidasi = [r["status_validasi"]]
+        if r.get("sumber_nilai"): i.sumberReferensi = [r["sumber_nilai"]]
+
     # ------------------------------------------------------------ SWRL
-    RULES = build_rules(onto, M.FAKTOR, kodeAturan, pilarAnalisis)
+    RULES = build_rules(onto, M.FAKTOR, kodeAturan, pilarAnalisis,
+                        anotasi=dict(dirumuskanOlehPakar=dirumuskanOlehPakar, prinsipPakar=prinsipPakar, jenisPengetahuan=jenisPengetahuan))
+    # v3: kelas kesimpulan → prinsip pakar penentunya (dibaca dashboard: "kesimpulan ini dari pakar siapa")
+    import re as _re
+    from rules_swrl import PRINSIP_ATURAN as _PA, RULES as _RULES
+    _penentu = {}
+    for _code, _pl, _ds, _body in _RULES:
+        for _cls in _re.findall(r"([A-Z][A-Za-z0-9_]*)\(\?[a-z0-9]+\)", _body.split("->")[1]):
+            _penentu.setdefault(_cls, [])
+            for _p in _PA[_code]:
+                if _p not in _penentu[_cls]: _penentu[_cls].append(_p)
+    for _cls, _ps in _penentu.items():
+        if _cls in CLS:
+            CLS[_cls].prinsipPenentu = [IND[x] for x in _ps]
+    _POS = """AkumulasiBandar AkumulasiInstitusiAsing AkumulasiTersembunyi AsingAkumulasi BankMurahLKH BisnisBerkualitasBuffett BreakoutValidAndy
+      CelahEkspektasiPositif DefensifBerkualitas DividenAndalan DividenMengalahkanSBN ERPMenarik ERPSangatMenarik FaseAkumulasiWyckoff FaseMarkUpWyckoff
+      FundamentalKuat JanganPanicSellEllenMay KandidatCANSLIM KandidatTopPick KandidatTopPickAdaptif KandidatValueLKH KeyakinanTinggi KonfirmasiPolaBullish
+      KonfluensiTinggi KualitasLabaTinggi LabaBesarLKH LolosGrahamNumber MarginOfSafetyTimothy MercyHargaBajajLKH OutperformPasar PEGMenarik
+      PeluangKontrarianBuffett PeluangKrisisLKH PenerimaManfaatKomoditas PertumbuhanWajarLynch RekomendasiBulanan RekomendasiSekarang RekomendasiTahunan
+      RevisiLabaNaik SentimenPositif SinyalBuyOnWeakness SinyalEntry SinyalKetahananBeritaBuruk SinyalOrangDalam SinyalScalpingLong TataKelolaBaikLKH
+      TrenNaik Undervalued ZonaAman BearTrapPeluang PeluangReversiTetlock TrendTemplateMinervini ZonaFibonacciBeli SinyalReversalAstronacci
+      Konfluensi4DimensiGema FundamentalSedang""".split()
+    _NEG = """AkumulasiDidominasiRitel AsingDistribusi DistribusiBandar DistribusiKeRitel DividenTidakBerkelanjutan FaseDistribusiWyckoff FaseMarkDownWyckoff
+      FundamentalLemah IndikasiSahamGorengan KonfirmasiPolaBearish KonfluensiRendah KorbanKenaikanKomoditas MahalVsObligasi MomentumTanpaFundamental
+      MurahKarenaLabaTurun Overbought Overvalued PEGMahal RedFlagBerita RevisiLabaTurun RisikoForcedSellPengendali RisikoGoingConcern RisikoHSC
+      RisikoManipulasiLaba RisikoOutflowPasif RisikoPumpAndDump SentimenNegatif SinyalExit SinyalHindari SinyalScalpingHindari TrenTurun
+      UnderperformPasar ValueTrap ZonaAbuAbu ZonaDistress BullTrapBahaya FalseBreakoutBahaya FallenAngelMinervini RisikoKonsentrasiTema EmitenMerugi""".split()
+    for _c in _POS:
+        if _c in CLS: CLS[_c].sifatKesimpulan = ["Positif"]
+    for _c in _NEG:
+        if _c in CLS: CLS[_c].sifatKesimpulan = ["Peringatan"]
 
 def count_stats():
     n_cls = len(list(onto.classes())); n_op = len(list(onto.object_properties())); n_dp = len(list(onto.data_properties()))

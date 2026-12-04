@@ -3,34 +3,34 @@
 Kelompok 9 KBR · Jonnathan Azarel Gunawan (L0224005) · Gloria Dana Praysilia (L0224043)  
 Tanggal acuan: **19 November 2026** · Skenario aktif: **Base Case 2027-2028: Normalisasi Bertahap** · Regime terdeteksi: **Krisis Likuiditas / Kapitulasi** · Reasoner: Pellet (OWLAPI) — konsisten ✅
 
-> **Disclaimer:** Keluaran penalaran sistem pakar untuk keperluan akademik/edukasi, bukan nasihat investasi. Data makro & berita bersumber dari pemberitaan s.d. {TGL} (anotasi `sumberReferensi`). **Rasio, teknikal, bandarmology, revisi konsensus per emiten adalah snapshot indikatif** dan ditandai `DataIndikatif`; sistem sendiri menandai rekomendasinya `PerluVerifikasiData`.
+> **Disclaimer:** Keluaran penalaran sistem pakar untuk keperluan akademik/edukasi, bukan nasihat investasi. Data makro & berita bersumber dari pemberitaan s.d. 19 November 2026 (anotasi `sumberReferensi`). **Rasio, teknikal, bandarmology, revisi konsensus per emiten adalah snapshot indikatif** dan ditandai `DataIndikatif`; sistem sendiri menandai rekomendasinya `PerluVerifikasiData`.
 
 ## 0. Ringkasan Eksekutif — Keputusan Pakar
 
 1. **Regime pasar: Krisis Likuiditas / Kapitulasi** (skor stres 11/12). Bobot pilar otomatis bergeser: fundamental & valuasi ×1,5, smart money ×1,5, penalti neraca lemah ×1,5, teknikal & sentimen ×0,5; risiko per transaksi dipangkas ke **0.50%** modal.
 2. **Strategi pasar:** syarat zona akumulasi generasional belum terpenuhi (drawdown IHSG -39.30% > −40%); dasar belum terkonfirmasi (CDS & rupiah belum membaik) → **selektif, tunggu konfirmasi**; posisi tetap dibatasi aturan ukuran posisi regime.
-3. **Sektor inti (core, robust lintas skenario):** **Barang Baku** (EV 10.75), **Kesehatan** (EV 7.50).
+3. **Sektor inti (core, robust lintas skenario):** **Barang Baku** (EV 9.75), **Kesehatan** (EV 7.50).
 4. **Sektor satelit (asimetris-kontrarian):** **Infrastruktur** (Base 6 → Bull 20), **Keuangan** (Base 0 → Bull 19); pemicu tesis: yield SBN < 6.75%. **Keuangan** dipantau sebagai kontrarian (pemicu CDS < 85 bps, kini 99.60).
-5. **Top pick adaptif-regime:** ANTM (35.0), TINS (33.0), LSIP (29.5), AADI (29.0), NCKL (26.5), JPFA (26.5), MIKA (26.0).
-6. **Akumulasi bertahap (kualitas yang terpukul):** .
+5. **Top pick adaptif-regime:** ANTM (33.0), TINS (31.0), AADI (29.0), LSIP (28.0), JPFA (26.5), MIKA (26.0).
+6. **Akumulasi bertahap (kualitas yang terpukul):** tidak ada kandidat saat ini.
 7. **Katalis ≤45 hari:** Efektif MSCI Review (1 Des 2026) (H-12); FOMC 9 Des 2026 (H-20); Window dressing akhir tahun (≈pertengahan Des) (H-26); RDG Bank Indonesia 15-16 Des 2026 (H-27) → kandidat dengan katalis biner dekat diberi strategi tranche.
-8. **Kill switch:** semua tesis masih valid; Tesis: Emas & nikel menopang Barang Baku **rapuh**, Tesis: Kesehatan defensif **rapuh**, Tesis kontrarian: Infrastruktur digital **rapuh**. 4 indikator makro harian sudah kedaluwarsa → perlu pembaruan sebelum eksekusi.
+8. **Kill switch:** tesis GUGUR: **Tesis: Emas & nikel menopang Barang Baku**; Tesis: Kesehatan defensif **rapuh**, Tesis kontrarian: Infrastruktur digital **rapuh**. 4 indikator makro harian sudah kedaluwarsa → perlu pembaruan sebelum eksekusi.
 
-## 1. Konteks Pasar (state vector `Pasar_ID_Okt2026`)
+## 1. Konteks Pasar (state vector kondisi pasar aktif)
 
 | Indikator | Nilai | Catatan / sumber |
 |---|---|---|
-| Drawdown IHSG vs akhir 2025 | -39.30% | IHSG 4.996,61 (19 Okt) vs 8.646 |
-| Perubahan IHSG ±1 bulan | -11.54% | 30 Sep 6.095,86 → 19 Okt |
-| Hari crash terbesar | -3.78% | 16 Okt 2026, setelah MSCI umumkan konsultasi standalone (15 Okt) |
-| Net asing YTD | Rp-97.62 T | s.d. 16 Okt |
-| CDS Indonesia 5Y | 99.60 bps | 21 Okt; naik dari 92,40 |
-| Yield SBN 10Y / spread vs UST | 7.67% / 281 bps | 17 Sep (kedaluwarsa) |
-| USD/IDR | 18,232 | awal Okt |
-| Fed Funds (batas atas) | 4.00% | FOMC 16 Sep naik 25 bps; median akhir 2026 4,1% |
-| Inflasi Indonesia | 3.23% | Sep 2026 |
-| Brent | US$91.95 | 12 Okt; serangan Houthi |
-| Emas | US$3,745.56 | 18 Sep; turun dari puncak |
+| Drawdown IHSG vs akhir 2025 | -39.30% | IHSG terakhir ÷ IHSG akhir 2025 − 1 (%) |
+| Perubahan IHSG ±1 bulan | -11.54% | perubahan IHSG ±1 bulan (%) — sengaja diselaraskan dengan jendela 20 hari data teknikal emiten (snapshot Okt 2 |
+| Hari crash terbesar | -3.78% | penurunan harian terbesar dalam 1 bulan (%) — 3 Nov 2026 (−3,78%); crash 16 Okt sudah > 1 bulan |
+| Net asing YTD | Rp-97.62 T | net asing sejak awal tahun (Rp T) |
+| CDS Indonesia 5Y | 99.60 bps | CDS Indonesia 5Y (bps) |
+| Yield SBN 10Y / spread vs UST | 7.67% / 281 bps | yield SBN 10Y (%) |
+| USD/IDR | 18,232 | kurs USD/IDR |
+| Fed Funds (batas atas) | 4.00% | Fed funds batas atas (%) |
+| Inflasi Indonesia | 3.23% | inflasi Indonesia yoy (%) |
+| Brent | US$91.95 | Brent (US$/barel) |
+| Emas | US$3,745.56 | emas spot (US$/oz) |
 | Breadth (% saham > MA200) | 18.75% | dihitung dari universe 64 emiten |
 
 Katalis struktural terbesar: **konsultasi MSCI reklasifikasi ke Standalone** — masukan s.d. 30 Apr 2027, keputusan final paling lambat akhir Juni 2027; estimasi outflow pasif USD3–6 miliar.
@@ -74,12 +74,12 @@ Probabilitas skenario: Base 50% · Bull 25% · Bear 25%. EV = Σ p × skor outlo
 
 | # | Sektor | Base | Bull | Bear | **EV** | Prediksi (Base) | Peran portofolio | Penanda pakar |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Barang Baku | 11 | 17 | 4 | **10.75** | BULLISH MODERAT | **INTI (core)** | RobustLintasSkenario, KeyakinanTinggi, PresedenHistoris, DiuntungkanGeopolitik, PerluPemantauanKetat |
+| 1 | Barang Baku | 10 | 16 | 3 | **9.75** | BULLISH MODERAT | **INTI (core)** | RobustLintasSkenario, KeyakinanTinggi, PresedenHistoris, DiuntungkanGeopolitik, PerluPemantauanKetat |
 | 2 | Infrastruktur | 6 | 20 | -1 | **7.75** | NETRAL | **SATELIT** | AsimetriPositif, PerluPemantauanKetat |
 | 3 | Kesehatan | 8 | 8 | 6 | **7.50** | BULLISH MODERAT | **INTI (core)** | RobustLintasSkenario, DiuntungkanGeopolitik, PerluPemantauanKetat |
 | 4 | Barang Konsumen Primer | 6 | 12 | 1 | **6.25** | NETRAL | kontrarian (pantau) | DiuntungkanGeopolitik |
-| 5 | Perindustrian | 4 | 14 | -1 | **5.25** | NETRAL |  | AsimetriPositif |
-| 6 | Energi | 6 | 2 | 4 | **4.50** | NETRAL |  | PresedenHistoris, DiuntungkanGeopolitik |
+| 5 | Energi | 6 | 2 | 4 | **4.50** | NETRAL |  | PresedenHistoris, DiuntungkanGeopolitik |
+| 6 | Perindustrian | 3 | 13 | -2 | **4.25** | NETRAL |  | AsimetriPositif |
 | 7 | Keuangan | 0 | 19 | -10 | **2.25** | BEARISH | **SATELIT** | AsimetriPositif, PresedenHistoris, KatalisDekat |
 | 8 | Properti & Real Estat | -2 | 14 | -9 | **0.25** | BEARISH |  | KatalisDekat |
 | 9 | Teknologi | -4 | 16 | -13 | **-1.25** | BEARISH |  |  |
@@ -168,9 +168,9 @@ Probabilitas skenario: Base 50% · Bull 25% · Bear 25%. EV = Σ p × skor outlo
 
 | Rank | Emiten | Skor statis | **Skor adaptif** | Konfluensi | RS vs IHSG | ERP | Pos. maks | Status pakar | Catatan |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **ANTM** — Aneka Tambang | 27 | **35.0** | 5/6 | 8.5 pp | 2.3 pp | 7.1% | TOP PICK ADAPTIF | RisikoKonsentrasiTema, RisikoOutflowPasif |
-| 2 | **TINS** — Timah | 27 | **33.0** | 6/6 | 6.5 pp | 4.8 pp | 6.2% | TOP PICK ADAPTIF | ZonaAbuAbu |
-| 3 | **NCKL** — Trimegah Bangun Persada | 21 | **26.5** | 4/6 | 2.5 pp | 7.7 pp | 7.3% | TOP PICK ADAPTIF | CelahEkspektasiPositif, RisikoHSC, RisikoKonsentrasiTema |
+| 1 | **ANTM** — Aneka Tambang | 27 | **33.0** | 5/6 | 8.5 pp | 2.3 pp | 7.1% | TOP PICK ADAPTIF | RisikoOutflowPasif |
+| 2 | **TINS** — Timah | 27 | **31.0** | 6/6 | 6.5 pp | 4.8 pp | 6.2% | TOP PICK ADAPTIF | ZonaAbuAbu |
+| 3 | **NCKL** — Trimegah Bangun Persada | 21 | **24.5** | 4/6 | 2.5 pp | 7.7 pp | 7.3% | - | CelahEkspektasiPositif, RisikoHSC |
 
 **Sektor Kesehatan**
 
@@ -199,11 +199,12 @@ Probabilitas skenario: Base 50% · Bull 25% · Bear 25%. EV = Σ p × skor outlo
 ### 5.1 Di mana sistem pakar berbeda dari analis biasa
 
 - **Hanya dipilih analis biasa (skor statis) — dibuang sistem pakar:**
+  - **NCKL**: skor adaptif 24.5 < ambang 24.7; tanpa jejak smart money; risiko HSC/free float < 15%
 - **Hanya dipilih sistem pakar:**
   - **AADI** (statis 25 → adaptif 29.0): fundamental 10.0/10; jejak smart money; ERP 17.3 pp; sektor EV 4.50
   - **JPFA** (statis 19 → adaptif 26.5): fundamental 8/10; jejak smart money; ERP 9.0 pp; sektor EV 6.25
-  - **LSIP** (statis 23 → adaptif 29.5): fundamental 9/10; jejak smart money; sektor EV 6.25
-- **Disepakati keduanya:** ANTM, MIKA, NCKL, TINS.
+  - **LSIP** (statis 22 → adaptif 28.0): fundamental 9/10; jejak smart money; sektor EV 6.25
+- **Disepakati keduanya:** ANTM, MIKA, TINS.
 
 ## 6. Rencana Akumulasi Bertahap (kapitulasi)
 
@@ -214,11 +215,11 @@ Regime Krisis Likuiditas / Kapitulasi: porsi tranche 30% / 30% / 40% dari alokas
 
 ## 7. Konfluensi, Konflik, Refleksivitas & Ekspektasi Laba
 
-- **Konfluensi tinggi (≥5/6 pilar):** AADI, AALI, ANTM, DSNG, JPFA, LSIP, TINS
+- **Konfluensi tinggi (≥5/6 pilar):** AADI, AALI, ANTM, JPFA, LSIP, TINS
 - **Tunggu konfirmasi (konflik sinyal):** AADI, BRMS, JPFA
 - **Fundamental kuat vs bandar distribusi:** -
 - **Distribusi saat euforia:** -
-- **Berita buruk priced-in:** JPFA, MEDC
+- **Berita buruk priced-in:** ANTM, JPFA, MDKA, MEDC
 - **Sell the news:** -
 - **Mengungguli IHSG ≥5 pp:** AALI, ANTM, BRMS, DSNG, JPFA, LSIP, MDKA, MEDC, TINS
 - **Kapitulasi emiten:** BBCA, BBRI, BMRI
@@ -226,7 +227,7 @@ Regime Krisis Likuiditas / Kapitulasi: porsi tranche 30% / 30% / 40% dari alokas
 - **Murah karena laba turun (value-trap dini):** AADI, ACES, BBNI, BBRI, BMRI, BSDE, CTRA, DMAS, JPFA, MAPI, MYOR, PTBA, SMRA, UNVR
 - **ERP ≥ 8 pp (murah vs SBN):** AADI, ASII, AUTO, BBNI, BBTN, BMRI, BSDE, CTRA, DMAS, ERAA, INDF, INKP, ITMG, JPFA, JSMR, MEDC, PGAS, PTBA, SMDR, TMAS, UNTR
 - **Mahal vs obligasi (ERP < 0):** AMMN, AMRT, BRMS, BUKA, CPIN, DCII, EMTK, EXCL, HEAL, IMPC, INCO, KLBF, MDKA, MIKA, MTEL, MYOR, SILO, SMGR, UNVR
-- **Risiko konsentrasi tema:** ANTM, NCKL
+- **Risiko konsentrasi tema:** -
 
 ## 8. Kalender Katalis
 
@@ -271,7 +272,6 @@ Strategi tranche sebelum katalis biner: -.
 | EXCL | RisikoGoingConcern, ZonaDistress | -5 | SinyalHindari |
 | JSMR | RisikoGoingConcern, ZonaDistress | -5 | SinyalHindari |
 | ASSA | RisikoGoingConcern, ZonaDistress | -5 | SinyalHindari |
-| INKP | ZonaAbuAbu, ValueTrap | -1 |  |
 | NCKL | RisikoHSC | 0 |  |
 | ERAA | ValueTrap | 0 |  |
 | BRIS | RisikoHSC | 0 |  |
@@ -284,18 +284,18 @@ Strategi tranche sebelum katalis biner: -.
 |---|---|---|---|---|---|---|
 | ANTM | SinyalEntry, SinyalBuyOnWeakness | 2,900 | 2,697 | 3,204 | 7.1% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff |
 | TINS | SinyalEntry | 1,900 | 1,748 | 2,128 | 6.2% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff |
-| LSIP | SinyalEntry, SinyalBuyOnWeakness | 1,050 | 987 | 1,144 | 8.3% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff |
 | AADI | SinyalEntry, SinyalBuyOnWeakness | 5,400 | 5,054 | 5,918 | 7.8% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, TungguKonfirmasi |
+| LSIP | SinyalEntry | 1,050 | 987 | 1,144 | 8.3% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff |
 | JPFA | SinyalEntry, SinyalBuyOnWeakness | 1,600 | 1,491 | 1,763 | 7.3% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff, TungguKonfirmasi |
 | MIKA | SinyalBuyOnWeakness | 2,100 | 1,995 | 2,258 | 10.0% | AkumulasiInstitusiAsing, AkumulasiTersembunyi |
 | CPIN | SinyalBuyOnWeakness | 4,100 | 3,870 | 4,444 | 8.9% | AkumulasiInstitusiAsing, AkumulasiTersembunyi |
-| DSNG | SinyalEntry | 850 | 796 | 932 | 7.8% | FaseMarkUpWyckoff |
 | UNTR | SinyalBuyOnWeakness | 20,000 | 18,920 | 21,620 | 9.3% | AkumulasiInstitusiAsing, AkumulasiTersembunyi |
 | IMPC | SinyalEntry | 1,900 | 1,763 | 2,105 | 6.9% | FaseMarkUpWyckoff |
 | BBCA | SinyalBuyOnWeakness | 6,200 | 5,828 | 6,758 | 8.3% | AkumulasiTersembunyi |
 | AALI | SinyalEntry | 6,000 | 5,688 | 6,468 | 9.6% | FaseMarkUpWyckoff |
-| BRMS | SinyalScalpingLong | 430 | - | - | 4.8% | FaseMarkUpWyckoff, LonjakanVolume, TungguKonfirmasi |
+| DSNG | SinyalEntry | 850 | 796 | 932 | 7.8% | FaseMarkUpWyckoff |
 | MEDC | SinyalEntry | 1,150 | 1,063 | 1,281 | 6.6% | AkumulasiInstitusiAsing, AkumulasiTersembunyi, FaseMarkUpWyckoff |
+| BRMS | SinyalScalpingLong | 430 | - | - | 4.8% | FaseMarkUpWyckoff, LonjakanVolume, TungguKonfirmasi |
 | MDKA | SinyalEntry, SinyalScalpingLong | 1,900 | 1,729 | 2,156 | 5.6% | AkumulasiInstitusiAsing, FaseMarkUpWyckoff, LonjakanVolume |
 
 **Anti-FOMO:** ACES, BBRI, EMTK, GOTO, JSMR, MAPI, SMGR, SMRA, UNVR terdeteksi distribusi ke ritel.
@@ -314,7 +314,7 @@ Emiten uji tidak masuk peringkat apa pun; fungsinya membuktikan aturan tata kelo
 
 - **Indikator makro kedaluwarsa (umur > 5× frekuensi):** Makro_NetAsingYTD, Makro_SpreadSBN_UST, Makro_UST10Y, Makro_YieldSBN10Y
 - **Tesis perlu data baru:** Tesis kontrarian: Infrastruktur digital
-- **Rekomendasi yang wajib diverifikasi (PerluVerifikasiData):** AADI, ANTM, JPFA, LSIP, MIKA, NCKL, TINS
+- **Rekomendasi yang wajib diverifikasi (PerluVerifikasiData):** AADI, ANTM, JPFA, LSIP, MIKA, TINS
 
 ## 14. Rekomendasi per Persona
 
@@ -327,10 +327,10 @@ Emiten uji tidak masuk peringkat apa pun; fungsinya membuktikan aturan tata kelo
 
 | Komponen | Aksioma | Porsi |
 |---|---|---|
-| Knowledge Base (TBox + ABox + anotasi + deklarasi) | 15,216 | **98.0%** |
-| Reasoning (aturan SWRL) | 303 | 2.0% |
-| **Total** | 15,519 | 100% |
+| Knowledge Base (TBox + ABox + anotasi + deklarasi) | 21,604 | **98.3%** |
+| Reasoning (aturan SWRL) | 379 | 1.7% |
+| **Total** | 21,983 | 100% |
 
-Aksioma logis saja: KB 8,828 vs aturan 303 → **96.7% KB**.
+Aksioma logis saja: KB 10,805 vs aturan 379 → **96.6% KB**.
 
-**303 aturan SWRL per pilar:** Fundamental (30), Regime Pasar (24), Teknikal (16), Konfluensi (15), Integrasi (14), Bandarmology (13), Sentimen (13), Geopolitik (11), Fundamental-Risiko (10), Quant Trade (10), Tesis & Invalidasi (10), Fundamental-Valuasi (8), Tata Kelola (8), Prediksi Sektor (7), Robustness Skenario (7), Stakeholder (6), Struktur Pasar (6), Katalis (6), Fundamental-Sektor (5), Rotasi Sektor (5), Reaction Function (5), Refleksivitas (5), Adaptif Regime (5), Teknikal-Pola (4), Bandarmology-Wyckoff (4), Geopolitik→Emiten (4), Bandarmology-Sektor (4), Kualitas Data (4), Kapitulasi (4), Ekspektasi Laba (4), Valuasi Relatif Obligasi (4), Konflik Sinyal (4), Skenario (3), Makro-Geopolitik (3), Case-Based Reasoning (3), Likuiditas (3), Profil Investor (3), Bandarmology-Broker (2), Tema Struktural (2), Scalper Pattern (2), Intermarket (2), Konstruksi Portofolio (2), Manajemen Posisi (2), Peringatan (1).
+**379 aturan SWRL per pilar:** Fundamental (30), Regime Pasar (24), Teknikal (16), Konfluensi (15), Integrasi (14), Bandarmology (13), Sentimen (13), Rekomendasi Horizon (12), Geopolitik (11), Pakar: Lo Kheng Hong (11), Fundamental-Risiko (10), Quant Trade (10), Tesis & Invalidasi (10), Fundamental-Valuasi (8), Tata Kelola (8), Prediksi Sektor (7), Robustness Skenario (7), Pakar: Peter Lynch (7), Pakar: Gema Goeyardi (Astronacci) (7), Stakeholder (6), Struktur Pasar (6), Katalis (6), Fundamental-Sektor (5), Rotasi Sektor (5), Reaction Function (5), Refleksivitas (5), Adaptif Regime (5), Teknikal-Pola (4), Bandarmology-Wyckoff (4), Geopolitik→Emiten (4), Bandarmology-Sektor (4), Kualitas Data (4), Kapitulasi (4), Ekspektasi Laba (4), Valuasi Relatif Obligasi (4), Konflik Sinyal (4), Pakar: Benjamin Graham (4), Pakar: Warren Buffett (4), Pakar: William O'Neil (4), Pakar: John Murphy (intermarket) (4), Skenario (3), Makro-Geopolitik (3), Case-Based Reasoning (3), Likuiditas (3), Profil Investor (3), Pakar: William Hartanto (3), Pakar: Lukas Setia Atmaja (3), Pakar: Caldara & Iacoviello (3), Bandarmology-Broker (2), Tema Struktural (2), Scalper Pattern (2), Intermarket (2), Konstruksi Portofolio (2), Manajemen Posisi (2), Pakar: Mark Minervini (2), Pakar: Andy Senjaya (2), Pakar: Ellen May (2), Pakar: ACLED (2), Pakar: Paul Tetlock (2), Peringatan (1), Pakar: Minervini vs Lo Kheng Hong (1), Pakar: Timothy Ronald (1), Pakar: Gema Goeyardi (4 dimensi) (1), Pakar: Robert Whaley (1).

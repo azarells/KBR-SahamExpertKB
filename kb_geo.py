@@ -275,3 +275,17 @@ if _os.path.exists(_CSV_BERITA):
                    _sp(r["peristiwa"]), _sp(r["sektor"]), _sp(r["emiten"]), (r["variabel"] or None),
                    (int(r["arah_manual"]) if (r.get("arah_manual") or "").strip() else None))
                   for r in __import__('kb_market').baca_dict_csv(_f) if (r.get("id") or "").strip()]
+
+# ------------------------------------------------------------------ v3: berita hasil scraping (tools/live/ambil_berita.py)
+_CSV_BERITA_LIVE = _os.path.join(_os.environ.get("KBR_LIVE_DIR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "live"), "berita_live.csv")
+if _os.path.exists(_CSV_BERITA_LIVE):
+    _ada = {b[3] for b in BERITA}
+    _valid_ev = {p[0] for p in PERISTIWA}
+    _valid_emi = {r["kode"] for r in __import__('kb_market').EMITEN}
+    with open(_CSV_BERITA_LIVE, encoding="utf-8-sig", newline="") as _f:
+        for r in __import__('kb_market').baca_dict_csv(_f):
+            if not (r.get("id") or "").strip() or r["url"] in _ada or r["tanggal"] > TODAY.isoformat():
+                continue
+            BERITA.append((r["id"], r["tanggal"], r["media"], r["url"], r["judul"], r["kelas"], float(r["kredibilitas"]),
+                           [x for x in _sp(r["peristiwa"]) if x in _valid_ev], _sp(r["sektor"]), [x for x in _sp(r["emiten"]) if x in _valid_emi],
+                           (r["variabel"] or None), None))

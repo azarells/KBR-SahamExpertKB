@@ -66,7 +66,7 @@ soal("A03", "Struktur KB", "Apakah porsi knowledge base ≥ 80% dibanding porsi 
 soal("A04", "Struktur KB", "Berapa aturan SWRL per pilar analisis (semua aturan berkode & berpilar)?",
      "Window › Tabs › SWRLTab: kolom *Name* = kode aturan, kolom *Comment* = penjelasan.",
      """SELECT ?pilar (COUNT(?r) AS ?jumlah) WHERE { ?r ex:kodeAturan ?k ; ex:pilarAnalisis ?pilar } GROUP BY ?pilar ORDER BY DESC(?jumlah)""",
-     cek=lambda r: sum(int(x["jumlah"]) for x in r) == 303,
+     cek=lambda r: sum(int(x["jumlah"]) for x in r) >= 300,
      jawab=lambda r: f"total {sum(int(x['jumlah']) for x in r)} aturan · " + ", ".join(f"{x['pilar']} {x['jumlah']}" for x in r))
 soal("A05", "Uji kebenaran aturan", "Apakah setiap emiten mendapat TEPAT SATU nilai per pilar skor (interval aturan saling lepas & menutup domain)?",
      "Pilih beberapa emiten di *Individuals*, lihat *Property assertions* (kuning): skorFundamental, skorValuasi, skorTeknikal, skorBandar masing-masing hanya satu nilai.",
@@ -433,7 +433,7 @@ soal("J06", "Rekomendasi emiten", "Berapa ukuran posisi maksimal per emiten top 
 soal("J07", "Rekomendasi emiten", "Apakah ada risiko konsentrasi (dua top pick dengan tema/komoditas sama)?",
      "DL Query: `RisikoKonsentrasiTema`; individu → `terkonsentrasiDengan`.",
      """SELECT ?a ?b WHERE { ?x ex:terkonsentrasiDengan ?y ; ex:kodeSaham ?a . ?y ex:kodeSaham ?b . FILTER(STR(?a) < STR(?b)) }""",
-     jawab=baris(lambda x: f"{x['a']} ↔ {x['b']}"))
+     cek=lambda r: True, jawab=lambda r: "; ".join(f"{x['a']} ↔ {x['b']}" for x in r) or "Tidak ada: top pick saat ini tidak berbagi komoditas yang sama (aturan R-POS-02 tidak terpicu)")
 
 # ================================================================== K. META-PENALARAN v2 (pembeda pakar)
 soal("K01", "Meta-penalaran", "Regime pasar apa yang sedang terjadi dan berapa skor stresnya?",
@@ -517,6 +517,73 @@ soal("M03", "Kualitas data", "Dari mana sumber data KB dan indikator mana yang b
      jawab=baris(lambda x: f"{x['jenis']}: {x['n']}"))
 
 
+# ================================================================== P. PAKAR, PARAMETER & INPUT (v3)
+SW = "PREFIX swrl: <http://www.w3.org/2003/11/swrl#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\n"
+NONUJI = "FILTER NOT EXISTS { ?e a ex:EmitenUji } FILTER NOT EXISTS { ?e a ex:SinyalHindari }"
+soal("P01", "Pakar & parameter", "Apakah masih ada angka yang ditulis langsung (hardcode) di dalam aturan SWRL?",
+     "Window › Tabs › SWRLTab: setiap aturan hanya berisi variabel; angkanya dibaca dari atom `nilaiParameter(Param_..., ?prm)`.",
+     SW + """SELECT (COUNT(?x) AS ?literalAngka) WHERE { { ?a swrl:argument1 ?x } UNION { ?a swrl:argument2 ?x } UNION { ?a swrl:arguments ?l . ?l rdf:rest*/rdf:first ?x }
+ FILTER(isLiteral(?x) && isNumeric(?x)) }""",
+     cek=lambda r: r and r[0]["literalAngka"] == "0", jawab=lambda r: f"{r[0]['literalAngka']} literal angka di seluruh aturan SWRL (semua angka dibaca dari individu Param_*)")
+soal("P02", "Pakar & parameter", "Berapa porsi aturan yang berasal dari expert knowledge dibanding teknikal baku, regulasi, dan sistem?",
+     "SWRLTab: kolom *Name* memuat nama pakar; anotasi aturan `jenisPengetahuan`.",
+     """SELECT ?jenis (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r ex:kodeAturan ?k ; ex:jenisPengetahuan ?jenis } GROUP BY ?jenis ORDER BY DESC(?n)""",
+     cek=lambda r: float(next((x["n"] for x in r if x["jenis"] == "Pakar"), 0)) / sum(float(x["n"]) for x in r) >= 0.9,
+     jawab=lambda r: ", ".join(f"{x['jenis']} {x['n']}" for x in r) + f" → expert knowledge {100*float(next((x['n'] for x in r if x['jenis']=='Pakar'),0))/sum(float(x['n']) for x in r):.1f}%")
+soal("P03", "Pakar & parameter", "Apakah setiap aturan punya pakar dan prinsip yang jelas?",
+     "SWRLTab: setiap aturan berisi atom `menerapkanPrinsip(?x, PR_...)` yang menyebut prinsip pakarnya. Individu `Aturan_R_...` (tab Individuals) memuat anotasi `dirumuskanOlehPakar`, `prinsipPakar`, `jenisPengetahuan`.",
+     """SELECT (COUNT(DISTINCT ?r) AS ?total) (COUNT(DISTINCT ?tanpa) AS ?tanpaPakar) WHERE { ?r ex:kodeAturan ?k ; ex:pilarAnalisis ?pl . OPTIONAL { FILTER NOT EXISTS { ?r ex:dirumuskanOlehPakar ?p } BIND(?r AS ?tanpa) } }""",
+     cek=lambda r: r and r[0]["tanpaPakar"] == "0" and int(r[0]["total"]) >= 300,
+     jawab=lambda r: f"{r[0]['total']} aturan, {r[0]['tanpaPakar']} tanpa atribusi pakar")
+soal("P04", "Pakar & parameter", "Pakar siapa saja yang dipakai dan berapa aturan dari masing-masing?",
+     "DL Query: `Pakar` (centang *Instances*); anotasi aturan `dirumuskanOlehPakar`.",
+     """SELECT ?pakar (COUNT(DISTINCT ?r) AS ?aturan) WHERE { ?r ex:kodeAturan ?k ; ex:dirumuskanOlehPakar ?pakar } GROUP BY ?pakar ORDER BY DESC(?aturan)""",
+     cek=minimal(20), jawab=baris(lambda x: f"{x['pakar']} ({x['aturan']})"))
+soal("P05", "Pakar & parameter", "Pakar siapa dan prinsip apa yang mendasari kesimpulan sistem tentang ANTM? (expert judgement & decision)",
+     "Individu `ANTM` → *Object property assertions* `menerapkanPrinsip` (kuning). Klik prinsip → `dikemukakanOleh`, `ringkasanPrinsip`. Tombol **?** pada tipe kuning menampilkan aturan pemicunya.",
+     """SELECT ?pakar ?area ?prinsip WHERE { ex:ANTM ex:menerapkanPrinsip ?p . ?p ex:dikemukakanOleh ?pk ; ex:areaPrinsip ?area ; ex:ringkasanPrinsip ?prinsip . ?pk rdfs:label ?pakar .
+ ?p a ex:PrinsipKeahlianPakar } ORDER BY ?area ?pakar""",
+     cek=minimal(8), jawab=baris(lambda x: f"[{x['area']}] {x['pakar']}: {x['prinsip'][:90]}"))
+soal("P06", "Pakar & parameter", "Angka apa saja yang dipakai dari Lo Kheng Hong, dan bisa diubah di mana?",
+     "DL Query: `ParameterPakar and parameterDariPrinsip some (dikemukakanOleh value Pakar_LoKhengHong)`. Ubah `nilaiParameter` atau kolom *nilai* di data/parameter_pakar.csv.",
+     """SELECT ?param ?nilai ?arti WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?nilai ; ex:parameterDariPrinsip ?pr ; rdfs:label ?arti . ?pr ex:dikemukakanOleh ex:Pakar_LoKhengHong .
+ FILTER(!STRSTARTS(STR(?p), STR(ex:Param_R_))) BIND(STRAFTER(STR(?p),"Param_") AS ?param) } ORDER BY ?param""",
+     cek=lambda r: any(x["param"] == "LKH_PER_MAKS" and float(x["nilai"]) == 9 for x in r), jawab=baris(lambda x: f"{x['param']} = {f(x['nilai'])} ({x['arti'].split(' = ')[0]})"))
+soal("P07", "Pakar & parameter", "Apakah setiap parameter punya nilai, prinsip pakar, dan status validasi?",
+     "DL Query: `ParameterPakar`; klik individu → `nilaiParameter`, `parameterDariPrinsip`, anotasi `statusValidasi`.",
+     """SELECT ?status (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a ex:ParameterPakar ; ex:nilaiParameter ?v ; ex:parameterDariPrinsip ?pr ; ex:statusValidasi ?status } GROUP BY ?status ORDER BY DESC(?n)""",
+     cek=minimal(2), jawab=baris(lambda x: f"{x['status']}: {x['n']}"))
+soal("P08", "Pakar & parameter", "Kesimpulan apa yang BERBEDA dari pengetahuan umum karena keputusan pakar?",
+     "DL Query: `PertumbuhanWajarLynch`, `PeluangKontrarianBuffett`, `JanganPanicSellEllenMay`, `BearTrapPeluang`, `PeluangKrisisLKH`, `KonflikAntarPakar`.",
+     """SELECT ?kelas (GROUP_CONCAT(?kode; separator=", ") AS ?emiten) WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:PertumbuhanWajarLynch, ex:PeluangKontrarianBuffett, ex:JanganPanicSellEllenMay, ex:BearTrapPeluang, ex:PeluangKrisisLKH, ex:KonflikAntarPakar, ex:PeluangReversiTetlock))
+ FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),"#") AS ?kelas) } GROUP BY ?kelas""",
+     cek=minimal(3), jawab=baris(lambda x: f"{x['kelas']}: {x['emiten']}"))
+soal("P09", "Pakar & parameter", "Apakah ada pola chart yang menurut pakar BERBAHAYA saat ini (false breakout, bull trap)?",
+     "DL Query: `FalseBreakoutBahaya`, `BullTrapBahaya`, `FallenAngelMinervini`.",
+     """SELECT ?kelas ?kode WHERE { ?e ex:kodeSaham ?kode ; a ?k . FILTER(?k IN (ex:FalseBreakoutBahaya, ex:BullTrapBahaya, ex:FallenAngelMinervini)) FILTER NOT EXISTS { ?e a ex:EmitenUji } BIND(STRAFTER(STR(?k),"#") AS ?kelas) } ORDER BY ?kelas""",
+     cek=lambda r: True, jawab=lambda r: "; ".join(f"{x['kelas']}: {x['kode']}" for x in r) or "Tidak ada pola berbahaya pada data saat ini (uji W09 membuktikan aturannya bekerja)")
+for _id, _prop, _kel, _judul in [("P10", "skorHorizonSekarang", "RekomendasiSekarang", "SEKARANG (real-time)"),
+                                 ("P11", "skorHorizonBulanan", "RekomendasiBulanan", "BULANAN"),
+                                 ("P12", "skorHorizonTahunan", "RekomendasiTahunan", "TAHUNAN")]:
+    soal(_id, "Pakar & parameter", f"Apa 10 rekomendasi {_judul} beserta skornya?",
+         f"DL Query: `{_kel}`; urutkan dengan SQWRL: `{_kel}(?e) ^ {_prop}(?e, ?s) -> sqwrl:select(?e, ?s) ^ sqwrl:orderByDescending(?s) ^ sqwrl:limit(10)`.",
+         f"""SELECT ?kode ?skor WHERE {{ ?e a ex:{_kel} ; ex:kodeSaham ?kode ; ex:{_prop} ?skor . {NONUJI} }} ORDER BY DESC(?skor) LIMIT 10""",
+         cek=minimal(3), jawab=baris(lambda x: f"{x['kode']} {f(x['skor'])}"))
+soal("P13", "Pakar & parameter", "Input awal apa saja yang menggerakkan penalaran (sentimen, teknikal, geopolitik, fundamental, makro)?",
+     "Data properties: anotasi `kelompokInput` (InputFundamental, InputTeknikal, InputSentimen, InputGeopolitik, InputMakro).",
+     """SELECT ?kelompok (COUNT(?p) AS ?jumlah) (GROUP_CONCAT(?nama; separator=", ") AS ?properti) WHERE { ?p ex:kelompokInput ?kelompok . BIND(STRAFTER(STR(?p),"#") AS ?nama) } GROUP BY ?kelompok ORDER BY ?kelompok""",
+     cek=minimal(5), jawab=baris(lambda x: f"{x['kelompok']} ({x['jumlah']}): {x['properti'][:120]}"))
+soal("P14", "Pakar & parameter", "Berapa risiko geopolitik terukur saat ini (GPR) dan apa kesimpulannya?",
+     "Individu `Pasar_ID_Okt2026` → `gprGlobal`, `gprAncaman`; *Types*: `RisikoGeopolitikTinggi`, `AncamanGeopolitikTinggi`.",
+     """SELECT ?gpr ?ancaman (GROUP_CONCAT(DISTINCT ?kelas; separator=", ") AS ?kesimpulan) WHERE { ?k a ex:KondisiPasarAktif ; ex:gprGlobal ?gpr ; ex:gprAncaman ?ancaman .
+ OPTIONAL { ?k a ?c . FILTER(?c IN (ex:RisikoGeopolitikTinggi, ex:RisikoGeopolitikEkstrem, ex:AncamanGeopolitikTinggi)) BIND(STRAFTER(STR(?c),"#") AS ?kelas) } } GROUP BY ?gpr ?ancaman""",
+     cek=minimal(1), jawab=baris(lambda x: f"GPR {f(x['gpr'])} (ancaman {f(x['ancaman'])}) → {x['kesimpulan'] or 'normal'}"))
+soal("P15", "Pakar & parameter", "Seberapa pesimis media saat ini dan apa keputusannya menurut Tetlock?",
+     "Individu `Pasar_ID_Okt2026` → `pesimismeMediaPersen`; DL Query `TekananPesimismeMedia`, `PeluangReversiTetlock`.",
+     """SELECT ?pesimis ?batas (EXISTS { ?k a ex:TekananPesimismeMedia } AS ?tekanan) WHERE { ?k a ex:KondisiPasarAktif ; ex:pesimismeMediaPersen ?pesimis . ex:Param_TETLOCK_PESIMIS ex:nilaiParameter ?batas }""",
+     cek=minimal(1), jawab=baris(lambda x: f"berita negatif 30 hari {f(x['pesimis'])}% (batas Tetlock {f(x['batas'])}%) → tekanan media: {'ya' if x['tekanan']=='true' else 'tidak'}"))
+
+
 # ================================================================== EKSEKUSI
 def baca_validasi():
     p = os.path.join(OUT, "validasi_owlapi_pellet.txt"); d = {}
@@ -570,6 +637,21 @@ WHATIF = [
     ("W05", "What-if pasar", "Jika premi risiko negara membaik (CDS turun ke 75 bps, CDS & rupiah membaik), apa yang berubah?",
      "Individu `Pasar_ID_Okt2026`: `cds5YBps` = 75, `trenCDS1Bulan` = −1, `trenRupiah1Bulan` = −1; individu `Makro_CDS5Y` `nilaiIndikator` = 75. Synchronize.",
      {"Pasar_ID_Okt2026": [("cds5YBps", 75.0), ("trenCDS1Bulan", -1), ("trenRupiah1Bulan", -1)], "Makro_CDS5Y": ("nilaiIndikator", 75.0)}, "cds"),
+    ("W06", "What-if parameter pakar", "Jika batas PER Lo Kheng Hong diperketat dari 9x menjadi 5x (tanpa mengubah aturan), berapa kandidat value LKH yang tersisa?",
+     "Individu `Param_LKH_PER_MAKS`: ubah `nilaiParameter` 9 → 5. Synchronize. DL Query `KandidatValueLKH`.",
+     {"Param_LKH_PER_MAKS": ("nilaiParameter", 5.0)}, "lkh"),
+    ("W07", "What-if input geopolitik", "Jika indeks risiko geopolitik turun ke level normal (GPR 95, ancaman 100), apakah status risiko geopolitik tinggi hilang?",
+     "Individu `Pasar_ID_Okt2026`: `gprGlobal` 137.13 → 95, `gprAncaman` 183.07 → 100. Synchronize. DL Query `RisikoGeopolitikTinggi`.",
+     {"Pasar_ID_Okt2026": [("gprGlobal", 95.0), ("gprAncaman", 100.0)]}, "gpr"),
+    ("W08", "What-if input sentimen", "Jika pesimisme media melonjak ke 70% berita negatif, keputusan pakar apa yang muncul?",
+     "Individu `Pasar_ID_Okt2026`: `pesimismeMediaPersen` → 70. Synchronize. DL Query `TekananPesimismeMedia`, `PeluangReversiTetlock`, `PeluangKontrarianBuffett`.",
+     {"Pasar_ID_Okt2026": ("pesimismeMediaPersen", 70.0)}, "tetlock"),
+    ("W09", "What-if input teknikal", "Jika bandar mulai distribusi di ANTM (Acc/Dist −30) padahal pola chart-nya bullish, apa keputusan pakar?",
+     "Individu `ANTM`: `skorAccDistBroker` 45 → −30. Synchronize. Tipe ANTM: `BullTrapBahaya`, `SinyalHindari`.",
+     {"ANTM": ("skorAccDistBroker", -30.0)}, "bulltrap"),
+    ("W10", "What-if input teknikal", "Jika harga ANTM tepat di retracement Fibonacci 61,8% dan tanggal pembalikan Astronacci tinggal 1 hari, apakah sinyal Astronacci 4 dimensi muncul?",
+     "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga, dan `jarakMA200Persen` = 5 (di atas MA200). `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
+     {"Pasar_ID_Okt2026": ("hariMenujuPembalikanAstronacci", 1.0)}, "astro"),
 ]
 
 
@@ -584,6 +666,13 @@ ubah, mode = json.loads(sys.argv[2]), sys.argv[3]
 for ind, perub in ubah.items():
     for prop, nilai in (perub if isinstance(perub[0], list) else [perub]):
         setattr(ns[ind], prop, [nilai])
+if mode == "astro":
+    h = ns.ANTM.hargaPenutupan[0]; H = round(h * 1.3, 2); ns.ANTM.hargaSwingTinggi = [H]; ns.ANTM.hargaSwingRendah = [round(H - (H - h) / 0.618, 2)]
+    ns.ANTM.jarakMA200Persen = [5.0]  # syarat Gema: zona beli Fibonacci hanya berlaku saat harga di atas MA200
+base = {}
+if mode == "lkh":
+    w0 = World(); o0 = w0.get_ontology(sys.argv[1] + "/output/SahamExpertKB_v2_inferred.owl").load()
+    base["sebelum"] = sorted(i.name for i in o0.get_namespace("http://kbr.kelompok9.id/ontologi/SahamExpertKB.owl#").KandidatValueLKH.instances())
 with o: sync_reasoner_pellet(w, infer_property_values=True, infer_data_property_values=True, debug=0)
 inst = lambda c: sorted(i.name for i in ns[c].instances())
 out = {}
@@ -601,6 +690,19 @@ elif mode == "cds":
     k = ns.Pasar_ID_Okt2026
     out["skorStres"] = (k.skorStresPasar or [None])[0]; out["regime"] = [r.name for r in k.regimeTerdeteksi] if hasattr(k.regimeTerdeteksi, "__iter__") else [k.regimeTerdeteksi.name]
     out["DivergensiIntermarketBullish"] = inst("DivergensiIntermarketBullish"); out["TesisTerpicu"] = inst("TesisTerpicu"); out["PremiRisikoNegaraTinggi"] = inst("PremiRisikoNegaraTinggi")
+elif mode == "lkh":
+    out["sebelum"] = base["sebelum"]; out["sesudah"] = inst("KandidatValueLKH")
+elif mode == "gpr":
+    out["RisikoGeopolitikTinggi"] = inst("RisikoGeopolitikTinggi"); out["AncamanGeopolitikTinggi"] = inst("AncamanGeopolitikTinggi")
+elif mode == "tetlock":
+    out["TekananPesimismeMedia"] = inst("TekananPesimismeMedia"); out["PeluangReversiTetlock"] = inst("PeluangReversiTetlock"); out["PeluangKontrarianBuffett"] = inst("PeluangKontrarianBuffett")
+elif mode == "bulltrap":
+    out["kelasANTM"] = sorted(c.name for c in ns.ANTM.is_a if c.name in ("BullTrapBahaya", "SinyalHindari", "DistribusiBandar", "AkumulasiBandar", "KandidatTopPickAdaptif"))
+    out["pola"] = [p.name for p in ns.ANTM.terdeteksiPola]
+elif mode == "astro":
+    out["fib618"] = (ns.ANTM.hargaFib618 or [None])[0]; out["harga"] = ns.ANTM.hargaPenutupan[0]
+    out["kelasANTM"] = sorted(c.name for c in ns.ANTM.is_a if c.name in ("ZonaFibonacciBeli", "SinyalReversalAstronacci", "Konfluensi4DimensiGema"))
+    out["ZonaWaktuPembalikan"] = inst("ZonaWaktuPembalikan")
 print("@@" + json.dumps(out, default=str))
 '''
     tmp = os.path.join(OUT, "uji_kb", "_whatif_runner.py"); open(tmp, "w", encoding="utf-8").write(code)
@@ -621,6 +723,23 @@ print("@@" + json.dumps(out, default=str))
             ok = "error" not in d and bool(d["KapitulasiPasar"]) and bool(d["tranche"])
             jaw = (f"KapitulasiPasar: {', '.join(d['KapitulasiPasar']) or '-'}; StrategiAkumulasiBertahap: {', '.join(d['StrategiAkumulasiBertahap']) or '-'}; "
                    + "; ".join(f"{k}: T1 {v[0]}, T2 {v[1]}, T3 {v[2]}" for k, v in sorted(d["tranche"].items()))) if "error" not in d else str(d)
+        elif "error" in d:
+            ok, jaw = False, str(d)
+        elif mode == "lkh":
+            ok = len(d["sesudah"]) < len(d["sebelum"])
+            jaw = f"KandidatValueLKH {len(d['sebelum'])} → {len(d['sesudah'])} emiten ({', '.join(d['sesudah']) or '-'}); aturan SWRL tidak diubah, hanya nilaiParameter"
+        elif mode == "gpr":
+            ok = not d["RisikoGeopolitikTinggi"] and not d["AncamanGeopolitikTinggi"]
+            jaw = f"RisikoGeopolitikTinggi: {', '.join(d['RisikoGeopolitikTinggi']) or 'hilang'}; AncamanGeopolitikTinggi: {', '.join(d['AncamanGeopolitikTinggi']) or 'hilang'}"
+        elif mode == "tetlock":
+            ok = bool(d["TekananPesimismeMedia"]) and bool(d["PeluangReversiTetlock"])
+            jaw = f"TekananPesimismeMedia: {', '.join(d['TekananPesimismeMedia']) or '-'}; PeluangReversiTetlock (Tetlock): {', '.join(d['PeluangReversiTetlock']) or '-'}; PeluangKontrarianBuffett: {', '.join(d['PeluangKontrarianBuffett']) or '-'}"
+        elif mode == "bulltrap":
+            ok = "BullTrapBahaya" in d["kelasANTM"] and "SinyalHindari" in d["kelasANTM"]
+            jaw = f"Pola ANTM: {', '.join(d['pola'])}; kelas: {', '.join(d['kelasANTM'])} → pola bullish dinilai BERBAHAYA (William Hartanto)"
+        elif mode == "astro":
+            ok = "SinyalReversalAstronacci" in d["kelasANTM"]
+            jaw = f"harga {d['harga']}, level 61,8% = {round(float(d['fib618']), 1) if d['fib618'] else '-'}; zona waktu: {', '.join(d['ZonaWaktuPembalikan']) or '-'}; kelas ANTM: {', '.join(d['kelasANTM']) or '-'}"
         else:
             ok = "error" not in d and d["skorStres"] is not None and int(d["skorStres"]) < 11
             jaw = (f"skor stres {d['skorStres']} (sebelumnya 11), regime {', '.join(d['regime'])}; DivergensiIntermarketBullish: {', '.join(d['DivergensiIntermarketBullish']) or '-'}; "

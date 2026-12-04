@@ -100,6 +100,14 @@ if _os.path.exists(_CSV_KONDISI):
         for _r in __import__('kb_market').baca_dict_csv(_f):
             if (_r.get("variabel") or "").strip():
                 KONDISI[_r["variabel"].strip()] = float(_r["nilai"].replace(",", "."))
+_CSV_KONDISI_LIVE = _os.path.join(_os.environ.get("KBR_LIVE_DIR") or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "live"), "kondisi_live.csv")
+KONDISI_LIVE = {}
+if _os.path.exists(_CSV_KONDISI_LIVE):
+    with open(_CSV_KONDISI_LIVE, encoding="utf-8-sig", newline="") as _f:
+        for _r in __import__('kb_market').baca_dict_csv(_f):
+            if (_r.get("variabel") or "").strip() and (_r.get("nilai") or "").strip():
+                KONDISI[_r["variabel"].strip()] = float(_r["nilai"].replace(",", "."))
+                KONDISI_LIVE[_r["variabel"].strip()] = (_r.get("sumber", ""), _r.get("waktu", ""))
 
 # ------------------------------------------------------------------ REGIME & BOBOT (meta-knowledge)
 # nama, label, deskripsi, bobot (F, V, T, B, S, Sektor, Risiko, Likuiditas, SmartMoney), risiko/transaksi %, tranche (%)

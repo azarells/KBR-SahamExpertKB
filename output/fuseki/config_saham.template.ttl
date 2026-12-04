@@ -1,7 +1,7 @@
 # ======================================================================
 # Konfigurasi Apache Jena Fuseki (Jena 5.x / 6.x) — SahamExpertKB v2
 # Dua dataset:
-#   /saham          : PENALARAN LANGSUNG (GenericRuleReasoner menjalankan 301 aturan hasil konversi SWRL)
+#   /saham          : PENALARAN LANGSUNG (GenericRuleReasoner menjalankan aturan hasil konversi SWRL)
 #                     + SPARQL Update untuk analisis what-if (hasil inferensi dihitung ulang otomatis)
 #   /saham-pellet   : hasil inferensi Pellet yang sudah jadi (read-only, tanpa reasoner)
 # __DIR__ diganti otomatis oleh start_fuseki.sh / start_fuseki.bat dengan lokasi folder ini.
@@ -23,6 +23,7 @@ PREFIX :       <#>
     fuseki:endpoint [ fuseki:operation fuseki:query ;  fuseki:name "query" ] ;
     fuseki:endpoint [ fuseki:operation fuseki:update ] ;
     fuseki:endpoint [ fuseki:operation fuseki:update ; fuseki:name "update" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;   # muat ulang data live tanpa restart
     fuseki:dataset :dsSaham .
 
 :dsSaham rdf:type ja:RDFDataset ;
@@ -40,11 +41,12 @@ PREFIX :       <#>
 
 # ---------------------------------------------------------------- /saham-pellet (hasil Pellet, read-only)
 :svcPellet rdf:type fuseki:Service ;
-    rdfs:label "SahamExpertKB v2 - hasil inferensi Pellet (read-only)" ;
+    rdfs:label "SahamExpertKB v2 - hasil inferensi Pellet (diperbarui oleh pipeline live)" ;
     fuseki:name "saham-pellet" ;
     fuseki:endpoint [ fuseki:operation fuseki:query ] ;
     fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "sparql" ] ;
     fuseki:endpoint [ fuseki:operation fuseki:query ; fuseki:name "query" ] ;
+    fuseki:endpoint [ fuseki:operation fuseki:gsp-rw ; fuseki:name "data" ] ;   # muat ulang hasil Pellet terbaru
     fuseki:dataset :dsPellet .
 
 :dsPellet rdf:type ja:RDFDataset ;

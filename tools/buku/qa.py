@@ -183,7 +183,7 @@ QA = [
 ("Apakah angka di dashboard ditulis manual?",
  "Tidak. Setiap panel mengirim query SPARQL ke Fuseki saat dibuka. Tombol lihat SPARQL di setiap panel menampilkan query yang dipakai."),
 ("Kenapa butuh server.py di antara browser dan Fuseki?",
- "Browser memblokir permintaan lintas alamat (CORS) dari halaman localhost:8080 ke localhost:3030. server.py menyajikan halaman sekaligus meneruskan /fuseki/... ke Fuseki, sehingga browser hanya bicara ke satu alamat."),
+ "Browser memblokir permintaan lintas alamat (CORS) dari halaman localhost:8765 ke localhost:3030. server.py menyajikan halaman sekaligus meneruskan /fuseki/... ke Fuseki, sehingga browser hanya bicara ke satu alamat."),
 ("Bagaimana membaca grafik skor sektor per skenario?",
  "Setiap baris satu sektor. Garis adalah rentang skor dari skenario terburuk sampai terbaik, titik adalah skenario aktif (base), belah ketupat adalah ekspektasi probabilistik. Garis pendek di kanan nol berarti robust; garis panjang yang melewati nol berarti hasilnya sangat bergantung skenario."),
 ("Kenapa garis Energi lebih pendek di kanan daripada titiknya?",

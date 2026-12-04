@@ -5,6 +5,7 @@ Dipanggil dari rules_swrl.define_rules().
 """
 
 def add_v2(R, bins, REGIME_NAMES):
+    from rules_swrl import shared
     # ================================================================ KUALITAS DATA
     R("R-DAT-01", "Kualitas Data", "Data kedaluwarsa bila umur > 5 × frekuensi pembaruan",
       "IndikatorMakro(?i), umurDataHari(?i, ?u), frekuensiHari(?i, ?f), multiply(?b, ?f, 5), greaterThan(?u, ?b) -> DataKedaluwarsa(?i)")
@@ -33,7 +34,7 @@ def add_v2(R, bins, REGIME_NAMES):
          [(None, 25.0, 2, None), (25.0, 50.0, 1, None), (50.0, None, 0, None)])
     R("R-STR-07", "Regime Pasar", "Skor stres pasar = Σ 6 poin stres (0-12)",
       "KondisiPasarAktif(?k), poinStresDrawdown(?k, ?a), poinStresCDS(?k, ?b), poinStresAsing(?k, ?c), poinStresKurs(?k, ?d), poinStresYield(?k, ?f), poinStresBreadth(?k, ?g), add(?s, ?a, ?b, ?c, ?d, ?f, ?g) -> skorStresPasar(?k, ?s)")
-    for j, (lo, hi, reg) in enumerate([(8, None, "Regime_KrisisLikuiditas"), (5, 8, "Regime_RiskOff"), (3, 5, "Regime_Netral"), (None, 3, "Regime_RiskOn")]):
+    for j, (lo, hi, reg) in enumerate(shared("R-REG", "skorStresPasar", [(8, None, "Regime_KrisisLikuiditas"), (5, 8, "Regime_RiskOff"), (3, 5, "Regime_Netral"), (None, 3, "Regime_RiskOn")])):
         cond = ["skorStresPasar(?k, ?s)"] + ([f"greaterThanOrEqual(?s, {lo})"] if lo is not None else []) + ([f"lessThan(?s, {hi})"] if hi is not None else [])
         R(f"R-REG-0{j + 1}", "Regime Pasar", f"Deteksi regime: {reg}",
           "KondisiPasarAktif(?k), " + ", ".join(cond) + f" -> regimeTerdeteksi(?k, {reg}), RegimeAktif({reg})")
@@ -128,7 +129,7 @@ def add_v2(R, bins, REGIME_NAMES):
       "SektorBullish(?s), SektorRobustLintasSkenario(?s) -> SektorPilihanInti(?s)")
     R("R-ROB-05", "Konstruksi Portofolio", "Sektor satelit: asimetri positif + peluang kontrarian",
       "SektorAsimetriPositif(?s), SektorPeluangKontrarian(?s) -> SektorPilihanSatelit(?s)")
-    for j, (lo, hi, pts) in enumerate([(10.0, None, 4), (6.0, 10.0, 2), (2.0, 6.0, 0), (None, 2.0, -3)]):
+    for j, (lo, hi, pts) in enumerate(shared("R-ROB-06", "skorEkspektasiProbabilistik", [(10.0, None, 4), (6.0, 10.0, 2), (2.0, 6.0, 0), (None, 2.0, -3)])):
         cond = ["skorEkspektasiProbabilistik(?s, ?v)"] + ([f"greaterThanOrEqual(?v, {lo})"] if lo is not None else []) + ([f"lessThan(?v, {hi})"] if hi is not None else [])
         R(f"R-ROB-06{chr(97 + j)}", "Robustness Skenario", f"Kontribusi sektor berbasis ekspektasi probabilistik = {pts}",
           "Emiten(?e), termasukSektor(?e, ?s), " + ", ".join(cond) + f" -> skorKontribusiSektorEV(?e, {pts})")

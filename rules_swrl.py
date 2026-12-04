@@ -12,15 +12,33 @@ RULES = []
 def R(code, pilar, desc, body):
     RULES.append((code, pilar, desc, body))
 
+def batas(nama, nilai, desk):
+    """Batas interval bernama: SATU parameter dipakai bersama oleh interval yang bersebelahan,
+    sehingga mengubah nilainya tidak pernah membuat interval tumpang tindih / berlubang."""
+    import kb_pakar as KP
+    if nama not in KP.NAMED:
+        KP.NAMED[nama] = dict(nilai=float(nilai) if isinstance(nilai, float) else nilai, tipe="float" if isinstance(nilai, float) else "int",
+                              deskripsi=desk, prinsip=None, status=None, sumber="")
+    return "{" + nama + "}"
+
+def _sid(code): return code.replace("-", "_")
+
+def shared(code, prop, cuts):
+    """Ganti angka batas lo/hi di cuts dengan placeholder bersama."""
+    vals = sorted({x for lo, hi, *_ in cuts for x in (lo, hi) if x is not None and not isinstance(x, str)})
+    ph = {v: batas(f"{_sid(code)}_BATAS{k + 1}", v, f"batas interval {prop} (dipakai bersama interval bersebelahan)") for k, v in enumerate(vals)}
+    return [(ph.get(lo, lo) if lo is not None else None, ph.get(hi, hi) if hi is not None else None, *rest) for lo, hi, *rest in cuts]
+
 def bins(code, pilar, desc, prop, target, var, cuts, cls=None, extra=""):
     """cuts: list (lo, hi, poin, kelasOptional). lo/hi None = tak terbatas."""
+    cuts = shared(code, prop, cuts)
     for j, (lo, hi, pts, kls) in enumerate(cuts):
         cond = [f"{prop}(?e, ?v)"]
         if lo is not None: cond.append(f"greaterThanOrEqual(?v, {lo})")
         if hi is not None: cond.append(f"lessThan(?v, {hi})")
         head = [f"{target}(?e, {pts})"] if target else []
         if kls: head.append(f"{kls}(?e)")
-        rng = f"[{lo if lo is not None else '-inf'}, {hi if hi is not None else '+inf'})"
+        rng = f"[{lo if lo is not None else '-inf'}, {hi if hi is not None else '+inf'})".replace("{", "").replace("}", "")
         R(f"{code}{chr(97 + j)}", pilar, f"{desc}: {prop} ∈ {rng} → {target or ''} {pts if target else ''} {kls or ''}".strip(),
           f"{var}(?e), " + ", ".join(cond) + (", " + extra if extra else "") + " -> " + ", ".join(head))
 
@@ -197,14 +215,15 @@ def define_rules(FAKTOR):
           f"PenilaianSektor(?a), dibawahSkenario(?a, ?sc), faseSiklus(?sc, {fase}), menilaiSektor(?a, ?s), {prop}(?s, ?v) -> skorRotasi(?a, ?v)")
     R("R-SEK-07", "Integrasi", "SKOR OUTLOOK = makro-geo + valuasi + tema×2 + sentimen + aliran asing + rotasi",
       "PenilaianSektor(?a), menilaiSektor(?a, ?s), skorMakroGeo(?a, ?m), skorRotasi(?a, ?r), skorValuasiSektor(?s, ?v), skorTemaTertimbang(?s, ?t), poinSentimenSektor(?s, ?n), poinAliranAsing(?s, ?f), add(?o, ?m, ?r, ?v, ?t, ?n, ?f) -> skorOutlook(?a, ?o)")
-    for j, (lo, hi, k) in enumerate([(12, None, "PenilaianBullishKuat"), (7, 12, "PenilaianBullishModerat"), (2, 7, "PenilaianNetral"), (None, 2, "PenilaianBearish")]):
+    OUTLOOK = shared("R-OUTLOOK", "skorOutlook", [(12, None, "BullishKuat"), (7, 12, "BullishModerat"), (2, 7, "Netral"), (None, 2, "Bearish")])
+    for j, (lo, hi, k) in enumerate([(lo, hi, "Penilaian" + k) for lo, hi, k in OUTLOOK]):
         cond = ["skorOutlook(?a, ?o)"] + ([f"greaterThanOrEqual(?o, {lo})"] if lo is not None else []) + ([f"lessThan(?o, {hi})"] if hi is not None else [])
         R(f"R-SEK-08{chr(97 + j)}", "Integrasi", f"Kelas penilaian {k}", "PenilaianSektor(?a), " + ", ".join(cond) + f" -> {k}(?a)")
     R("R-SEK-09", "Skenario", "Penilaian di skenario aktif", "PenilaianSektor(?a), dibawahSkenario(?a, ?sc), SkenarioAktif(?sc) -> PenilaianAktif(?a)")
     R("R-SEK-10", "Skenario", "Skor outlook sektor mengikuti skenario aktif", "PenilaianAktif(?a), menilaiSektor(?a, ?s), skorOutlook(?a, ?o) -> skorOutlookAktif(?s, ?o)")
     R("R-SEK-11", "Rotasi Sektor", "Sektor favorit fase siklus (rotasi ≥ 2 di skenario aktif)",
       "PenilaianAktif(?a), menilaiSektor(?a, ?s), skorRotasi(?a, ?r), greaterThanOrEqual(?r, 2) -> SektorFavoritSiklus(?s)")
-    for j, (lo, hi, k) in enumerate([(12, None, "SektorBullishKuat"), (7, 12, "SektorBullishModerat"), (2, 7, "SektorNetral"), (None, 2, "SektorBearish")]):
+    for j, (lo, hi, k) in enumerate([(lo, hi, "Sektor" + k) for lo, hi, k in OUTLOOK]):
         cond = ["skorOutlookAktif(?s, ?o)"] + ([f"greaterThanOrEqual(?o, {lo})"] if lo is not None else []) + ([f"lessThan(?o, {hi})"] if hi is not None else [])
         R(f"R-SEK-12{chr(97 + j)}", "Prediksi Sektor", f"PREDIKSI 1-3 TH: {k}", "Sektor(?s), " + ", ".join(cond) + f" -> {k}(?s)")
     R("R-SEK-13a", "Prediksi Sektor", "Bullish kuat ⊂ bullish", "SektorBullishKuat(?s) -> SektorBullish(?s)")
@@ -226,7 +245,7 @@ def define_rules(FAKTOR):
       "PeriodeAnalog(?p), unggulPadaPeriode(?p, ?s) -> SektorPresedenHistoris(?s), memilikiPreseden(?s, ?p)")
 
     # ================================================================= INTEGRASI EMITEN
-    for j, (lo, hi, pts) in enumerate([(12, None, 4), (7, 12, 2), (2, 7, 0), (None, 2, -3)]):
+    for j, (lo, hi, pts) in enumerate([(lo, hi, p) for (lo, hi, _), p in zip(OUTLOOK, (4, 2, 0, -3))]):
         cond = ["skorOutlookAktif(?s, ?o)"] + ([f"greaterThanOrEqual(?o, {lo})"] if lo is not None else []) + ([f"lessThan(?o, {hi})"] if hi is not None else [])
         R(f"R-EMT-01{chr(97 + j)}", "Integrasi", f"Kontribusi outlook sektor ke emiten = {pts}",
           "Emiten(?e), termasukSektor(?e, ?s), " + ", ".join(cond) + f" -> skorKontribusiSektor(?e, {pts})")
@@ -287,18 +306,38 @@ def define_rules(FAKTOR):
 
     from rules_v2 import add_v2
     add_v2(R, bins, None)
+    from rules_pakar import add_pakar
+    add_pakar(R)
+    # ---- v3: tidak ada angka di SWRL; setiap aturan diberi atribusi prinsip pakar
+    import kb_pakar as KP
+    KP.PARAMS.clear(); PRINSIP_ATURAN.clear()
+    for i, (code, pilar, desc, body) in enumerate(RULES):
+        pr = KP.prinsip_aturan(code)
+        PRINSIP_ATURAN[code] = pr
+        RULES[i] = (code, pilar, desc, KP.paramize(code, body, pr))
     return RULES
 
-def build_rules(onto, FAKTOR, kodeAturan, pilarAnalisis):
+PRINSIP_ATURAN = {}
+
+def build_rules(onto, FAKTOR, kodeAturan, pilarAnalisis, anotasi=None):
+    """anotasi: dict nama -> AnnotationProperty untuk dirumuskanOlehPakar, prinsipPakar, jenisPengetahuan."""
     define_rules(FAKTOR)
+    import kb_pakar as KP
     imps = []
     with onto:
         for code, pilar, desc, body in RULES:
             imp = Imp(name="Aturan_" + code.replace("-", "_"))
             imp.set_as_rule(body)
-            imp.label = [code]
-            imp.comment = [locstr(f"[{pilar}] {desc}", lang="id")]
+            pr = PRINSIP_ATURAN[code]
+            nama_pakar = sorted({KP.PAKAR[KP.pakar_prinsip(p)]["nama"] for p in pr})
+            jenis = sorted({KP.jenis_prinsip(p) for p in pr})
+            imp.label = [f"{code} [{'; '.join(nama_pakar)}]"]
+            imp.comment = [locstr(f"[{pilar}] {desc} — Pakar: {'; '.join(nama_pakar)}. Prinsip: {', '.join(pr)}.", lang="id")]
             imp.kodeAturan = [code]
             imp.pilarAnalisis = [pilar]
+            if anotasi:
+                setattr(imp, anotasi["dirumuskanOlehPakar"].python_name, nama_pakar)
+                setattr(imp, anotasi["prinsipPakar"].python_name, list(pr))
+                setattr(imp, anotasi["jenisPengetahuan"].python_name, jenis)
             imps.append(imp)
     return imps
