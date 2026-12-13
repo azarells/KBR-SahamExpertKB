@@ -1580,7 +1580,7 @@ SELECT ?pesimis ?batas (EXISTS { ?k a ex:TekananPesimismeMedia } AS ?tekanan) WH
 
 - **Status:** ✔ LULUS
 - **Cara uji di Protégé:** Individu `Pasar_ID_Okt2026`: `cds5YBps` = 75, `trenCDS1Bulan` = −1, `trenRupiah1Bulan` = −1; individu `Makro_CDS5Y` `nilaiIndikator` = 75. Synchronize.
-- **Jawaban KB:** skor stres 10.0 (sebelumnya 11), regime Regime_KrisisLikuiditas; DivergensiIntermarketBullish: Pasar_ID_Okt2026; TesisTerpicu: Tesis_Keuangan_Kontrarian; PremiRisikoNegaraTinggi: hilang
+- **Jawaban KB:** skor stres 10 (sebelumnya 11), regime Regime_KrisisLikuiditas; DivergensiIntermarketBullish: Pasar_ID_Okt2026; TesisTerpicu: Tesis_Keuangan_Kontrarian; PremiRisikoNegaraTinggi: hilang
 
 ## What-if parameter pakar
 
@@ -1612,10 +1612,10 @@ SELECT ?pesimis ?batas (EXISTS { ?k a ex:TekananPesimismeMedia } AS ?tekanan) WH
 
 - **Status:** ✔ LULUS
 - **Cara uji di Protégé:** Individu `ANTM`: `skorAccDistBroker` 45 → −30. Synchronize. Tipe ANTM: `BullTrapBahaya`, `SinyalHindari`.
-- **Jawaban KB:** Pola ANTM: BullFlag, CupAndHandle; kelas: BullTrapBahaya, DistribusiBandar, KandidatTopPickAdaptif, SinyalHindari → pola bullish dinilai BERBAHAYA (William Hartanto)
+- **Jawaban KB:** Pola ANTM: CupAndHandle, BullFlag; kelas: BullTrapBahaya, DistribusiBandar, KandidatTopPickAdaptif, SinyalHindari → pola bullish dinilai BERBAHAYA (William Hartanto)
 
 ### W10 — Jika harga ANTM tepat di retracement Fibonacci 61,8% dan tanggal pembalikan Astronacci tinggal 1 hari, apakah sinyal Astronacci 4 dimensi muncul?
 
 - **Status:** ✔ LULUS
-- **Cara uji di Protégé:** Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga. `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.
+- **Cara uji di Protégé:** Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga, dan `jarakMA200Persen` = 5 (di atas MA200). `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.
 - **Jawaban KB:** harga 2900.0, level 61,8% = 2900.0; zona waktu: Pasar_ID_Okt2026; kelas ANTM: Konfluensi4DimensiGema, SinyalReversalAstronacci, ZonaFibonacciBeli

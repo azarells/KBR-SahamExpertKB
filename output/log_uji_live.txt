@@ -6,9 +6,16 @@
   LULUS ringkas: harga > MA50 > MA200  (ma50 7.32%, ma50v200 28.90%)
   LULUS ringkas: 52 minggu dihitung
 2. Pengambil data (respons tiruan)
+[pasar] harga 64 emiten BEI
+  chart API: 64 simbol tersisa ...
+  → 64/64 emiten berhasil
 [harga_emiten] OK — 64/64 emiten diperbarui
+[pasar] 30 indeks/komoditas/kurs global
+  chart API: 30 simbol tersisa ...
+  → 30/30 berhasil
 [pasar_global] OK — 30/30 indeks/komoditas/kurs; 14 detik
   LULUS ambil_pasar berjalan
+  LULUS riwayat harga tersimpan untuk grafik (emiten + indeks)  (94 seri; ANTM 260 hari, terakhir 1970-01-01)
   LULUS emiten_live.csv berisi 64 emiten  (64 baris)
   LULUS VIX & MSCI EM & kurs masuk kondisi_live  (VIX 35.0, EM -10.0%)
   LULUS drawdown IHSG dihitung vs akhir 2025  (-41.0%)

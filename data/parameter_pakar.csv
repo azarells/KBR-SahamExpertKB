@@ -373,7 +373,7 @@ Param_R_TES_05_1,100000000.0,float,ambang: ambangInvalidasiAtas < nilai ini,R-TE
 Param_R_TES_05_2,100.0,float,konstanta perhitungan multiply untuk ?p,R-TES-05,PR_SOROS_TESIS,Pakar_GeorgeSoros,Konstanta matematis,
 Param_R_TES_06_1,10.0,float,ambang: bufferBawahPersen < nilai ini,R-TES-06,PR_SOROS_TESIS,Pakar_GeorgeSoros,Ambang awal tim mengikuti prinsip pakar (perlu validasi pakar),
 Param_R_TES_07_1,10.0,float,ambang: bufferAtasPersen < nilai ini,R-TES-07,PR_SOROS_TESIS,Pakar_GeorgeSoros,Ambang awal tim mengikuti prinsip pakar (perlu validasi pakar),
-Param_NOL,0.0,float,batas nol (laba/PER/pertumbuhan positif),R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04,PR_SISTEM_DATA,Pakar_TimSistem,Konstanta matematis,
+Param_NOL,0.0,float,batas nol (laba/PER/pertumbuhan positif),R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04;R-ACL-01,PR_SISTEM_DATA,Pakar_TimSistem,Konstanta matematis,
 Param_LKH_PER_MAKS,9.0,float,PER maksimum (x) Lo Kheng Hong,R-LKH-01;R-LKH-02;R-LKH-08a;R-LKH-08b,PR_LKH_VALUASI,Pakar_LoKhengHong,Nilai dari sumber pakar,https://investortrust.id/market/25715/
 Param_LKH_PBV_MAKS,1.0,float,PBV maksimum (x) Lo Kheng Hong,R-LKH-01;R-LKH-02;R-LKH-08a;R-LKH-08c,PR_LKH_VALUASI,Pakar_LoKhengHong,Nilai dari sumber pakar,https://investortrust.id/market/25715/
 Param_LKH_TOLERANSI,1.2,float,toleransi 'lewat sedikit' untuk perusahaan sangat bagus (× batas),R-LKH-02,PR_LKH_VALUASI,Pakar_LoKhengHong,Adaptasi tim untuk BEI (perlu validasi pakar saat wawancara),"Kutipan: 'kalau perusahaan itu bagus sekali, lewat-lewat sedikit nggak apa-apa'"

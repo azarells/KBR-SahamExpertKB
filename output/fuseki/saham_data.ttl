@@ -8020,6 +8020,9 @@ ex:Sub_RitelGayaHidup
       rdfs:label "Ritel Gaya Hidup"@id ;
       ex:bagianDariSektor ex:Sektor_KonsumenNonPrimer .
 
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:CandlestickBullish ex:CandlestickBearish ex:CandlestickIndecision) .
+
 ex:Berita_N45
       a       ex:BeritaMakroGeopolitik , owl:NamedIndividual ;
       rdfs:label "BEI Minta Klarifikasi MSCI soal Usulan Status Standalone Market"@id ;
@@ -8171,9 +8174,6 @@ ex:Param_R_EMT_01c_1
       ex:parameterDariPrinsip
               ex:PR_GEMA_4DIMENSI ;
       ex:statusValidasi "Poin skor desain tim (perlu validasi pakar)"^^xsd:string .
-
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:KatalisBiner ex:KatalisMusiman ex:KatalisTerjadwal) .
 
 ex:Sektor_Perindustrian
       a       owl:NamedIndividual , ex:Sektor , ex:SektorSiklikal ;
@@ -8773,9 +8773,6 @@ ex:Sumber_MediaSosial
       rdfs:comment "Stockbit stream, X/Twitter, Telegram; bobot kredibilitas rendah, rawan pompom."@id ;
       rdfs:label "Media Sosial"@id .
 
-[]    a       owl:AllDifferent ;
-      owl:distinctMembers (ex:Skenario_Base_2027_2028 ex:Skenario_Bull_Pemulihan ex:Skenario_Bear_Stagflasi) .
-
 ex:K_RDG_BI_Nov2026
       a       owl:NamedIndividual , ex:KatalisBiner ;
       rdfs:comment "Konsensus ekonom: BI-Rate naik 25 bps ke 6% untuk menjaga rupiah."@id ;
@@ -8960,6 +8957,9 @@ ex:Param_R_VAL_01_2
       ex:parameterDariPrinsip
               ex:PR_LKH_VALUASI ;
       ex:statusValidasi "Poin skor desain tim (perlu validasi pakar)"^^xsd:string .
+
+[]    a       owl:AllDifferent ;
+      owl:distinctMembers (ex:Skenario_Base_2027_2028 ex:Skenario_Bull_Pemulihan ex:Skenario_Bear_Stagflasi) .
 
 ex:Param_R_FUND_02_BATAS1
       a       ex:ParameterPakar , owl:NamedIndividual ;
@@ -9225,6 +9225,9 @@ ex:CocokKonservatif
       rdfs:label "Cocok untuk Investor Konservatif"@id ;
       rdfs:subClassOf ex:InferensiEmiten ;
       ex:prinsipPenentu ex:PR_LUKAS_DIVIDEN .
+
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:KatalisBiner ex:KatalisMusiman ex:KatalisTerjadwal) .
 
 ex:PHLX_Semiconductor
       a       owl:NamedIndividual , ex:IndeksAmerika ;
@@ -9660,6 +9663,9 @@ ex:PR_WILDER_ATR
       ex:sumberReferensi "Wilder (1978), New Concepts in Technical Trading Systems"^^xsd:string ;
       ex:urlSumber "https://en.wikipedia.org/wiki/Average_true_range"^^xsd:string .
 
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:PrinsipKeahlianPakar ex:PrinsipTeknikalBaku ex:PrinsipRegulasi ex:PrinsipSistem) .
+
 ex:kekuatanRelatifPersen
       a       owl:DatatypeProperty ;
       rdfs:comment "INFERENSI SWRL"@id ;
@@ -9775,9 +9781,6 @@ ex:BearishDivergence
       a       ex:KonsepTeknikal , owl:NamedIndividual ;
       rdfs:comment "Harga higher high, RSI/OBV lower high."@id ;
       rdfs:label "Bearish Divergence"@id .
-
-[]    a       owl:AllDifferent ;
-      owl:distinctMembers (ex:Regime_KrisisLikuiditas ex:Regime_RiskOff ex:Regime_Netral ex:Regime_RiskOn) .
 
 ex:Def_YieldUST10Y
       a       ex:IndikatorMoneter , owl:NamedIndividual ;
@@ -10246,6 +10249,9 @@ ex:Aturan_R_KON_05b
                   swrl:propertyPredicate
                           ex:flagSentimen
                 ]) .
+
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:ZonaDistress ex:ZonaAbuAbu ex:ZonaAman) .
 
 ex:Berita_N41
       a       ex:BeritaMakroGeopolitik , owl:NamedIndividual ;
@@ -10851,6 +10857,9 @@ ex:Makro_YieldSBN10Y
       ex:umurDataHari 8 ;
       ex:urlSumber "https://asianbondsonline.adb.org/indonesia/"^^xsd:string .
 
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:Undervalued ex:FairValued ex:Overvalued) .
+
 ex:Berita_N57
       a       ex:BeritaMakroGeopolitik , owl:NamedIndividual ;
       rdfs:label "Minyak Brent Turun ke US$ 92,39 per Barel Kamis (12/11), Pasar Cermati Pasokan Global"@id ;
@@ -11310,9 +11319,6 @@ ex:Aturan_R_GRA_01
                           ex:perKaliPBV
                 ]) .
 
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:PenilaianBullishKuat ex:PenilaianBullishModerat ex:PenilaianNetral ex:PenilaianBearish) .
-
 ex:IDXINFRA
       a       owl:NamedIndividual , ex:IndeksSektoralBEI ;
       rdfs:comment "H1 2026 turun > 35%."@id ;
@@ -11634,6 +11640,9 @@ ex:TripleBottom
       rdfs:comment "Tiga kali uji support kuat."@id ;
       rdfs:label "Triple Bottom"@id .
 
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:PenilaianBullishKuat ex:PenilaianBullishModerat ex:PenilaianNetral ex:PenilaianBearish) .
+
 ex:FaseMarkDownWyckoff
       a       owl:Class ;
       rdfs:comment "Distribusi + downtrend."@id ;
@@ -11645,6 +11654,9 @@ ex:FaseMarkDownWyckoff
 ex:Grup_Triputra
       a       ex:KonglomerasiGrup , owl:NamedIndividual ;
       rdfs:label "Grup Triputra"@id .
+
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:SektorBullishKuat ex:SektorBullishModerat ex:SektorNetral ex:SektorBearish) .
 
 ex:Penilaian_Infrastruktur_Bear_Stagflasi
       a       ex:PenilaianSektor , owl:NamedIndividual ;
@@ -11858,9 +11870,6 @@ ex:Param_R_KON_08_1
               ex:PR_GEMA_4DIMENSI ;
       ex:statusValidasi "Ambang awal tim mengikuti prinsip pakar (perlu validasi pakar)"^^xsd:string .
 
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:CandlestickBullish ex:CandlestickBearish ex:CandlestickIndecision) .
-
 ex:Param_R_SEK_06a_1
       a       ex:ParameterPakar , owl:NamedIndividual ;
       rdfs:comment "Dipakai aturan R-SEK-06a. Pakar: Pakar_RyanFilbert."@id ;
@@ -12065,9 +12074,6 @@ ex:Param_R_TEK_01a_2
               ex:PR_MINERVINI_TREND ;
       ex:statusValidasi "Konstanta matematis"^^xsd:string ;
       ex:sumberReferensi "batas nol (positif/negatif)"^^xsd:string .
-
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:PrinsipKeahlianPakar ex:PrinsipTeknikalBaku ex:PrinsipRegulasi ex:PrinsipSistem) .
 
 ex:IDXG30
       a       owl:NamedIndividual , ex:IndeksTematik ;
@@ -13874,6 +13880,9 @@ ex:Scalp_GapAndGo
       rdfs:comment "Gap up dengan volume besar berlanjut naik."@id ;
       rdfs:label "Gap and Go"@id .
 
+[]    a       owl:AllDisjointClasses ;
+      owl:members (ex:FundamentalKuat ex:FundamentalSedang ex:FundamentalLemah) .
+
 ex:tentangEmiten
       a       owl:ObjectProperty ;
       rdfs:domain ex:Berita ;
@@ -15623,7 +15632,7 @@ ex:SinyalScalpingHindari
 
 ex:Param_NOL
       a       ex:ParameterPakar , owl:NamedIndividual ;
-      rdfs:comment "Dipakai aturan R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04. Pakar: Pakar_TimSistem."@id ;
+      rdfs:comment "Dipakai aturan R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04;R-ACL-01. Pakar: Pakar_TimSistem."@id ;
       rdfs:label "batas nol (laba/PER/pertumbuhan positif) = 0.0"@id ;
       ex:nilaiParameter "0.0"^^xsd:double ;
       ex:parameterDariPrinsip
@@ -23615,9 +23624,6 @@ ex:Suspensi
       rdfs:comment "Penghentian sementara perdagangan saham oleh bursa."@id ;
       rdfs:label "Suspensi Perdagangan"@id .
 
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:FundamentalKuat ex:FundamentalSedang ex:FundamentalLemah) .
-
 ex:trenYieldSBN1Bulan
       a       owl:DatatypeProperty ;
       rdfs:domain ex:KondisiPasar ;
@@ -23786,9 +23792,6 @@ ex:Aturan_R_SIG_06
                   swrl:propertyPredicate
                           ex:hargaTakeProfit
                 ]) .
-
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:SektorBullishKuat ex:SektorBullishModerat ex:SektorNetral ex:SektorBearish) .
 
 ex:StatusPengawasan
       a       owl:Class ;
@@ -24584,9 +24587,6 @@ ex:Param_R_TEK_02d_1
               ex:PR_WILDER_RSI ;
       ex:statusValidasi "Poin skor desain tim (perlu validasi pakar)"^^xsd:string .
 
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:Undervalued ex:FairValued ex:Overvalued) .
-
 ex:Src_OPEC
       a       ex:SumberDataResmi , owl:NamedIndividual ;
       rdfs:comment "Suplai-permintaan minyak, keputusan kuota OPEC+."@id ;
@@ -24783,9 +24783,6 @@ ex:Aturan_R_TES_01
                   swrl:propertyPredicate
                           ex:menerapkanPrinsip
                 ]) .
-
-[]    a       owl:AllDisjointClasses ;
-      owl:members (ex:ZonaDistress ex:ZonaAbuAbu ex:ZonaAman) .
 
 ex:Param_R_REF_02_2
       a       ex:ParameterPakar , owl:NamedIndividual ;
@@ -26055,6 +26052,9 @@ ex:Param_R_FUND_11_1
               ex:PR_SLOAN_AKRUAL ;
       ex:statusValidasi "Ambang awal tim mengikuti prinsip pakar (perlu validasi pakar)"^^xsd:string .
 
+[]    a       owl:AllDifferent ;
+      owl:distinctMembers (ex:Regime_KrisisLikuiditas ex:Regime_RiskOff ex:Regime_Netral ex:Regime_RiskOn) .
+
 ex:Aturan_R_AST_01c
       a       owl:NamedIndividual , swrl:Imp ;
       rdfs:comment "[Pakar: Gema Goeyardi (Astronacci)] Level retracement FIB_618: tertinggi − rasio × (tertinggi − terendah) — Pakar: Dr. Gema Merdeka Goeyardi. Prinsip: PR_GEMA_ASTRONACCI."@id ;
@@ -26983,7 +26983,7 @@ ex:Aturan_R_MIN_03
       ex:jenisPengetahuan "Pakar"^^xsd:string ;
       ex:kodeAturan "R-MIN-03"^^xsd:string ;
       ex:pilarAnalisis "Pakar: Minervini vs Lo Kheng Hong"^^xsd:string ;
-      ex:prinsipPakar "PR_MINERVINI_TREND"^^xsd:string , "PR_LKH_VALUASI"^^xsd:string ;
+      ex:prinsipPakar "PR_LKH_VALUASI"^^xsd:string , "PR_MINERVINI_TREND"^^xsd:string ;
       swrl:body ([ a       swrl:ClassAtom ;
                   swrl:argument1 <urn:swrl#e> ;
                   swrl:classPredicate ex:FallenAngelMinervini
@@ -29415,7 +29415,7 @@ ex:Ev_PerangIran_AS_Israel_2026
 
 ex:Aturan_R_ACL_01
       a       owl:NamedIndividual , swrl:Imp ;
-      rdfs:comment "[Pakar: ACLED] Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif — Pakar: ACLED (Raleigh dkk.). Prinsip: PR_ACLED_KONFLIK."@id ;
+      rdfs:comment "[Pakar: ACLED] Eskalasi terukur: ada kejadian konflik 30 hari (> 0) dan ≥ kelipatan rata-rata → peristiwa aktif — Pakar: ACLED (Raleigh dkk.). Prinsip: PR_ACLED_KONFLIK."@id ;
       rdfs:label "R-ACL-01 [ACLED (Raleigh dkk.)]"^^xsd:string ;
       ex:dirumuskanOlehPakar
               "ACLED (Raleigh dkk.)"^^xsd:string ;
@@ -29424,8 +29424,13 @@ ex:Aturan_R_ACL_01
       ex:pilarAnalisis "Pakar: ACLED"^^xsd:string ;
       ex:prinsipPakar "PR_ACLED_KONFLIK"^^xsd:string ;
       swrl:body ([ a       swrl:DatavaluedPropertyAtom ;
-                  swrl:argument1 ex:Param_ACLED_LONJAKAN ;
+                  swrl:argument1 ex:Param_NOL ;
                   swrl:argument2 <urn:swrl#prm1> ;
+                  swrl:propertyPredicate
+                          ex:nilaiParameter
+                ] [ a       swrl:DatavaluedPropertyAtom ;
+                  swrl:argument1 ex:Param_ACLED_LONJAKAN ;
+                  swrl:argument2 <urn:swrl#prm2> ;
                   swrl:propertyPredicate
                           ex:nilaiParameter
                 ] [ a       swrl:ClassAtom ;
@@ -29436,13 +29441,16 @@ ex:Aturan_R_ACL_01
                   swrl:argument2 <urn:swrl#n> ;
                   swrl:propertyPredicate
                           ex:jumlahKejadianACLED30Hari
+                ] [ a       swrl:BuiltinAtom ;
+                  swrl:arguments (<urn:swrl#n> <urn:swrl#prm1>) ;
+                  swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan>
                 ] [ a       swrl:DatavaluedPropertyAtom ;
                   swrl:argument1 <urn:swrl#ev> ;
                   swrl:argument2 <urn:swrl#b> ;
                   swrl:propertyPredicate
                           ex:rataKejadianACLED30Hari
                 ] [ a       swrl:BuiltinAtom ;
-                  swrl:arguments (<urn:swrl#t> <urn:swrl#b> <urn:swrl#prm1>) ;
+                  swrl:arguments (<urn:swrl#t> <urn:swrl#b> <urn:swrl#prm2>) ;
                   swrl:builtin <http://www.w3.org/2003/11/swrlb#multiply>
                 ] [ a       swrl:BuiltinAtom ;
                   swrl:arguments (<urn:swrl#n> <urn:swrl#t>) ;

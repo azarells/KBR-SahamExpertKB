@@ -1098,8 +1098,8 @@
 # R-GLB-05 | Pakar: John Murphy (intermarket) | NASDAQ terkoreksi dalam → risk-off global
 [R_GLB_05: (ex:Param_MURPHY_NASDAQ_TURUN ex:nilaiParameter ?prm1) (?k rdf:type ex:KondisiPasarAktif) (?k ex:perubahanNasdaq1BulanPersen ?c) le(?c, ?prm1) -> (ex:Mv_RiskOffGlobal rdf:type ex:PergerakanAktif)]
 
-# R-ACL-01 | Pakar: ACLED | Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif
-[R_ACL_01: (ex:Param_ACLED_LONJAKAN ex:nilaiParameter ?prm1) (?ev rdf:type ex:PeristiwaGeopolitik) (?ev ex:jumlahKejadianACLED30Hari ?n) (?ev ex:rataKejadianACLED30Hari ?b) product(?b, ?prm1, ?t) ge(?n, ?t) -> (?ev rdf:type ex:EskalasiKonflikTerukur) (?ev rdf:type ex:PeristiwaAktif) (?ev ex:menerapkanPrinsip ex:PR_ACLED_KONFLIK)]
+# R-ACL-01 | Pakar: ACLED | Eskalasi terukur: ada kejadian konflik 30 hari (> 0) dan ≥ kelipatan rata-rata → peristiwa aktif
+[R_ACL_01: (ex:Param_NOL ex:nilaiParameter ?prm1) (ex:Param_ACLED_LONJAKAN ex:nilaiParameter ?prm2) (?ev rdf:type ex:PeristiwaGeopolitik) (?ev ex:jumlahKejadianACLED30Hari ?n) greaterThan(?n, ?prm1) (?ev ex:rataKejadianACLED30Hari ?b) product(?b, ?prm2, ?t) ge(?n, ?t) -> (?ev rdf:type ex:EskalasiKonflikTerukur) (?ev rdf:type ex:PeristiwaAktif) (?ev ex:menerapkanPrinsip ex:PR_ACLED_KONFLIK)]
 
 # R-ACL-02 | Pakar: ACLED | Konflik mereda: kejadian 30 hari ≤ kelipatan rata-rata
 [R_ACL_02: (ex:Param_ACLED_REDA ex:nilaiParameter ?prm1) (?ev rdf:type ex:PeristiwaGeopolitik) (?ev ex:jumlahKejadianACLED30Hari ?n) (?ev ex:rataKejadianACLED30Hari ?b) product(?b, ?prm1, ?t) le(?n, ?t) -> (?ev rdf:type ex:KonflikMereda) (?ev ex:menerapkanPrinsip ex:PR_ACLED_KONFLIK)]

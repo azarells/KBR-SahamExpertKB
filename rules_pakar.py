@@ -253,8 +253,8 @@ def add_pakar(R):
       "KondisiPasarAktif(?k), perubahanTembaga1BulanPersen(?k, ?c), lessThanOrEqual(?c, {MURPHY_TEMBAGA_TURUN}) -> PergerakanAktif(Mv_HargaLogamIndustriTurun)")
     R("R-GLB-05", "Pakar: John Murphy (intermarket)", "NASDAQ terkoreksi dalam → risk-off global",
       "KondisiPasarAktif(?k), perubahanNasdaq1BulanPersen(?k, ?c), lessThanOrEqual(?c, {MURPHY_NASDAQ_TURUN}) -> PergerakanAktif(Mv_RiskOffGlobal)")
-    R("R-ACL-01", "Pakar: ACLED", "Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif",
-      "PeristiwaGeopolitik(?ev), jumlahKejadianACLED30Hari(?ev, ?n), rataKejadianACLED30Hari(?ev, ?b), multiply(?t, ?b, {ACLED_LONJAKAN}), greaterThanOrEqual(?n, ?t) -> EskalasiKonflikTerukur(?ev), PeristiwaAktif(?ev)")
+    R("R-ACL-01", "Pakar: ACLED", "Eskalasi terukur: ada kejadian konflik 30 hari (> 0) dan ≥ kelipatan rata-rata → peristiwa aktif",
+      "PeristiwaGeopolitik(?ev), jumlahKejadianACLED30Hari(?ev, ?n), greaterThan(?n, {NOL}), rataKejadianACLED30Hari(?ev, ?b), multiply(?t, ?b, {ACLED_LONJAKAN}), greaterThanOrEqual(?n, ?t) -> EskalasiKonflikTerukur(?ev), PeristiwaAktif(?ev)")
     R("R-ACL-02", "Pakar: ACLED", "Konflik mereda: kejadian 30 hari ≤ kelipatan rata-rata",
       "PeristiwaGeopolitik(?ev), jumlahKejadianACLED30Hari(?ev, ?n), rataKejadianACLED30Hari(?ev, ?b), multiply(?t, ?b, {ACLED_REDA}), lessThanOrEqual(?n, ?t) -> KonflikMereda(?ev)")
     R("R-TET-01", "Pakar: Paul Tetlock", "Pesimisme media pasar tinggi (porsi berita negatif 30 hari)",

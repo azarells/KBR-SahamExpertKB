@@ -932,7 +932,7 @@ Status validasi menunjukkan apakah angka berasal langsung dari sumber pakar atau
 
 | Kode aturan | Keputusan | Parameter (nilai · status) |
 |---|---|---|
-| R-ACL-01 | Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif | `ACLED_LONJAKAN` = 1.5 · Adaptasi tim untuk BEI (perlu validasi pakar saat wawancara) |
+| R-ACL-01 | Eskalasi terukur: ada kejadian konflik 30 hari (> 0) dan ≥ kelipatan rata-rata → peristiwa aktif | `ACLED_LONJAKAN` = 1.5 · Adaptasi tim untuk BEI (perlu validasi pakar saat wawancara) |
 | R-ACL-02 | Konflik mereda: kejadian 30 hari ≤ kelipatan rata-rata | `ACLED_REDA` = 0.5 · Adaptasi tim untuk BEI (perlu validasi pakar saat wawancara) |
 
 ## Gerald Appel — MACD

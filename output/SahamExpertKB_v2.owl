@@ -3080,9 +3080,9 @@
 
 <owl:Class rdf:about="#PeristiwaAktif">
   <rdfs:subClassOf rdf:resource="#KategoriInferensi"/>
-  <prinsipPenentu rdf:resource="#PR_ACLED_KONFLIK"/>
   <prinsipPenentu rdf:resource="#PR_CI_GPR"/>
   <prinsipPenentu rdf:resource="#PR_HESTONSINHA_DECAY"/>
+  <prinsipPenentu rdf:resource="#PR_ACLED_KONFLIK"/>
   <rdfs:label xml:lang="id">Peristiwa Aktif</rdfs:label>
   <rdfs:comment xml:lang="id">(Inferensi) peristiwa yang dikonfirmasi berita kredibel &amp; masih relevan (≤180 hari).</rdfs:comment>
 </owl:Class>
@@ -3554,8 +3554,8 @@
 
 <owl:Class rdf:about="#SinyalBuyOnWeakness">
   <rdfs:subClassOf rdf:resource="#InferensiEmiten"/>
-  <prinsipPenentu rdf:resource="#PR_TEMPLETON_PESIMISME"/>
   <prinsipPenentu rdf:resource="#PR_ELLEN_BLUECHIP"/>
+  <prinsipPenentu rdf:resource="#PR_TEMPLETON_PESIMISME"/>
   <rdfs:label xml:lang="id">Sinyal Buy on Weakness</rdfs:label>
   <rdfs:comment xml:lang="id">Fundamental kuat, koreksi sehat, bandar akumulasi.</rdfs:comment>
   <sifatKesimpulan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Positif</sifatKesimpulan>
@@ -3572,8 +3572,8 @@
 <owl:Class rdf:about="#SinyalHindari">
   <rdfs:subClassOf rdf:resource="#InferensiEmiten"/>
   <prinsipPenentu rdf:resource="#PR_ALTMAN_Z"/>
-  <prinsipPenentu rdf:resource="#PR_LKH_TATAKELOLA"/>
   <prinsipPenentu rdf:resource="#PR_HARTANTO_BANDARTEKNIKAL"/>
+  <prinsipPenentu rdf:resource="#PR_LKH_TATAKELOLA"/>
   <prinsipPenentu rdf:resource="#PR_FILBERT_BROKER"/>
   <rdfs:label xml:lang="id">Sinyal Hindari</rdfs:label>
   <rdfs:comment xml:lang="id">Downtrend + asing &amp; bandar distribusi.</rdfs:comment>
@@ -3932,8 +3932,8 @@
 <owl:Class rdf:about="#StrategiAkumulasiBertahap">
   <rdfs:subClassOf rdf:resource="#InferensiPasar"/>
   <prinsipPenentu rdf:resource="#PR_MURPHY_INTERMARKET"/>
-  <prinsipPenentu rdf:resource="#PR_ELLEN_RISIKO"/>
   <prinsipPenentu rdf:resource="#PR_LKH_KRISIS"/>
+  <prinsipPenentu rdf:resource="#PR_ELLEN_RISIKO"/>
   <rdfs:label xml:lang="id">Strategi Akumulasi Bertahap</rdfs:label>
   <rdfs:comment xml:lang="id">Rencana masuk 3 tranche.</rdfs:comment>
 </owl:Class>
@@ -4201,8 +4201,8 @@
 
 <owl:Class rdf:about="#TungguKonfirmasi">
   <rdfs:subClassOf rdf:resource="#InferensiEmiten"/>
-  <prinsipPenentu rdf:resource="#PR_LYNCH_LABA"/>
   <prinsipPenentu rdf:resource="#PR_HARTANTO_BANDARTEKNIKAL"/>
+  <prinsipPenentu rdf:resource="#PR_LYNCH_LABA"/>
   <rdfs:label xml:lang="id">Tunggu Konfirmasi</rdfs:label>
   <rdfs:comment xml:lang="id">Ada konflik sinyal antarpilar: tunda entry penuh.</rdfs:comment>
 </owl:Class>
@@ -4615,9 +4615,9 @@
 
 <owl:Class rdf:about="#RekomendasiSekarang">
   <rdfs:subClassOf rdf:resource="#RekomendasiHorizon"/>
+  <prinsipPenentu rdf:resource="#PR_FILBERT_BROKER"/>
   <prinsipPenentu rdf:resource="#PR_ANDY_TEKNIKAL"/>
   <prinsipPenentu rdf:resource="#PR_ELLEN_RISIKO"/>
-  <prinsipPenentu rdf:resource="#PR_FILBERT_BROKER"/>
   <rdfs:label xml:lang="id">Rekomendasi Sekarang (real-time)</rdfs:label>
   <rdfs:comment xml:lang="id">(Inferensi) skor SEKARANG ≥ ambang.</rdfs:comment>
   <sifatKesimpulan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Positif</sifatKesimpulan>
@@ -4634,8 +4634,8 @@
 
 <owl:Class rdf:about="#RekomendasiTahunan">
   <rdfs:subClassOf rdf:resource="#RekomendasiHorizon"/>
-  <prinsipPenentu rdf:resource="#PR_LKH_VALUASI"/>
   <prinsipPenentu rdf:resource="#PR_LUKAS_DIVIDEN"/>
+  <prinsipPenentu rdf:resource="#PR_LKH_VALUASI"/>
   <prinsipPenentu rdf:resource="#PR_BUFFETT_KUALITAS"/>
   <rdfs:label xml:lang="id">Rekomendasi Tahunan</rdfs:label>
   <rdfs:comment xml:lang="id">(Inferensi) skor TAHUNAN ≥ ambang.</rdfs:comment>
@@ -9301,8 +9301,8 @@
   <termasukSektor rdf:resource="#Sektor_Energi"/>
   <termasukSubsektor rdf:resource="#Sub_MinyakGas"/>
   <bagianDariGrup rdf:resource="#Grup_Medco"/>
-  <anggotaIndeks rdf:resource="#MSCI_Indonesia_SmallCap"/>
   <anggotaIndeks rdf:resource="#IDX30"/>
+  <anggotaIndeks rdf:resource="#MSCI_Indonesia_SmallCap"/>
   <anggotaIndeks rdf:resource="#ISSI"/>
   <anggotaIndeks rdf:resource="#LQ45"/>
   <eksposurKomoditasPendapatan rdf:resource="#Kom_MinyakBrent"/>
@@ -9483,8 +9483,8 @@
   <anggotaIndeks rdf:resource="#MSCI_Indonesia"/>
   <eksposurKomoditasPendapatan rdf:resource="#Kom_Nikel"/>
   <eksposurKomoditasPendapatan rdf:resource="#Kom_Emas"/>
-  <terdeteksiPola rdf:resource="#BullFlag"/>
   <terdeteksiPola rdf:resource="#CupAndHandle"/>
+  <terdeteksiPola rdf:resource="#BullFlag"/>
   <brokerAkumulatorUtama rdf:resource="#Broker_KK"/>
   <brokerDistributorUtama rdf:resource="#Broker_XL"/>
   <rdf:type rdf:resource="#DataIndikatif"/>
@@ -9775,8 +9775,8 @@
   <anggotaIndeks rdf:resource="#ISSI"/>
   <anggotaIndeks rdf:resource="#LQ45"/>
   <eksposurKomoditasPendapatan rdf:resource="#Kom_Emas"/>
-  <terdeteksiPola rdf:resource="#BullFlag"/>
   <terdeteksiPola rdf:resource="#ThreeWhiteSoldiers"/>
+  <terdeteksiPola rdf:resource="#BullFlag"/>
   <brokerAkumulatorUtama rdf:resource="#Broker_RX"/>
   <brokerDistributorUtama rdf:resource="#Broker_LG"/>
   <rdf:type rdf:resource="#DataIndikatif"/>
@@ -12930,8 +12930,8 @@
 <PergerakanGeopolitik rdf:about="#Mv_PremiRisikoTimurTengah">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <menyebabkan rdf:resource="#Mv_HargaMinyakNaik"/>
-  <menyebabkan rdf:resource="#Mv_RiskOffGlobal"/>
   <menyebabkan rdf:resource="#Mv_SafeHavenEmas"/>
+  <menyebabkan rdf:resource="#Mv_RiskOffGlobal"/>
   <rdfs:label xml:lang="id">Premi Risiko Timur Tengah Naik</rdfs:label>
 </PergerakanGeopolitik>
 
@@ -12989,8 +12989,8 @@
 
 <PergerakanMakro rdf:about="#Mv_RupiahMelemah">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <menyebabkan rdf:resource="#Mv_BiayaImporNaik"/>
   <menyebabkan rdf:resource="#Mv_PendapatanEksportirNaik"/>
+  <menyebabkan rdf:resource="#Mv_BiayaImporNaik"/>
   <rdfs:label xml:lang="id">Rupiah Melemah</rdfs:label>
 </PergerakanMakro>
 
@@ -13241,8 +13241,8 @@
 
 <PergerakanMakro rdf:about="#Mv_PremiRisikoNegaraNaik">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <menyebabkan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <menyebabkan rdf:resource="#Mv_OutflowSBN"/>
+  <menyebabkan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <merugikanSektor rdf:resource="#Sektor_Keuangan"/>
   <merugikanSektor rdf:resource="#Sektor_PropertiRealEstat"/>
   <rdfs:label xml:lang="id">Premi Risiko Negara (CDS) Naik</rdfs:label>
@@ -13398,8 +13398,8 @@
 
 <KrisisEkonomi rdf:about="#Ev_KrisisPasarModal_2026">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <memicuPergerakan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <memicuPergerakan rdf:resource="#Mv_DiskonValuasiBigCaps"/>
+  <memicuPergerakan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <rdfs:label xml:lang="id">Krisis Pasar Modal Indonesia 2026 (IHSG -42% YTD)</rdfs:label>
   <rdfs:comment xml:lang="id">IHSG 4.996,61 (terendah sejak Okt 2020); net sell asing H1 Rp73,6 T; big caps anjlok.</rdfs:comment>
   <tanggalPeristiwa rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-10-19</tanggalPeristiwa>
@@ -13578,8 +13578,8 @@
 
 <KrisisEkonomi rdf:about="#Ev_CrashIHSG_16Okt2026">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <memicuPergerakan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <memicuPergerakan rdf:resource="#Mv_DiskonValuasiBigCaps"/>
+  <memicuPergerakan rdf:resource="#Mv_AliranAsingKeluarEM"/>
   <rdfs:label xml:lang="id">Crash IHSG 16 Okt 2026 (-11,57% sehari)</rdfs:label>
   <rdfs:comment xml:lang="id">Capitulation day; net sell asing Rp3,34 T; IHSG 5.185 lalu 4.996 (19 Okt).</rdfs:comment>
   <tanggalPeristiwa rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2026-10-16</tanggalPeristiwa>
@@ -14400,9 +14400,9 @@
 
 <BeritaMakroGeopolitik rdf:about="#Berita_N47">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <tentangPeristiwa rdf:resource="#Ev_CrashIHSG_16Okt2026"/>
   <tentangPeristiwa rdf:resource="#Ev_RencanaBEI_KeluarkanHSC"/>
   <tentangPeristiwa rdf:resource="#Ev_PembelianDomestikBlueChip"/>
+  <tentangPeristiwa rdf:resource="#Ev_CrashIHSG_16Okt2026"/>
   <tentangSektor rdf:resource="#Sektor_Keuangan"/>
   <tentangSektor rdf:resource="#Sektor_Infrastruktur"/>
   <dariSumber rdf:resource="#Sumber_BeritaFinansial"/>
@@ -14554,8 +14554,8 @@
   <tentangPeristiwa rdf:resource="#Ev_FOMC_Hawkish_2026"/>
   <tentangSektor rdf:resource="#Sektor_BarangBaku"/>
   <tentangEmiten rdf:resource="#MDKA"/>
-  <tentangEmiten rdf:resource="#ANTM"/>
   <tentangEmiten rdf:resource="#BRMS"/>
+  <tentangEmiten rdf:resource="#ANTM"/>
   <dariSumber rdf:resource="#Sumber_BeritaFinansial"/>
   <rdfs:label xml:lang="id">Harga Emas Dunia Turun ke US$ 3.959 per Ons, Pasar Antisipasi Kenaikan Bunga The Fed</rdfs:label>
   <judulBerita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harga Emas Dunia Turun ke US$ 3.959 per Ons, Pasar Antisipasi Kenaikan Bunga The Fed</judulBerita>
@@ -14781,8 +14781,8 @@
   <tentangPeristiwa rdf:resource="#Ev_FOMC_Hawkish_2026"/>
   <tentangSektor rdf:resource="#Sektor_BarangBaku"/>
   <tentangEmiten rdf:resource="#MDKA"/>
-  <tentangEmiten rdf:resource="#ANTM"/>
   <tentangEmiten rdf:resource="#BRMS"/>
+  <tentangEmiten rdf:resource="#ANTM"/>
   <dariSumber rdf:resource="#Sumber_BeritaFinansial"/>
   <rdfs:label xml:lang="id">Harga Emas Dunia Bangkit dari Level Terendah 14 Bulan, Cermati Suku Bunga The Fed</rdfs:label>
   <judulBerita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Harga Emas Dunia Bangkit dari Level Terendah 14 Bulan, Cermati Suku Bunga The Fed</judulBerita>
@@ -15344,15 +15344,15 @@
 <StakeholderUtama rdf:about="#Stk_MitraSekuritas">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <mengonsumsiKeluaran rdf:resource="#Output_PrediksiSektor"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_PeringatanRisiko"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_TopPickEmiten"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_SkenarioWhatIf"/>
   <mengonsumsiKeluaran rdf:resource="#Output_PenjelasanEdukatif"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_KesehatanFundamental"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_TopPickEmiten"/>
   <mengonsumsiKeluaran rdf:resource="#Output_KecocokanProfil"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_SkenarioWhatIf"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_PeringatanRisiko"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_KesehatanFundamental"/>
   <mengonsumsiKeluaran rdf:resource="#Output_SinyalQuantTrade"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_TesisDanKillSwitch"/>
   <mengonsumsiKeluaran rdf:resource="#Output_RegimeDanStrategiPasar"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_TesisDanKillSwitch"/>
   <mengonsumsiKeluaran rdf:resource="#Output_KalenderKatalis"/>
   <rdfs:label xml:lang="id">Perusahaan Sekuritas Mitra Implementasi</rdfs:label>
   <kebutuhanStakeholder rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fitur riset sektoral prediktif yang embedded di aplikasi trading; meningkatkan retensi &amp; kepercayaan nasabah ritel.</kebutuhanStakeholder>
@@ -15371,8 +15371,8 @@
 
 <StakeholderKandidat rdf:about="#Stk_AnalisJunior">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_PenjelasanEdukatif"/>
   <mengonsumsiKeluaran rdf:resource="#Output_PrediksiSektor"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_PenjelasanEdukatif"/>
   <rdfs:label xml:lang="id">Analis Junior Sekuritas</rdfs:label>
   <kebutuhanStakeholder rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alat bantu penalaran terstruktur &amp; pembelajaran heuristik pakar.</kebutuhanStakeholder>
 </StakeholderKandidat>
@@ -15382,8 +15382,8 @@
   <mengonsumsiKeluaran rdf:resource="#Output_PrediksiSektor"/>
   <mengonsumsiKeluaran rdf:resource="#Output_PeringatanRisiko"/>
   <mengonsumsiKeluaran rdf:resource="#Output_SkenarioWhatIf"/>
-  <mengonsumsiKeluaran rdf:resource="#Output_TesisDanKillSwitch"/>
   <mengonsumsiKeluaran rdf:resource="#Output_RegimeDanStrategiPasar"/>
+  <mengonsumsiKeluaran rdf:resource="#Output_TesisDanKillSwitch"/>
   <rdfs:label xml:lang="id">Manajer Investasi / Fund Manager</rdfs:label>
   <kebutuhanStakeholder rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sinyal rotasi sektor untuk alokasi portofolio &amp; manajemen risiko outflow pasif.</kebutuhanStakeholder>
 </StakeholderKandidat>
@@ -16232,8 +16232,8 @@
 <IndikatorKatalog rdf:about="#Ind_SpreadSBN_UST">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <rdf:type rdf:resource="#IndikatorLeading"/>
-  <diperolehDari rdf:resource="#Src_Kemenkeu"/>
   <diperolehDari rdf:resource="#Src_FRED"/>
+  <diperolehDari rdf:resource="#Src_Kemenkeu"/>
   <rdfs:label xml:lang="id">Spread SBN-UST 10Y</rdfs:label>
   <rdfs:comment xml:lang="id">Pilar: Intermarket. R-ANT-03</rdfs:comment>
   <pilarIndikator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermarket</pilarIndikator>
@@ -22520,7 +22520,7 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
   <parameterDariPrinsip rdf:resource="#PR_SISTEM_DATA"/>
   <rdfs:label xml:lang="id">batas nol (laba/PER/pertumbuhan positif) = 0.0</rdfs:label>
-  <rdfs:comment xml:lang="id">Dipakai aturan R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04. Pakar: Pakar_TimSistem.</rdfs:comment>
+  <rdfs:comment xml:lang="id">Dipakai aturan R-LKH-01;R-LKH-02;R-LKH-04;R-LKH-07;R-LKH-08a;R-LKH-08d;R-GRA-01;R-GRA-04;R-LYN-01;R-LYN-05;R-LYN-06;R-AST-03;R-AST-04;R-ACL-01. Pakar: Pakar_TimSistem.</rdfs:comment>
   <nilaiParameter rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</nilaiParameter>
   <statusValidasi rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Konstanta matematis</statusValidasi>
 </ParameterPakar>
@@ -28138,10 +28138,10 @@
   <rdfs:comment xml:lang="id">[Fundamental-Risiko] Going concern: distress + arus kas lemah (CFO/laba &lt; 0,7) — Pakar: Edward I. Altman; Richard G. Sloan. Prinsip: PR_ALTMAN_Z, PR_SLOAN_AKRUAL.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-RISK-05</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fundamental-Risiko</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edward I. Altman</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Richard G. Sloan</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ALTMAN_Z</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edward I. Altman</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_SLOAN_AKRUAL</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ALTMAN_Z</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -34142,10 +34142,10 @@
   <rdfs:comment xml:lang="id">[Geopolitik] Peristiwa aktif bila dikonfirmasi berita kredibel (≥ 0,7) berumur ≤ 180 hari — Pakar: Dario Caldara &amp; Matteo Iacoviello; Steven Heston &amp; Nitish Sinha. Prinsip: PR_HESTONSINHA_DECAY, PR_CI_GPR.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-GEO-01</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Geopolitik</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steven Heston &amp; Nitish Sinha</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dario Caldara &amp; Matteo Iacoviello</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_HESTONSINHA_DECAY</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steven Heston &amp; Nitish Sinha</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_CI_GPR</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_HESTONSINHA_DECAY</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -46744,8 +46744,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Struktur Pasar</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sir John Templeton</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_KRISIS</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TEMPLETON_PESIMISME</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_KRISIS</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -47107,8 +47107,8 @@
   <rdfs:comment xml:lang="id">[Struktur Pasar] Zona akumulasi tetapi dasar belum terkonfirmasi → akumulasi bertahap — Pakar: Ellen May; Lo Kheng Hong. Prinsip: PR_LKH_KRISIS, PR_ELLEN_RISIKO.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-PAS-07</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Struktur Pasar</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ellen May</dirumuskanOlehPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ELLEN_RISIKO</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_KRISIS</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
@@ -47174,10 +47174,10 @@
   <rdfs:comment xml:lang="id">[Struktur Pasar] Kapitulasi + divergensi intermarket → akumulasi bertahap — Pakar: John J. Murphy; Lo Kheng Hong. Prinsip: PR_LKH_KRISIS, PR_MURPHY_INTERMARKET.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-PAS-08</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Struktur Pasar</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">John J. Murphy</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MURPHY_INTERMARKET</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_KRISIS</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MURPHY_INTERMARKET</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -56872,14 +56872,14 @@
   <rdfs:comment xml:lang="id">[Pakar: Lo Kheng Hong] Tata kelola nomor satu: tanpa indikasi manipulasi laba &amp; free float memenuhi ketentuan — Pakar: Lo Kheng Hong; Messod D. Beneish; OJK &amp; BEI. Prinsip: PR_LKH_TATAKELOLA, PR_BENEISH_M, PR_BEI_FREEFLOAT.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-LKH-03</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar: Lo Kheng Hong</pilarAnalisis>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Messod D. Beneish</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">OJK &amp; BEI</dirumuskanOlehPakar>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Messod D. Beneish</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_TATAKELOLA</prinsipPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BENEISH_M</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BEI_FREEFLOAT</prinsipPakar>
-  <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Regulasi</jenisPengetahuan>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BENEISH_M</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
+  <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Regulasi</jenisPengetahuan>
 </swrl:Imp>
 
 <swrl:Imp rdf:about="#Aturan_R_LKH_04">
@@ -59214,8 +59214,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar: Warren Buffett</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -59959,8 +59959,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar: Minervini vs Lo Kheng Hong</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Minervini</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -62717,53 +62717,48 @@
       <rdf:first>
         <swrl:DatavaluedPropertyAtom>
           <swrl:propertyPredicate rdf:resource="#nilaiParameter"/>
-          <swrl:argument1 rdf:resource="#Param_ACLED_LONJAKAN"/>
+          <swrl:argument1 rdf:resource="#Param_NOL"/>
           <swrl:argument2 rdf:resource="urn:swrl#prm1"/>
         </swrl:DatavaluedPropertyAtom>
       </rdf:first>
       <rdf:rest>
         <rdf:Description>
           <rdf:first>
-            <swrl:ClassAtom>
-              <swrl:classPredicate rdf:resource="#PeristiwaGeopolitik"/>
-              <swrl:argument1 rdf:resource="urn:swrl#ev"/>
-            </swrl:ClassAtom>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#nilaiParameter"/>
+              <swrl:argument1 rdf:resource="#Param_ACLED_LONJAKAN"/>
+              <swrl:argument2 rdf:resource="urn:swrl#prm2"/>
+            </swrl:DatavaluedPropertyAtom>
           </rdf:first>
           <rdf:rest>
             <rdf:Description>
               <rdf:first>
-                <swrl:DatavaluedPropertyAtom>
-                  <swrl:propertyPredicate rdf:resource="#jumlahKejadianACLED30Hari"/>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#PeristiwaGeopolitik"/>
                   <swrl:argument1 rdf:resource="urn:swrl#ev"/>
-                  <swrl:argument2 rdf:resource="urn:swrl#n"/>
-                </swrl:DatavaluedPropertyAtom>
+                </swrl:ClassAtom>
               </rdf:first>
               <rdf:rest>
                 <rdf:Description>
                   <rdf:first>
                     <swrl:DatavaluedPropertyAtom>
-                      <swrl:propertyPredicate rdf:resource="#rataKejadianACLED30Hari"/>
+                      <swrl:propertyPredicate rdf:resource="#jumlahKejadianACLED30Hari"/>
                       <swrl:argument1 rdf:resource="urn:swrl#ev"/>
-                      <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#n"/>
                     </swrl:DatavaluedPropertyAtom>
                   </rdf:first>
                   <rdf:rest>
                     <rdf:Description>
                       <rdf:first>
                         <swrl:BuiltinAtom>
-                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#multiply"/>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
                           <swrl:arguments>
                             <rdf:Description>
-                              <rdf:first rdf:resource="urn:swrl#t"/>
+                              <rdf:first rdf:resource="urn:swrl#n"/>
                               <rdf:rest>
                                 <rdf:Description>
-                                  <rdf:first rdf:resource="urn:swrl#b"/>
-                                  <rdf:rest>
-                                    <rdf:Description>
-                                      <rdf:first rdf:resource="urn:swrl#prm1"/>
-                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-                                    </rdf:Description>
-                                  </rdf:rest>
+                                  <rdf:first rdf:resource="urn:swrl#prm1"/>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
                                 </rdf:Description>
                               </rdf:rest>
                             </rdf:Description>
@@ -62773,22 +62768,58 @@
                       <rdf:rest>
                         <rdf:Description>
                           <rdf:first>
-                            <swrl:BuiltinAtom>
-                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
-                              <swrl:arguments>
-                                <rdf:Description>
-                                  <rdf:first rdf:resource="urn:swrl#n"/>
-                                  <rdf:rest>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#rataKejadianACLED30Hari"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#ev"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#multiply"/>
+                                  <swrl:arguments>
                                     <rdf:Description>
                                       <rdf:first rdf:resource="urn:swrl#t"/>
-                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#b"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#prm2"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </rdf:rest>
                                     </rdf:Description>
-                                  </rdf:rest>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#n"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#t"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
                                 </rdf:Description>
-                              </swrl:arguments>
-                            </swrl:BuiltinAtom>
-                          </rdf:first>
-                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
                         </rdf:Description>
                       </rdf:rest>
                     </rdf:Description>
@@ -62834,7 +62865,7 @@
     </rdf:Description>
   </swrl:head>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-ACL-01 [ACLED (Raleigh dkk.)]</rdfs:label>
-  <rdfs:comment xml:lang="id">[Pakar: ACLED] Eskalasi terukur: kejadian konflik 30 hari ≥ kelipatan rata-rata → peristiwa aktif — Pakar: ACLED (Raleigh dkk.). Prinsip: PR_ACLED_KONFLIK.</rdfs:comment>
+  <rdfs:comment xml:lang="id">[Pakar: ACLED] Eskalasi terukur: ada kejadian konflik 30 hari (&gt; 0) dan ≥ kelipatan rata-rata → peristiwa aktif — Pakar: ACLED (Raleigh dkk.). Prinsip: PR_ACLED_KONFLIK.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-ACL-01</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar: ACLED</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ACLED (Raleigh dkk.)</dirumuskanOlehPakar>
@@ -63206,12 +63237,12 @@
   <rdfs:comment xml:lang="id">[Rekomendasi Horizon] Poin pakar nilai = poin LKH + poin Graham + poin Lynch — Pakar: Benjamin Graham; Lo Kheng Hong; Peter Lynch. Prinsip: PR_LKH_VALUASI, PR_GRAHAM_DEFENSIF, PR_LYNCH_PEG.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-HOR-00</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Benjamin Graham</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Peter Lynch</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Benjamin Graham</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LYNCH_PEG</prinsipPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_GRAHAM_DEFENSIF</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_GRAHAM_DEFENSIF</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -63299,8 +63330,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -63388,8 +63419,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -63529,8 +63560,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -63618,8 +63649,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -63707,8 +63738,8 @@
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paul C. Tetlock</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_TETLOCK_MEDIA</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KONTRARIAN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -64071,9 +64102,9 @@
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Andy Senjaya</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ellen May</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ryan Filbert Wijaya</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ELLEN_RISIKO</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_FILBERT_BROKER</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ANDY_TEKNIKAL</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ELLEN_RISIKO</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -64183,9 +64214,9 @@
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Andy Senjaya</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ellen May</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ryan Filbert Wijaya</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ELLEN_RISIKO</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_FILBERT_BROKER</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ANDY_TEKNIKAL</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ELLEN_RISIKO</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -64597,10 +64628,10 @@
   <rdfs:comment xml:lang="id">[Rekomendasi Horizon] Skor BULANAN = Σ bobot × (fundamental, teknikal, bandar, sentimen, sektor EV, risiko, CAN SLIM) — Pakar: Mark Minervini; William J. O'Neil. Prinsip: PR_ONEIL_CANSLIM, PR_MINERVINI_TREND.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-HOR-B1</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Minervini</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">William J. O'Neil</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Minervini</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ONEIL_CANSLIM</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -64696,10 +64727,10 @@
   <rdfs:comment xml:lang="id">[Rekomendasi Horizon] Masuk rekomendasi BULANAN bila skor ≥ ambang — Pakar: Mark Minervini; William J. O'Neil. Prinsip: PR_ONEIL_CANSLIM, PR_MINERVINI_TREND.</rdfs:comment>
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-HOR-B2</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Minervini</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">William J. O'Neil</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mark Minervini</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_ONEIL_CANSLIM</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_MINERVINI_TREND</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
 
@@ -65112,10 +65143,10 @@
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-HOR-T1</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Lukas Setia Atmaja</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Lukas Setia Atmaja</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KUALITAS</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LUKAS_DIVIDEN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>
@@ -65224,10 +65255,10 @@
   <kodeAturan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R-HOR-T2</kodeAturan>
   <pilarAnalisis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rekomendasi Horizon</pilarAnalisis>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lo Kheng Hong</dirumuskanOlehPakar>
-  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Lukas Setia Atmaja</dirumuskanOlehPakar>
   <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Warren Buffett</dirumuskanOlehPakar>
-  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
+  <dirumuskanOlehPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prof. Lukas Setia Atmaja</dirumuskanOlehPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_BUFFETT_KUALITAS</prinsipPakar>
+  <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LKH_VALUASI</prinsipPakar>
   <prinsipPakar rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PR_LUKAS_DIVIDEN</prinsipPakar>
   <jenisPengetahuan rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pakar</jenisPengetahuan>
 </swrl:Imp>

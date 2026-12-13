@@ -201,7 +201,7 @@ Probabilitas skenario: Base 50% · Bull 25% · Bear 25%. EV = Σ p × skor outlo
 - **Hanya dipilih analis biasa (skor statis) — dibuang sistem pakar:**
   - **NCKL**: skor adaptif 24.5 < ambang 24.7; tanpa jejak smart money; risiko HSC/free float < 15%
 - **Hanya dipilih sistem pakar:**
-  - **AADI** (statis 25 → adaptif 29.0): fundamental 10.0/10; jejak smart money; ERP 17.3 pp; sektor EV 4.50
+  - **AADI** (statis 25 → adaptif 29.0): fundamental 10/10; jejak smart money; ERP 17.3 pp; sektor EV 4.50
   - **JPFA** (statis 19 → adaptif 26.5): fundamental 8/10; jejak smart money; ERP 9.0 pp; sektor EV 6.25
   - **LSIP** (statis 22 → adaptif 28.0): fundamental 9/10; jejak smart money; sektor EV 6.25
 - **Disepakati keduanya:** ANTM, MIKA, TINS.

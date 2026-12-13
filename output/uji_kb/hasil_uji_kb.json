@@ -1176,7 +1176,7 @@
   "protege": "Individu `Pasar_ID_Okt2026`: `cds5YBps` = 75, `trenCDS1Bulan` = −1, `trenRupiah1Bulan` = −1; individu `Makro_CDS5Y` `nilaiIndikator` = 75. Synchronize.",
   "sparql": "(what-if: ubah data → Pellet ulang)",
   "lulus": true,
-  "jawaban": "skor stres 10.0 (sebelumnya 11), regime Regime_KrisisLikuiditas; DivergensiIntermarketBullish: Pasar_ID_Okt2026; TesisTerpicu: Tesis_Keuangan_Kontrarian; PremiRisikoNegaraTinggi: hilang",
+  "jawaban": "skor stres 10 (sebelumnya 11), regime Regime_KrisisLikuiditas; DivergensiIntermarketBullish: Pasar_ID_Okt2026; TesisTerpicu: Tesis_Keuangan_Kontrarian; PremiRisikoNegaraTinggi: hilang",
   "cq": null
  },
  {
@@ -1216,14 +1216,14 @@
   "protege": "Individu `ANTM`: `skorAccDistBroker` 45 → −30. Synchronize. Tipe ANTM: `BullTrapBahaya`, `SinyalHindari`.",
   "sparql": "(what-if: ubah data → Pellet ulang)",
   "lulus": true,
-  "jawaban": "Pola ANTM: BullFlag, CupAndHandle; kelas: BullTrapBahaya, DistribusiBandar, KandidatTopPickAdaptif, SinyalHindari → pola bullish dinilai BERBAHAYA (William Hartanto)",
+  "jawaban": "Pola ANTM: CupAndHandle, BullFlag; kelas: BullTrapBahaya, DistribusiBandar, KandidatTopPickAdaptif, SinyalHindari → pola bullish dinilai BERBAHAYA (William Hartanto)",
   "cq": null
  },
  {
   "id": "W10",
   "modul": "What-if input teknikal",
   "tanya": "Jika harga ANTM tepat di retracement Fibonacci 61,8% dan tanggal pembalikan Astronacci tinggal 1 hari, apakah sinyal Astronacci 4 dimensi muncul?",
-  "protege": "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga. `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
+  "protege": "Individu `ANTM`: isi `hargaSwingTinggi`, `hargaSwingRendah` sehingga level 61,8% = harga, dan `jarakMA200Persen` = 5 (di atas MA200). `Pasar_ID_Okt2026`: `hariMenujuPembalikanAstronacci` = 1. Synchronize.",
   "sparql": "(what-if: ubah data → Pellet ulang)",
   "lulus": true,
   "jawaban": "harga 2900.0, level 61,8% = 2900.0; zona waktu: Pasar_ID_Okt2026; kelas ANTM: Konfluensi4DimensiGema, SinyalReversalAstronacci, ZonaFibonacciBeli",

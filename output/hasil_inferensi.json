@@ -94,7 +94,7 @@
   {
    "nama": "Sektor_BarangBaku",
    "label": "Sektor Barang Baku",
-   "skorOutlookAktif": 10.0,
+   "skorOutlookAktif": 10,
    "skorValuasiSektor": 2,
    "rasioValuasi": 0.7058823529411765,
    "skorTema": 6,
@@ -162,7 +162,7 @@
     "BRMS"
    ],
    "skorEkspektasiProbabilistik": 9.75,
-   "skorOutlookBase": 10.0,
+   "skorOutlookBase": 10,
    "skorOutlookBull": 16,
    "skorOutlookBear": 3,
    "upsideSkenario": 6,
@@ -215,7 +215,7 @@
    "skorOutlookBase": 3,
    "skorOutlookBull": 13,
    "skorOutlookBear": -2,
-   "upsideSkenario": 10.0,
+   "upsideSkenario": 10,
    "downsideSkenario": 5,
    "topPickAdaptif": [],
    "katalis": []
@@ -351,7 +351,7 @@
    "skorOutlookBull": 13,
    "skorOutlookBear": -16,
    "upsideSkenario": 19,
-   "downsideSkenario": 10.0,
+   "downsideSkenario": 10,
    "topPickAdaptif": [],
    "katalis": []
   },
@@ -547,7 +547,7 @@
    "skorOutlookBull": 19,
    "skorOutlookBear": -10,
    "upsideSkenario": 19,
-   "downsideSkenario": 10.0,
+   "downsideSkenario": 10,
    "topPickAdaptif": [],
    "katalis": [
     "RDG Bank Indonesia 15-16 Des 2026",
@@ -891,7 +891,7 @@
    "kode": "AADI",
    "nama": "Adaro Andalan Indonesia",
    "sektor": "Sektor_Energi",
-   "skorFundamental": 10.0,
+   "skorFundamental": 10,
    "skorValuasi": 2,
    "skorTeknikal": 5,
    "skorBandar": 4,
@@ -1866,7 +1866,7 @@
    "skorKontribusiSektor": 2,
    "penaltiRisiko": -1,
    "poinLikuiditas": 1,
-   "skorTotalEmiten": 10.0,
+   "skorTotalEmiten": 10,
    "rasioPERvsHistoris": 0.83,
    "nilaiWajar": 6240,
    "potensiUpsidePersen": 20.0,
@@ -2133,7 +2133,7 @@
    "kode": "IMPC",
    "nama": "Impack Pratama Industri",
    "sektor": "Sektor_Perindustrian",
-   "skorFundamental": 10.0,
+   "skorFundamental": 10,
    "skorValuasi": 1,
    "skorTeknikal": 6,
    "skorBandar": 3,
@@ -2511,8 +2511,8 @@
     "Biaya Bahan Baku Impor Naik"
    ],
    "redFlag": [
-    "Asing Net Sell Rp 20,7 Miliar Saat IHSG Turun Rabu (11/11), Cek Saham yang Dijual",
-    "Segmen DOC dan Livebird Topang Kinerja Japfa (JPFA) di Tengah Tekanan Beban Bunga"
+    "Segmen DOC dan Livebird Topang Kinerja Japfa (JPFA) di Tengah Tekanan Beban Bunga",
+    "Asing Net Sell Rp 20,7 Miliar Saat IHSG Turun Rabu (11/11), Cek Saham yang Dijual"
    ],
    "direkomendasikanUntuk": [
     "Persona_PekerjaMuda_Moderat",
@@ -2831,7 +2831,7 @@
    "skorKontribusiSektor": 0,
    "penaltiRisiko": 0,
    "poinLikuiditas": 1,
-   "skorTotalEmiten": 10.0,
+   "skorTotalEmiten": 10,
    "rasioPERvsHistoris": 0.44,
    "nilaiWajar": 2971.43,
    "potensiUpsidePersen": 128.57,
@@ -3131,7 +3131,7 @@
    "skorKontribusiSektor": -3,
    "penaltiRisiko": 0,
    "poinLikuiditas": 0,
-   "skorTotalEmiten": 10.0,
+   "skorTotalEmiten": 10,
    "rasioPERvsHistoris": 0.79,
    "nilaiWajar": 2163.64,
    "potensiUpsidePersen": 27.27,
@@ -4274,8 +4274,8 @@
    "diuntungkanOleh": [],
    "ditekanOleh": [],
    "redFlag": [
-    "Tertahan di Level Rp50, MSCI Bakal Bekukan Saham GOTO",
-    "MSCI Depak GOTO, Manajemen Perseroan Tegaskan Hal Ini"
+    "MSCI Depak GOTO, Manajemen Perseroan Tegaskan Hal Ini",
+    "Tertahan di Level Rp50, MSCI Bakal Bekukan Saham GOTO"
    ],
    "direkomendasikanUntuk": [],
    "kekuatanRelatifPersen": -3.46,
@@ -4414,7 +4414,7 @@
    "skorKontribusiSektor": -3,
    "penaltiRisiko": 0,
    "poinLikuiditas": 0,
-   "skorTotalEmiten": 10.0,
+   "skorTotalEmiten": 10,
    "rasioPERvsHistoris": 0.67,
    "nilaiWajar": 675.0,
    "potensiUpsidePersen": 50.0,
@@ -5314,7 +5314,7 @@
    "skenario": "Skenario_Base_2027_2028",
    "makro": 0,
    "rotasi": 2,
-   "outlook": 10.0,
+   "outlook": 10,
    "kelas": [
     "KategoriInferensi",
     "PenilaianAktif",
@@ -5727,7 +5727,7 @@
   {
    "nama": "Kasus_TaperTantrum_2013",
    "label": "Taper Tantrum 2013",
-   "kemiripan": 10.0,
+   "kemiripan": 10,
    "analog": false,
    "unggul": [
     "Sektor_KonsumenPrimer",
